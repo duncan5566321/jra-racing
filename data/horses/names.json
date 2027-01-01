@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "generatedAt": "2027-01-01T07:01:58Z",
-  "totalNames": 1968,
+  "totalNames": 1983,
   "hkjcCount": 40,
   "manualCount": 1928,
   "names": {
@@ -12196,6 +12196,111 @@
       "en": "イーストオブザムーン",
       "isHKJC": false,
       "source": "retired_raced_batch"
+    },
+    "アイアンペトラ": {
+      "zh": "",
+      "en": "Iron Petra",
+      "isHKJC": false,
+      "needsTranslation": true,
+      "source": "auto_pending"
+    },
+    "アイツナンカ": {
+      "zh": "",
+      "en": "Aitsunanka",
+      "isHKJC": false,
+      "needsTranslation": true,
+      "source": "auto_pending"
+    },
+    "アイビーチーキー": {
+      "zh": "",
+      "en": "Ivy Cheeky",
+      "isHKJC": false,
+      "needsTranslation": true,
+      "source": "auto_pending"
+    },
+    "アイファーファイト": {
+      "zh": "",
+      "en": "Eifer Fight",
+      "isHKJC": false,
+      "needsTranslation": true,
+      "source": "auto_pending"
+    },
+    "アイファーベティー": {
+      "zh": "",
+      "en": "Eifer Betty",
+      "isHKJC": false,
+      "needsTranslation": true,
+      "source": "auto_pending"
+    },
+    "アウトザロー": {
+      "zh": "",
+      "en": "Out the Law",
+      "isHKJC": false,
+      "needsTranslation": true,
+      "source": "auto_pending"
+    },
+    "アウライザーニャ": {
+      "zh": "",
+      "en": "Aura Izana",
+      "isHKJC": false,
+      "needsTranslation": true,
+      "source": "auto_pending"
+    },
+    "アオイテンカ": {
+      "zh": "",
+      "en": "Aoi Tenka",
+      "isHKJC": false,
+      "needsTranslation": true,
+      "source": "auto_pending"
+    },
+    "アクロスザリバー": {
+      "zh": "",
+      "en": "Across the River",
+      "isHKJC": false,
+      "needsTranslation": true,
+      "source": "auto_pending"
+    },
+    "アスクガンバーレ": {
+      "zh": "",
+      "en": "Ask Gambare",
+      "isHKJC": false,
+      "needsTranslation": true,
+      "source": "auto_pending"
+    },
+    "アスコットペスカ": {
+      "zh": "",
+      "en": "Ascot Pesca",
+      "isHKJC": false,
+      "needsTranslation": true,
+      "source": "auto_pending"
+    },
+    "アスゴッド": {
+      "zh": "",
+      "en": "As God",
+      "isHKJC": false,
+      "needsTranslation": true,
+      "source": "auto_pending"
+    },
+    "アズライトティアラ": {
+      "zh": "",
+      "en": "Azurite Tiara",
+      "isHKJC": false,
+      "needsTranslation": true,
+      "source": "auto_pending"
+    },
+    "アッパレヤ": {
+      "zh": "",
+      "en": "Appareya",
+      "isHKJC": false,
+      "needsTranslation": true,
+      "source": "auto_pending"
+    },
+    "アディエル": {
+      "zh": "",
+      "en": "Adiel",
+      "isHKJC": false,
+      "needsTranslation": true,
+      "source": "auto_pending"
     }
   }
 }
