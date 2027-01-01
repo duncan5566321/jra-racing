@@ -110,7 +110,7 @@
     <div class="bg-[#004D28] border-t border-white/10">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 py-1.5 flex items-center justify-between gap-3 text-[11px] text-emerald-100 overflow-x-auto no-scrollbar">
         <div class="flex items-center gap-4 shrink-0">
-          <span>賽事 <strong id="kpiRaceCount" class="text-white">0</strong> 場</span>
+          <span><strong id="kpiRaceYear" class="text-white">2027</strong> 賽事 <strong id="kpiRaceCount" class="text-white">0</strong> 場</span>
           <span>場館 <strong class="text-white">10</strong> 座</span>
           <span>賽馬 <strong id="kpiHorseCount" class="text-gold-400">0</strong> 匹</span>
           <span>關注 <strong id="kpiWatchCount" class="text-white">0</strong> 場</span>
@@ -308,7 +308,7 @@
           </div>
           <div class="lg:col-span-2">
             <select id="courseFilter" aria-label="篩選競馬場" class="w-full px-3 py-2.5 rounded-xl border border-stone-200 bg-stone-50 focus:bg-white text-sm">
-              <option value="all">全部 10 大競馬場</option>
+              <option value="all">JRA 競馬場</option>
               <option value="東京">東京 (Tokyo)</option>
               <option value="中山">中山 (Nakayama)</option>
               <option value="阪神">阪神 (Hanshin)</option>
@@ -485,8 +485,8 @@
       <div class="bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-sm">
         <div class="px-5 py-3.5 border-b border-stone-200 flex items-center justify-between flex-wrap gap-2 bg-stone-50">
           <div>
-            <h2 class="text-base font-bold text-turf-900">JRA 10 大競馬場官方平面圖與高低差坡度</h2>
-            <p class="text-xs text-stone-500">含高精細日本競馬場分布圖（東京・中山・阪神・京都・中京・新潟・福島・小倉・札幌・函館）</p>
+            <h2 class="text-base font-bold text-turf-900">JRA 競馬場平面圖</h2>
+            <p class="text-xs text-stone-500">競馬場分布圖（東京・中山・阪神・京都・中京・新潟・福島・小倉・札幌・函館）</p>
           </div>
           <a href="./course_map.html" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-turf-800 hover:bg-turf-700 text-white text-xs font-bold transition">在新分頁開啟全螢幕地圖 ↗</a>
         </div>
@@ -632,7 +632,7 @@
           </div>
           <div class="flex items-center gap-2">
             <button type="button" id="vbSettleAllBtn" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-xs font-bold transition cursor-pointer">結算已開跑</button>
-            <button type="button" id="vbResetWalletBtn" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-red-500/80 border border-white/25 text-xs font-bold transition cursor-pointer">重置點數</button>
+            <button type="button" id="vbToggleTopUpBtn" class="px-3 py-1.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-turf-950 text-xs font-black transition cursor-pointer">儲值點數</button>
           </div>
         </div>
         <div class="grid grid-cols-3 gap-2 mt-4 pt-3 border-t border-white/15 text-center">
@@ -649,7 +649,29 @@
             <div id="vbProfit" class="text-sm font-black tabular-nums mt-0.5">0 pt</div>
           </div>
         </div>
+        <div id="vbTopUpPanel" class="hidden mt-4 pt-3 border-t border-white/20 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label for="vbTopUpInput" class="text-xs font-bold text-emerald-100">自訂儲值點數（pt）</label>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" data-vb-topup-preset="10000" class="px-2 py-0.5 rounded bg-white/15 hover:bg-white/25 text-[11px] font-bold cursor-pointer">+10,000</button>
+              <button type="button" data-vb-topup-preset="50000" class="px-2 py-0.5 rounded bg-white/15 hover:bg-white/25 text-[11px] font-bold cursor-pointer">+50,000</button>
+              <button type="button" data-vb-topup-preset="100000" class="px-2 py-0.5 rounded bg-white/15 hover:bg-white/25 text-[11px] font-bold cursor-pointer">+100,000</button>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <input id="vbTopUpInput" type="number" min="100" step="100" value="10000" class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-white text-stone-900 text-sm font-bold focus:outline-none" placeholder="輸入儲值點數" />
+            <button type="button" id="vbConfirmTopUpBtn" class="shrink-0 px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-turf-950 text-xs font-black cursor-pointer">確認儲值</button>
+          </div>
+          <p class="text-[10px] text-emerald-100/80">點數重置功能將於日後開放給管理員帳號執行。</p>
+        </div>
       </div>
+      <details id="vbTopUpHistoryCard" class="rounded-2xl bg-white border border-stone-200 px-4 py-2.5 text-xs shadow-sm">
+        <summary class="cursor-pointer font-bold text-stone-700 flex items-center justify-between select-none">
+          <span>儲值紀錄（<span id="vbTopUpCount">0</span> 筆）</span>
+          <span id="vbTopUpTotal" class="text-[11px] font-semibold text-emerald-700">累計儲值 0 pt</span>
+        </summary>
+        <div id="vbTopUpHistoryList" class="mt-2.5 divide-y divide-stone-100 max-h-48 overflow-y-auto"></div>
+      </details>
 
       <!-- Next Meeting & All Future Races -->
       <div class="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden">
@@ -771,7 +793,7 @@
           </div>
           <div class="flex items-center gap-2">
             <button type="button" id="vbtSettleAllBtn" data-vbt-action="settle" style="background:#ffffff;color:#92400e;" class="px-3.5 py-1.5 rounded-xl shadow-sm text-xs font-black transition cursor-pointer">揭曉並結算</button>
-            <button type="button" id="vbtResetWalletBtn" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-red-500/80 border border-white/25 text-xs font-bold transition cursor-pointer">重置測試點數</button>
+            <button type="button" id="vbtToggleTopUpBtn" class="px-3 py-1.5 rounded-xl bg-amber-300 hover:bg-amber-200 text-amber-950 text-xs font-black transition cursor-pointer">儲值點數</button>
           </div>
         </div>
         <div class="grid grid-cols-3 gap-2 mt-4 pt-3 border-t border-white/20 text-center">
@@ -788,7 +810,29 @@
             <div id="vbtProfit" class="text-sm font-black tabular-nums mt-0.5">0 pt</div>
           </div>
         </div>
+        <div id="vbtTopUpPanel" class="hidden mt-4 pt-3 border-t border-white/20 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label for="vbtTopUpInput" class="text-xs font-bold text-amber-100">自訂儲值點數（pt）</label>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" data-vbt-topup-preset="10000" class="px-2 py-0.5 rounded bg-white/15 hover:bg-white/25 text-[11px] font-bold cursor-pointer">+10,000</button>
+              <button type="button" data-vbt-topup-preset="50000" class="px-2 py-0.5 rounded bg-white/15 hover:bg-white/25 text-[11px] font-bold cursor-pointer">+50,000</button>
+              <button type="button" data-vbt-topup-preset="100000" class="px-2 py-0.5 rounded bg-white/15 hover:bg-white/25 text-[11px] font-bold cursor-pointer">+100,000</button>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <input id="vbtTopUpInput" type="number" min="100" step="100" value="10000" class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-white text-stone-900 text-sm font-bold focus:outline-none" placeholder="輸入儲值點數" />
+            <button type="button" id="vbtConfirmTopUpBtn" class="shrink-0 px-4 py-2 rounded-xl bg-amber-300 hover:bg-amber-200 text-amber-950 text-xs font-black cursor-pointer">確認儲值</button>
+          </div>
+          <p class="text-[10px] text-amber-100/85">點數重置功能將於日後開放給管理員帳號執行。</p>
+        </div>
       </div>
+      <details id="vbtTopUpHistoryCard" class="rounded-2xl bg-white border border-amber-200 px-4 py-2.5 text-xs shadow-sm">
+        <summary class="cursor-pointer font-bold text-amber-950 flex items-center justify-between select-none">
+          <span>測試儲值紀錄（<span id="vbtTopUpCount">0</span> 筆）</span>
+          <span id="vbtTopUpTotal" class="text-[11px] font-semibold text-amber-700">累計儲值 0 pt</span>
+        </summary>
+        <div id="vbtTopUpHistoryList" class="mt-2.5 divide-y divide-amber-100 max-h-48 overflow-y-auto"></div>
+      </details>
 
       <!-- Test Mode Switcher -->
       <div class="bg-white rounded-2xl border border-amber-200 p-2 grid grid-cols-2 gap-2 shadow-sm">
@@ -1364,6 +1408,8 @@
 
     function updateKPIs() {
       const totalRaces = getAllRacesForYear(STATE.year).length;
+      const ky = document.getElementById('kpiRaceYear');
+      if (ky) ky.textContent = String(STATE.year || '2027');
       document.getElementById('kpiRaceCount').textContent = String(totalRaces);
       document.getElementById('noticeRaceTotal').textContent = String(totalRaces);
       const irBadge = document.getElementById('importedRaceCountBadge');
@@ -2147,7 +2193,7 @@
     const SUBPAGE_TITLES = {
       schedule: '開催月曆與賽事查詢',
       horses: '現役賽馬資料庫',
-      courses: '全部 10 大競馬場',
+      courses: 'JRA 競馬場',
       watchlist: '關注清單與匯入',
       betting: '虛擬投注模擬',
       'betting-test': '虛擬投注（測試用）', // [TEST VIRTUAL BETTING]
@@ -3618,6 +3664,7 @@
       selectedNos: [],
       selectedDate: '',
       selectedVenue: 'ALL',
+      topUps: [],
     };
     let vbBound = false;
 
@@ -3628,13 +3675,14 @@
           const parsed = JSON.parse(raw);
           if (typeof parsed.balance === 'number') VB_STATE.balance = parsed.balance;
           if (Array.isArray(parsed.bets)) VB_STATE.bets = parsed.bets;
+          if (Array.isArray(parsed.topUps)) VB_STATE.topUps = parsed.topUps;
         }
       } catch (e) {}
     }
 
     function saveVBState() {
       try {
-        localStorage.setItem(LS_VB_WALLET, JSON.stringify({ balance: VB_STATE.balance, bets: VB_STATE.bets }));
+        localStorage.setItem(LS_VB_WALLET, JSON.stringify({ balance: VB_STATE.balance, bets: VB_STATE.bets, topUps: VB_STATE.topUps || [] }));
       } catch (e) {}
     }
 
@@ -3834,14 +3882,26 @@
       vbBound = true;
       loadVBState();
 
-      document.getElementById('vbResetWalletBtn')?.addEventListener('click', () => {
-        VB_STATE.balance = VB_INITIAL_BALANCE;
-        VB_STATE.bets = [];
-        VB_STATE.selectedRaceId = null;
-        VB_STATE.selectedNos = [];
+      document.getElementById('vbToggleTopUpBtn')?.addEventListener('click', () => {
+        document.getElementById('vbTopUpPanel')?.classList.toggle('hidden');
+      });
+      document.querySelectorAll('[data-vb-topup-preset]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const inp = document.getElementById('vbTopUpInput');
+          if (inp) inp.value = btn.getAttribute('data-vb-topup-preset');
+        });
+      });
+      document.getElementById('vbConfirmTopUpBtn')?.addEventListener('click', () => {
+        const inp = document.getElementById('vbTopUpInput');
+        const amt = Math.floor(Number(inp?.value || 0));
+        if (!amt || amt <= 0) { if (typeof showToast === 'function') showToast('請輸入大於 0 的儲值點數'); return; }
+        VB_STATE.balance += amt;
+        VB_STATE.topUps = VB_STATE.topUps || [];
+        VB_STATE.topUps.unshift({ ts: new Date().toLocaleString('zh-TW', { hour12: false }), amount: amt, balanceAfter: VB_STATE.balance });
         saveVBState();
         renderVirtualBetting();
-        if (typeof showToast === 'function') showToast('已重置虛擬點數為 100,000 pt');
+        document.getElementById('vbTopUpPanel')?.classList.add('hidden');
+        if (typeof showToast === 'function') showToast(`已儲值 +${amt.toLocaleString()} pt`);
       });
 
       document.getElementById('vbSettleAllBtn')?.addEventListener('click', settleVirtualBets);
@@ -3972,7 +4032,26 @@
       });
     }
 
+    
+    function __renderTopUpHistory(prefix, list) {
+      const arr = Array.isArray(list) ? list : [];
+      const total = arr.reduce((s, x) => s + (Number(x.amount) || 0), 0);
+      const cEl = document.getElementById(prefix + 'TopUpCount');
+      const tEl = document.getElementById(prefix + 'TopUpTotal');
+      const lEl = document.getElementById(prefix + 'TopUpHistoryList');
+      if (cEl) cEl.textContent = String(arr.length);
+      if (tEl) tEl.textContent = `累計儲值 ${total.toLocaleString()} pt`;
+      if (!lEl) return;
+      lEl.innerHTML = arr.length
+        ? arr.map(item => `<div class="py-1.5 flex items-center justify-between gap-2 text-[11px]">
+            <span class="text-stone-500">${escapeHtml(item.ts || '')}</span>
+            <span class="font-bold text-emerald-700">+${Number(item.amount || 0).toLocaleString()} pt</span>
+            <span class="text-stone-600 tabular-nums">餘額 ${Number(item.balanceAfter || 0).toLocaleString()} pt</span>
+          </div>`).join('')
+        : '<div class="py-2 text-[11px] text-stone-400 text-center">尚無儲值紀錄</div>';
+    }
     function renderVirtualBetting() {
+      __renderTopUpHistory('vb', VB_STATE.topUps);
       bindVirtualBetting();
       const candidates = getFutureRaceCandidates();
       const openAll = candidates.filter(c => c.hasEntries && !c.hasResults);
@@ -4334,13 +4413,14 @@
           const parsed = JSON.parse(raw);
           if (typeof parsed.balance === 'number') VBT_STATE.balance = parsed.balance;
           if (Array.isArray(parsed.bets)) VBT_STATE.bets = parsed.bets;
+          if (Array.isArray(parsed.topUps)) VBT_STATE.topUps = parsed.topUps;
         }
       } catch (e) {}
     }
 
     function saveVBTState() {
       try {
-        localStorage.setItem(LS_VB_TEST_WALLET, JSON.stringify({ balance: VBT_STATE.balance, bets: VBT_STATE.bets }));
+        localStorage.setItem(LS_VB_TEST_WALLET, JSON.stringify({ balance: VBT_STATE.balance, bets: VBT_STATE.bets, topUps: VBT_STATE.topUps || [] }));
       } catch (e) {}
     }
 
@@ -4540,15 +4620,26 @@
 
       // Settle buttons handled via data-vbt-action='settle' delegation below
 
-      document.getElementById('vbtResetWalletBtn')?.addEventListener('click', () => {
-        VBT_STATE.balance = VBT_INITIAL_BALANCE;
-        VBT_STATE.bets = [];
-        VBT_STATE.selectedNos = [];
-        VBT_STATE.showAnswer = false;
-        vbtBuildFutureRaces(true);
+      document.getElementById('vbtToggleTopUpBtn')?.addEventListener('click', () => {
+        document.getElementById('vbtTopUpPanel')?.classList.toggle('hidden');
+      });
+      document.querySelectorAll('[data-vbt-topup-preset]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const inp = document.getElementById('vbtTopUpInput');
+          if (inp) inp.value = btn.getAttribute('data-vbt-topup-preset');
+        });
+      });
+      document.getElementById('vbtConfirmTopUpBtn')?.addEventListener('click', () => {
+        const inp = document.getElementById('vbtTopUpInput');
+        const amt = Math.floor(Number(inp?.value || 0));
+        if (!amt || amt <= 0) { if (typeof showToast === 'function') showToast('請輸入大於 0 的儲值點數'); return; }
+        VBT_STATE.balance += amt;
+        VBT_STATE.topUps = VBT_STATE.topUps || [];
+        VBT_STATE.topUps.unshift({ ts: new Date().toLocaleString('zh-TW', { hour12: false }), amount: amt, balanceAfter: VBT_STATE.balance });
         saveVBTState();
         renderVBTest();
-        if (typeof showToast === 'function') showToast('已重置測試錢包為 100,000 pt 並洗牌虛擬賽');
+        document.getElementById('vbtTopUpPanel')?.classList.add('hidden');
+        if (typeof showToast === 'function') showToast(`已儲值測試點數 +${amt.toLocaleString()} pt`);
       });
 
       document.getElementById('tab-betting-test')?.addEventListener('click', (e) => {
@@ -4651,6 +4742,7 @@
     }
 
     function renderVBTest() {
+      __renderTopUpHistory('vbt', VBT_STATE.topUps);
       bindVBTest();
       const isFuture = VBT_STATE.mode === 'future';
       const list = getVBTActiveRaceList();
@@ -5000,16 +5092,89 @@
       const pedIds = profile.pedigreeIds || {};
       const races = Array.isArray(profile.raceHistory) ? profile.raceHistory : [];
 
+      const __venueZhMap = {
+        'パリロンシャン': '巴黎隆尚', 'ロンシャン': '隆尚', 'シャティン': '沙田', 'メイダン': '美丹',
+        'キングアブドゥルアジーズ': '阿卜杜拉齊茲國王', 'チャーチルダウンズ': '邱吉爾園',
+        'デルマー': '德爾馬', 'サンタアニタ': '聖安妮塔', 'アスコット': '雅士谷',
+        'エプソム': '葉森', 'ヨーク': '約克', 'ニューマーケット': '新市場', 'ドーヴィル': '多維爾',
+        'シャンティイ': '尚蒂伊', 'サンクルー': '聖克盧', 'レパーズタウン': '李奧柏',
+        'カラ': '卻拉', 'フレミントン': '費明頓', 'コーフィールド': '考菲爾德',
+        'ランドウィック': '蘭域', 'ソウル': '首爾', 'ドバイ': '杜拜',
+      };
+      const __raceZhDict = {
+        'ジャパンC': '日本盃', '有馬記念': '有馬紀念', '宝塚記念': '寶塚紀念',
+        '天皇賞(秋)': '天皇賞（秋）', '天皇賞(春)': '天皇賞（春）', '天皇賞': '天皇賞',
+        '東京優駿': '東京優駿（日本達比）', '日本ダービー': '日本達比', '優駿牝馬': '優駿牝馬（橡樹）',
+        'オークス': '橡樹大賽', '桜花賞': '櫻花賞', '皐月賞': '皐月賞', '菊花賞': '菊花賞',
+        '秋華賞': '秋華賞', '安田記念': '安田紀念', 'マイルCS': '一哩冠軍賽',
+        'スプリンターズS': '短途馬錦標', '高松宮記念': '高松宮紀念', '大阪杯': '大阪盃',
+        'ヴィクトリアマイル': '維多利亞一哩賽', 'エリザベス女王杯': '伊利沙伯女皇盃',
+        'フェブラリーS': '二月錦標', 'チャンピオンズC': '冠軍盃', 'NHKマイルC': 'NHK一哩盃',
+        'ホープフルS': '希望錦標', '朝日杯FS': '朝日盃未來錦標', '阪神JF': '阪神兩歲牝馬錦標',
+        '凱旋門賞': '凱旋門大賽', 'プランスドランジュ賞': '奧蘭治王子賞',
+        'ドバイシーマクラシック': '杜拜司馬經典賽', 'ドバイターフ': '杜拜草地大賽',
+        'ドバイワールドC': '杜拜世界盃', '香港C': '香港盃', '香港ヴァーズ': '香港瓶',
+        '香港マイル': '香港一哩錦標', '香港スプリント': '香港短途錦標',
+        'QE2世C': '女皇盃', 'サウジC': '沙烏地盃', 'BCターフ': '育馬者盃草地大賽',
+        'BCクラシック': '育馬者盃經典賽', 'BCフィリー': '育馬者盃雌馬草地',
+        'キングジョージ': '英皇錦標', 'コックスプレート': '覺士盾', 'メルボルンC': '墨爾本盃',
+        '京都記念': '京都紀念', '中山記念': '中山紀念', '阪神大賞典': '阪神大賞典',
+        '日経賞': '日經賞', '金鯱賞': '金鯱賞', '毎日王冠': '每日王冠', '京都大賞典': '京都大賞典',
+        '神戸新聞杯': '神戶新聞盃', 'セントライト記念': '聖烈特紀念', '弥生賞': '彌生賞',
+        '共同通信杯': '共同通信盃', '東京スポーツ杯2歳S': '東京體育盃2歲錦標',
+        '東スポ杯2歳S': '東京體育盃2歲錦標', 'サウジアラビアRC': '沙烏地皇家盃',
+        '青葉賞': '青葉賞', '京都新聞杯': '京都新聞盃', '紫苑S': '紫苑錦標', 'ローズS': '玫瑰錦標',
+        'チューリップ賞': '鬱金香賞', 'フィリーズR': '雌馬預賽', 'フローラS': '芙羅拉錦標',
+        '札幌記念': '札幌紀念', '函館記念': '函館紀念', '新潟記念': '新潟紀念',
+        'オールカマー': '產經賞', 'アルゼンチン共和国杯': '阿根廷共和國盃',
+        'ステイヤーズS': '長途馬錦標', '目黒記念': '目黑紀念', '鳴尾記念': '鳴尾紀念',
+        '阪神C': '阪神盃', '富士S': '富士錦標', '京王杯SC': '京王盃春季盃',
+        'マイラーズC': '讀賣盃', '中山金杯': '中山金盃', '京都金杯': '京都金盃',
+        'アメリカJCC': '美國賽馬會盃', '日経新春杯': '日經新春盃', '東海S': '東海錦標',
+        '根岸S': '根岸錦標', 'シルクロードS': '絲路錦標', '阪急杯': '阪急盃',
+        'オーシャンS': '海洋錦標', 'スプリングS': '春季錦標', '毎日杯': '每日盃',
+        '帝王賞': '帝王賞', '東京大賞典': '東京大賞典', 'ジャパンダートクラシック': '日本泥地經典賽',
+        '新馬': '新馬賽', '未勝利': '未勝利賽', '1勝クラス': '1勝條件賽', '2勝クラス': '2勝條件賽', '3勝クラス': '3勝條件賽',
+      };
+      const __allKnownRaces = [...(typeof RACES !== 'undefined' ? RACES : []), ...(typeof RACES_2027 !== 'undefined' ? RACES_2027 : [])];
+      const __raceJaToZh = new Map();
+      __allKnownRaces.forEach(x => { if (x && x.nameJa && x.nameZh && x.nameZh !== x.nameJa) __raceJaToZh.set(x.nameJa.replace(/\s+/g, ''), x.nameZh); });
+      const __trVenue = (v) => {
+        const s = String(v || '—');
+        for (const [k, zh] of Object.entries(__venueZhMap)) { if (s.includes(k)) return s.replace(k, zh); }
+        return s;
+      };
+      const __trRace = (raw) => {
+        const orig = String(raw || '—');
+        const cleaned = orig.replace(/\((?:G[I123]+|Jpn[I123]+|J\.G[I123]+|L|OP)\)/gi, '').replace(/\s+/g, '');
+        if (__raceJaToZh.has(cleaned)) return __raceJaToZh.get(cleaned);
+        for (const [k, zh] of Object.entries(__raceZhDict)) { if (orig.includes(k)) return zh; }
+        let out = orig;
+        if (out.includes('記念')) out = out.replace(/記念/g, '紀念');
+        if (out.includes('賞')) out = out.replace(/賞/g, '賞');
+        if (out.includes('歳')) out = out.replace(/歳/g, '歲');
+        if (out.includes('牝')) out = out.replace(/牝/g, '雌');
+        return out === orig ? '' : out;
+      };
+
       const raceRowsHtml = races.length
         ? races.map(rc => {
             const fin = String(rc.finish ?? rc.rank ?? rc.pos ?? '—');
             const finCls = fin === '1' ? 'bg-amber-100 text-amber-900 font-black' : (fin === '2' ? 'bg-slate-200 text-slate-900 font-bold' : (fin === '3' ? 'bg-orange-100 text-orange-900 font-bold' : 'text-stone-700'));
+            const rRaw = rc.raceName || rc.name || '—';
+            const rZh = __trRace(rRaw);
+            const vZh = __trVenue(rc.course || rc.venue || '—');
+            const distTxt = rc.distanceRaw || rc.distance || '—';
+            const condTxt = rc.trackCond || rc.trackCondition || rc.condition || '—';
+            const titleCell = rZh && rZh !== rRaw
+              ? `<div class="text-xs font-bold text-stone-900">${escapeHtml(rZh)}</div><div class="text-[10px] text-stone-400 font-medium">${escapeHtml(rRaw)}</div>`
+              : `<div class="text-xs font-bold text-stone-900">${escapeHtml(rRaw)}</div>`;
             return `<tr class="hover:bg-stone-50">
               <td class="py-2 px-2.5 whitespace-nowrap text-[11px] text-stone-500">${escapeHtml(rc.date || '—')}</td>
-              <td class="py-2 px-2.5 whitespace-nowrap text-[11px] font-semibold text-stone-700">${escapeHtml(rc.course || rc.venue || '—')}</td>
-              <td class="py-2 px-2.5 text-xs font-bold text-stone-900">${escapeHtml(rc.raceName || rc.name || '—')}</td>
-              <td class="py-2 px-2.5 whitespace-nowrap text-[11px] text-stone-600">${escapeHtml(rc.distanceRaw || rc.distance || '—')}</td>
-              <td class="py-2 px-2.5 whitespace-nowrap text-[11px] text-stone-600">${escapeHtml(rc.trackCond || rc.trackCondition || rc.condition || '—')}</td>
+              <td class="py-2 px-2.5 whitespace-nowrap text-[11px] font-semibold text-stone-700">${escapeHtml(vZh)}</td>
+              <td class="py-2 px-2.5">${titleCell}</td>
+              <td class="py-2 px-2.5 whitespace-nowrap text-[11px] text-stone-600">${escapeHtml(distTxt)}</td>
+              <td class="py-2 px-2.5 whitespace-nowrap text-[11px] text-stone-600">${escapeHtml(condTxt)}</td>
               <td class="py-2 px-2.5 whitespace-nowrap text-center text-[11px] text-stone-600">${escapeHtml(String(rc.no ?? rc.horseNo ?? rc.post ?? '—'))}</td>
               <td class="py-2 px-2.5 whitespace-nowrap text-center text-[11px] text-stone-600">${escapeHtml(String(rc.popularity ?? rc.fav ?? '—'))}</td>
               <td class="py-2 px-2.5 whitespace-nowrap text-center"><span class="inline-block min-w-[26px] px-1.5 py-0.5 rounded text-xs ${finCls}">${escapeHtml(fin)}</span></td>
@@ -5020,6 +5185,37 @@
             </tr>`;
           }).join('')
         : `<tr><td colspan="12" class="py-6 text-center text-xs text-stone-400">此馬匹無生涯出賽紀錄（可能為種牡馬／繁殖牝馬或未出賽馬）</td></tr>`;
+
+      const raceCardsMobileHtml = races.length
+        ? races.map(rc => {
+            const fin = String(rc.finish ?? rc.rank ?? rc.pos ?? '—');
+            const finCls = fin === '1' ? 'bg-amber-100 text-amber-900 border-amber-300 font-black' : (fin === '2' ? 'bg-slate-200 text-slate-900 border-slate-300 font-bold' : (fin === '3' ? 'bg-orange-100 text-orange-900 border-orange-300 font-bold' : 'bg-stone-100 text-stone-700 border-stone-200 font-semibold'));
+            const rRaw = rc.raceName || rc.name || '—';
+            const rZh = __trRace(rRaw);
+            const vZh = __trVenue(rc.course || rc.venue || '—');
+            return `<div class="p-3 space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="text-[11px] text-stone-500 flex items-center gap-1.5 min-w-0">
+                  <span class="font-mono shrink-0">${escapeHtml(rc.date || '—')}</span>
+                  <span class="font-semibold text-stone-700 truncate">${escapeHtml(vZh)}</span>
+                </div>
+                <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md border text-xs ${finCls}">${escapeHtml(fin)} 着</span>
+              </div>
+              <div>
+                <div class="text-sm font-black text-stone-900 leading-snug">${escapeHtml(rZh && rZh !== rRaw ? rZh : rRaw)}</div>
+                ${rZh && rZh !== rRaw ? `<div class="text-[11px] text-stone-400">${escapeHtml(rRaw)}</div>` : ''}
+              </div>
+              <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] text-stone-600">
+                <span>${escapeHtml(rc.distanceRaw || rc.distance || '—')}</span>
+                <span>馬場 ${escapeHtml(rc.trackCond || rc.trackCondition || rc.condition || '—')}</span>
+                <span>${escapeHtml(rc.jockey || '—')}（${escapeHtml(String(rc.carry ?? rc.carryWeight ?? rc.weight ?? '—'))}）</span>
+                <span>${escapeHtml(String(rc.no ?? rc.horseNo ?? rc.post ?? '—'))}番・${escapeHtml(String(rc.popularity ?? rc.fav ?? '—'))}人氣</span>
+                <span class="font-mono text-stone-700">${escapeHtml(rc.time || '—')}</span>
+                <span class="text-stone-400">${escapeHtml(rc.horseWeight || rc.bodyWeight || '—')}</span>
+              </div>
+            </div>`;
+          }).join('')
+        : `<div class="py-6 text-center text-xs text-stone-400">此馬匹無生涯出賽紀錄（可能為種牡馬／繁殖牝馬或未出賽馬）</div>`;
 
       body.innerHTML = `
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
@@ -5063,7 +5259,8 @@
             <h4 class="text-xs font-black text-stone-800">完整生涯戰績（共 ${races.length} 場）</h4>
             ${profile.sourceUrl ? `<a href="${escapeHtml(profile.sourceUrl)}" target="_blank" rel="noopener" class="text-[11px] font-bold text-turf-800 hover:underline">netkeiba 原始頁面 ↗</a>` : ''}
           </div>
-          <div class="overflow-x-auto">
+          <div class="sm:hidden divide-y divide-stone-100">${raceCardsMobileHtml}</div>
+          <div class="hidden sm:block overflow-x-auto">
             <table class="w-full text-left border-collapse">
               <thead class="bg-stone-50 border-b border-stone-200 text-[10px] text-stone-500 font-bold">
                 <tr>
