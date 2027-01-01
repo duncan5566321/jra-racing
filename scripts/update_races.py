@@ -108,7 +108,7 @@ def is_clean_name(s: str) -> bool:
 
 def fetch_html(url: str, timeout: int = 18, encoding_hint: str | None = None) -> str | None:
     try:
-        time.sleep(random.uniform(1.0, 2.2))
+        time.sleep(random.uniform(0.55, 1.15))
         r = requests.get(url, headers=HEADERS, timeout=timeout)
         if r.status_code != 200:
             print(f"[WARN] HTTP {r.status_code}: {url}")
@@ -214,7 +214,7 @@ def jra_race_links(yyyymmdd: str) -> list[dict]:
         if not title:
             continue
         out.append({"raceId": f"jra_{yyyymmdd}_{len(out)+1}", "title": title, "href": href, "source": "jra"})
-    return out[:12]
+    return out[:40]
 
 
 def jra_entries_from_url(url: str) -> list[dict]:
@@ -276,7 +276,7 @@ def yahoo_race_links(yyyymmdd: str) -> list[dict]:
         m = re.search(r"/race/(?:denma|result|index)/(\d+)", href)
         rid = m.group(1) if m else f"yahoo_{yyyymmdd}_{len(out)+1}"
         out.append({"raceId": f"yahoo_{rid}", "title": title, "href": href, "source": "sports_yahoo"})
-    return out[:12]
+    return out[:40]
 
 
 def yahoo_entries_from_url(url: str) -> list[dict]:
@@ -319,9 +319,11 @@ def keibalab_race_links(yyyymmdd: str, venue_names: list[str]) -> list[dict]:
         vcode = VENUE_NAME_TO_CODE.get(vname)
         if not vcode:
             continue
-        rid = f"{yyyymmdd}{vcode}11"
-        url = f"https://www.keibalab.jp/db/race/{rid}/syutsuba.html"
-        out.append({"raceId": f"klab_{rid}", "title": f"{vname}11R", "href": url, "source": "keibalab"})
+        for rno in range(1, 13):
+            rr = f"{rno:02d}"
+            rid = f"{yyyymmdd}{vcode}{rr}"
+            url = f"https://www.keibalab.jp/db/race/{rid}/syutsuba.html"
+            out.append({"raceId": f"klab_{rid}", "title": f"{vname}{rno}R", "href": url, "source": "keibalab"})
     return out
 
 
@@ -355,49 +357,88 @@ def keibalab_entries_from_url(url: str) -> list[dict]:
     return entries
 
 
-def fetch_date_with_fallback(yyyymmdd: str, venue_names: list[str]) -> tuple[str, list[dict]]:
-    """Try netkeiba -> JRA -> sports.yahoo.co.jp -> keibalab until entries are returned."""
+def is_card_fresh_and_final(existing_card: dict | None, now_jst: datetime, ttl_hours: float = 6.0) -> bool:
+    """Skip re-fetching if a racecard already has final post numbers (no) and was updated recently."""
+    if not existing_card:
+        return False
+    entries = existing_card.get("entries") or []
+    if len(entries) < 4:
+        return False
+    with_no = sum(1 for e in entries if str(e.get("no") or "").strip().isdigit())
+    if with_no < len(entries) * 0.8:
+        return False  # Still 特別登録 (no final 馬番 yet) — re-fetch to catch official 出馬表!
+    ts_str = existing_card.get("updatedAt") or ""
+    if not ts_str:
+        return False
+    try:
+        dt = datetime.fromisoformat(ts_str)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=JST)
+        return (now_jst - dt).total_seconds() < ttl_hours * 3600
+    except Exception:
+        return False
+
+
+def fetch_date_with_fallback(
+    yyyymmdd: str,
+    venue_names: list[str],
+    existing_cards: dict,
+    now_jst: datetime,
+) -> tuple[str, list[dict]]:
+    """Try netkeiba -> JRA -> sports.yahoo.co.jp -> keibalab for ALL 1R-12R races."""
     # 1. netkeiba
     links = netkeiba_race_list(yyyymmdd)
     results = []
+    skipped = 0
     if links:
-        for rl in links[:12]:
-            if not rl["raceId"].endswith("11"):
+        for rl in links[:40]:
+            if is_card_fresh_and_final(existing_cards.get(rl["raceId"]), now_jst):
+                skipped += 1
                 continue
             entries = netkeiba_entries(rl["raceId"])
             if entries:
                 results.append({**rl, "entries": entries})
-        if results:
+        if results or skipped > 0:
+            print(f"  netkeiba date={yyyymmdd}: fetched={len(results)}, cached_skip={skipped}, total_links={len(links)}")
             return "netkeiba", results
     print(f"[FALLBACK] date={yyyymmdd}: netkeiba returned 0 entries; trying jra.go.jp")
 
     # 2. JRA official
     j_links = jra_race_links(yyyymmdd)
-    for rl in j_links[:6]:
+    for rl in j_links[:36]:
+        if is_card_fresh_and_final(existing_cards.get(rl["raceId"]), now_jst):
+            skipped += 1
+            continue
         entries = jra_entries_from_url(rl["href"])
         if entries:
             results.append({**rl, "entries": entries})
-    if results:
+    if results or skipped > 0:
         return "jra", results
     print(f"[FALLBACK] date={yyyymmdd}: jra.go.jp returned 0 entries; trying sports.yahoo.co.jp")
 
     # 3. Yahoo! JAPAN Sports Navi Keiba
     y_links = yahoo_race_links(yyyymmdd)
-    for rl in y_links[:6]:
+    for rl in y_links[:36]:
+        if is_card_fresh_and_final(existing_cards.get(rl["raceId"]), now_jst):
+            skipped += 1
+            continue
         entries = yahoo_entries_from_url(rl["href"])
         if entries:
             results.append({**rl, "entries": entries})
-    if results:
+    if results or skipped > 0:
         return "sports_yahoo", results
     print(f"[FALLBACK] date={yyyymmdd}: sports.yahoo.co.jp returned 0 entries; trying keibalab.jp")
 
-    # 4. Keibalab
+    # 4. Keibalab (all 1R-12R per venue)
     k_links = keibalab_race_links(yyyymmdd, venue_names)
     for rl in k_links:
+        if is_card_fresh_and_final(existing_cards.get(rl["raceId"]), now_jst):
+            skipped += 1
+            continue
         entries = keibalab_entries_from_url(rl["href"])
         if entries:
             results.append({**rl, "entries": entries})
-    if results:
+    if results or skipped > 0:
         return "keibalab", results
 
     return "none", []
@@ -425,9 +466,9 @@ def main():
 
     for d in dates:
         venues = sorted({str(t.get("venue") or "").strip() for t in targets if t["_date"].replace("-", "") == d and t.get("venue")})
-        source_name, cards = fetch_date_with_fallback(d, venues)
+        source_name, cards = fetch_date_with_fallback(d, venues, latest.get('liveRacecards') or {}, now_jst)
         sources_used[d] = source_name
-        print(f"[SOURCE] date={d} -> {source_name} ({len(cards)} main racecards)")
+        print(f"[SOURCE] date={d} -> {source_name} ({len(cards)} racecards across 1R-12R)")
         for card in cards:
             entries = card["entries"]
             for e in entries:
