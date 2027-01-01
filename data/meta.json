@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "2.0-decoupled",
+  "generatedAt": "2027-01-01T07:01:58Z",
+  "coursesCount": 10,
+  "races2026Count": 3468,
+  "races2027Count": 1425,
+  "builtinRaceDataCount": 142,
+  "horsesTotalProfiles": 3546,
+  "horsesMainList": 1006,
+  "horsesPedigreeParents": 2540,
+  "horsesTotalCareerRaces": 23592,
+  "namesTranslatedCount": 1006,
+  "namesHkjcVerifiedCount": 40,
+  "namesManualCount": 966,
+  "paths": {
+    "courses": "data/courses.json",
+    "dates": "data/schedule/dates.json",
+    "races2026": "data/schedule/2026_races.json",
+    "races2027": "data/schedule/2027_races.json",
+    "builtinRaceData": "data/schedule/builtin_race_data.json",
+    "latest": "data/latest.json",
+    "horseNames": "data/horses/names.json",
+    "horseIndex": "data/horses/index.json",
+    "horseProfileDir": "data/horses/profiles/",
+    "courseMapPage": "course_map.html"
+  }
+}

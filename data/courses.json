@@ -1,0 +1,644 @@
+{
+  "schemaVersion": "1.0",
+  "updatedAt": "2026-12-31",
+  "source": "JRA 公式コース紹介 (基準 A コース)",
+  "courses": [
+    {
+      "id": "tokyo",
+      "key": "東京",
+      "name": "東京競馬場",
+      "nameJa": "東京競馬場",
+      "nameEn": "Tokyo Racecourse",
+      "region": "關東",
+      "prefecture": "東京都府中市",
+      "lat": 35.6626,
+      "lng": 139.4852,
+      "dir": "左轉",
+      "grass": "暖季草（野芝）＋洋芝",
+      "slopeLabel": "緩上坡（高差約2.0m）",
+      "hasSteepSlope": false,
+      "turf": {
+        "lapM": 2083.1,
+        "straightM": 525.9,
+        "elevM": 2.7,
+        "outerLapM": null,
+        "outerStraightM": null,
+        "outerElevM": null,
+        "distances": [
+          1400,
+          1600,
+          1800,
+          2000,
+          2300,
+          2400,
+          2500,
+          2600,
+          3400
+        ]
+      },
+      "dirt": {
+        "lapM": 1899.0,
+        "straightM": 501.6,
+        "elevM": 2.5,
+        "distances": [
+          1200,
+          1300,
+          1400,
+          1600,
+          2100,
+          2400
+        ]
+      },
+      "majorG1": [
+        "日本達比",
+        "日本盃",
+        "天皇賞（秋）",
+        "安田紀念",
+        "橡樹大賽",
+        "維多利亞一哩賽",
+        "NHK一哩盃",
+        "二月錦標"
+      ],
+      "tags": [
+        "大箱",
+        "長直線",
+        "瞬發力勝負"
+      ],
+      "biasSummary": "日本規模最大等級的寬闊場地，直線極長且帶緩上坡，較難靠純領放一路到底，極考驗末腳瞬發力與綜合實力。",
+      "profilePoints": [
+        0.7,
+        0.2,
+        0.0,
+        0.3,
+        0.6,
+        0.2,
+        0.7
+      ]
+    },
+    {
+      "id": "nakayama",
+      "key": "中山",
+      "name": "中山競馬場",
+      "nameJa": "中山競馬場",
+      "nameEn": "Nakayama Racecourse",
+      "region": "關東",
+      "prefecture": "千葉縣船橋市",
+      "lat": 35.7259,
+      "lng": 139.9616,
+      "dir": "右轉",
+      "grass": "暖季草（野芝）＋洋芝",
+      "slopeLabel": "急坂（高低差2.2m，最大2.24%）",
+      "hasSteepSlope": true,
+      "turf": {
+        "lapM": 1667.1,
+        "straightM": 310.0,
+        "elevM": 5.3,
+        "outerLapM": 1839.7,
+        "outerStraightM": 310.0,
+        "outerElevM": 5.3,
+        "distances": [
+          1200,
+          1600,
+          1800,
+          2000,
+          2200,
+          2500,
+          2600,
+          3200,
+          3600
+        ]
+      },
+      "dirt": {
+        "lapM": 1493.0,
+        "straightM": 308.0,
+        "elevM": 4.5,
+        "distances": [
+          1000,
+          1200,
+          1700,
+          1800,
+          2400,
+          2500
+        ]
+      },
+      "majorG1": [
+        "有馬紀念",
+        "皐月賞",
+        "短途馬錦標",
+        "希望錦標",
+        "中山大障害",
+        "中山格蘭跳躍"
+      ],
+      "tags": [
+        "小回り",
+        "高低差第一",
+        "終點急坂"
+      ],
+      "biasSummary": "全 JRA 場地高低差最大（草地 5.3m），直線短但終點前有著名的急坂，考驗力量、耐熱力與彎道機動力。",
+      "profilePoints": [
+        0.5,
+        1.0,
+        0.7,
+        0.3,
+        0.1,
+        0.0,
+        0.85
+      ]
+    },
+    {
+      "id": "hanshin",
+      "key": "阪神",
+      "name": "阪神競馬場",
+      "nameJa": "阪神競馬場",
+      "nameEn": "Hanshin Racecourse",
+      "region": "關西",
+      "prefecture": "兵庫縣寶塚市",
+      "lat": 34.7798,
+      "lng": 135.3601,
+      "dir": "右轉",
+      "grass": "暖季草（野芝）＋洋芝",
+      "slopeLabel": "急坂（高低差約1.8m）",
+      "hasSteepSlope": true,
+      "turf": {
+        "lapM": 1689.0,
+        "straightM": 356.5,
+        "elevM": 1.9,
+        "outerLapM": 2089.0,
+        "outerStraightM": 473.6,
+        "outerElevM": 2.4,
+        "distances": [
+          1200,
+          1400,
+          1600,
+          1800,
+          2000,
+          2200,
+          2400,
+          2600,
+          3000,
+          3200
+        ]
+      },
+      "dirt": {
+        "lapM": 1517.6,
+        "straightM": 352.7,
+        "elevM": 1.6,
+        "distances": [
+          1200,
+          1400,
+          1800,
+          2000,
+          2600
+        ]
+      },
+      "majorG1": [
+        "寶塚紀念",
+        "大阪盃",
+        "櫻花賞",
+        "阪神JF",
+        "朝日盃FS"
+      ],
+      "tags": [
+        "內外雙圈",
+        "右轉長直線",
+        "終點急坂"
+      ],
+      "biasSummary": "外圈直線長達 473.6m（右轉最長），較能直觀反映實力；內圈緊湊但一樣要面對終點前急坂考驗。",
+      "profilePoints": [
+        0.4,
+        0.1,
+        0.3,
+        0.6,
+        0.4,
+        0.1,
+        0.75
+      ]
+    },
+    {
+      "id": "kyoto",
+      "key": "京都",
+      "name": "京都競馬場",
+      "nameJa": "京都競馬場",
+      "nameEn": "Kyoto Racecourse",
+      "region": "關西",
+      "prefecture": "京都府京都市伏見區",
+      "lat": 34.9062,
+      "lng": 135.7248,
+      "dir": "右轉",
+      "grass": "暖季草（野芝）＋洋芝",
+      "slopeLabel": "平坦直線（3彎淀之坂）",
+      "hasSteepSlope": false,
+      "turf": {
+        "lapM": 1782.8,
+        "straightM": 328.4,
+        "elevM": 3.1,
+        "outerLapM": 1894.3,
+        "outerStraightM": 403.7,
+        "outerElevM": 4.3,
+        "distances": [
+          1100,
+          1200,
+          1400,
+          1600,
+          1800,
+          2000,
+          2200,
+          2400,
+          3000,
+          3200
+        ]
+      },
+      "dirt": {
+        "lapM": 1607.6,
+        "straightM": 329.1,
+        "elevM": 3.0,
+        "distances": [
+          1000,
+          1100,
+          1200,
+          1400,
+          1800,
+          1900,
+          2600
+        ]
+      },
+      "majorG1": [
+        "天皇賞（春）",
+        "菊花賞",
+        "秋華賞",
+        "伊莉莎白女皇盃",
+        "一哩冠軍賽"
+      ],
+      "tags": [
+        "淀之坂",
+        "直線平坦",
+        "內外雙圈"
+      ],
+      "biasSummary": "最大特色是 3 彎前的「淀之坂」起伏與完全平坦的終點直線，下坡加速轉入直線的節奏極為關鍵。",
+      "profilePoints": [
+        0.1,
+        0.1,
+        0.25,
+        0.95,
+        0.3,
+        0.1,
+        0.1
+      ]
+    },
+    {
+      "id": "chukyo",
+      "key": "中京",
+      "name": "中京競馬場",
+      "nameJa": "中京競馬場",
+      "nameEn": "Chukyo Racecourse",
+      "region": "東海",
+      "prefecture": "愛知縣豐明市",
+      "lat": 35.0669,
+      "lng": 136.9922,
+      "dir": "左轉",
+      "grass": "暖季草（野芝）＋洋芝",
+      "slopeLabel": "急坂（最大2.0%）",
+      "hasSteepSlope": true,
+      "turf": {
+        "lapM": 1705.9,
+        "straightM": 412.5,
+        "elevM": 3.5,
+        "outerLapM": null,
+        "outerStraightM": null,
+        "outerElevM": null,
+        "distances": [
+          1200,
+          1300,
+          1400,
+          1600,
+          2000,
+          2200,
+          3000
+        ]
+      },
+      "dirt": {
+        "lapM": 1530.0,
+        "straightM": 410.7,
+        "elevM": 3.4,
+        "distances": [
+          1200,
+          1400,
+          1800,
+          1900,
+          2500
+        ]
+      },
+      "majorG1": [
+        "高松宮紀念",
+        "冠軍盃"
+      ],
+      "tags": [
+        "螺旋彎道",
+        "長直線",
+        "終點急坂"
+      ],
+      "biasSummary": "左轉加上 412.5m 長直線與陡坂（坡度僅次於中山），同時考驗耐力與彎道加速。",
+      "profilePoints": [
+        0.2,
+        0.5,
+        0.9,
+        0.7,
+        0.4,
+        0.1,
+        0.8
+      ]
+    },
+    {
+      "id": "niigata",
+      "key": "新潟",
+      "name": "新潟競馬場",
+      "nameJa": "新潟競馬場",
+      "nameEn": "Niigata Racecourse",
+      "region": "東北·北陸",
+      "prefecture": "新潟縣新潟市北區",
+      "lat": 37.9498,
+      "lng": 139.1859,
+      "dir": "左轉",
+      "grass": "暖季草（野芝）",
+      "slopeLabel": "平坦直線（無急坂）",
+      "hasSteepSlope": false,
+      "turf": {
+        "lapM": 1623.0,
+        "straightM": 358.7,
+        "elevM": 0.8,
+        "outerLapM": 2223.0,
+        "outerStraightM": 658.7,
+        "outerElevM": 2.2,
+        "distances": [
+          1000,
+          1200,
+          1400,
+          1600,
+          1800,
+          2000,
+          2200,
+          2400,
+          3000,
+          3200
+        ]
+      },
+      "dirt": {
+        "lapM": 1472.5,
+        "straightM": 353.9,
+        "elevM": 0.6,
+        "distances": [
+          1000,
+          1200,
+          1700,
+          1800,
+          2500
+        ]
+      },
+      "majorG1": [],
+      "tags": [
+        "全日本最長直線",
+        "直線1000m",
+        "平坦高速"
+      ],
+      "biasSummary": "擁有全日本最長的外圈直線（658.7m）與獨特的直線 1000m 賽道，末腳決勝傾向非常鮮明。",
+      "profilePoints": [
+        0.2,
+        0.2,
+        0.2,
+        0.7,
+        0.4,
+        0.15,
+        0.15
+      ]
+    },
+    {
+      "id": "fukushima",
+      "key": "福島",
+      "name": "福島競馬場",
+      "nameJa": "福島競馬場",
+      "nameEn": "Fukushima Racecourse",
+      "region": "東北·北陸",
+      "prefecture": "福島縣福島市",
+      "lat": 37.7647,
+      "lng": 140.4852,
+      "dir": "右轉",
+      "grass": "暖季草（野芝）",
+      "slopeLabel": "起伏平緩",
+      "hasSteepSlope": false,
+      "turf": {
+        "lapM": 1600.0,
+        "straightM": 292.0,
+        "elevM": 1.9,
+        "outerLapM": null,
+        "outerStraightM": null,
+        "outerElevM": null,
+        "distances": [
+          1000,
+          1200,
+          1700,
+          1800,
+          2000,
+          2600
+        ]
+      },
+      "dirt": {
+        "lapM": 1444.6,
+        "straightM": 295.7,
+        "elevM": 2.1,
+        "distances": [
+          1000,
+          1150,
+          1700,
+          2400
+        ]
+      },
+      "majorG1": [],
+      "tags": [
+        "最小周長",
+        "小回り",
+        "先行有利"
+      ],
+      "biasSummary": "JRA 10 場中草地 1 周最短（1600m），直線短且彎道緊，有利於內檔與搶位積極的逃／先行馬。",
+      "profilePoints": [
+        0.5,
+        0.2,
+        0.1,
+        0.65,
+        0.6,
+        0.3,
+        0.4
+      ]
+    },
+    {
+      "id": "kokura",
+      "key": "小倉",
+      "name": "小倉競馬場",
+      "nameJa": "小倉競馬場",
+      "nameEn": "Kokura Racecourse",
+      "region": "九州",
+      "prefecture": "福岡縣北九州市",
+      "lat": 33.8371,
+      "lng": 130.8781,
+      "dir": "右轉",
+      "grass": "暖季草（野芝）",
+      "slopeLabel": "直線平坦（2彎高點）",
+      "hasSteepSlope": false,
+      "turf": {
+        "lapM": 1615.1,
+        "straightM": 293.0,
+        "elevM": 3.0,
+        "outerLapM": null,
+        "outerStraightM": null,
+        "outerElevM": null,
+        "distances": [
+          1000,
+          1200,
+          1700,
+          1800,
+          2000,
+          2600
+        ]
+      },
+      "dirt": {
+        "lapM": 1445.4,
+        "straightM": 291.3,
+        "elevM": 2.9,
+        "distances": [
+          1000,
+          1700,
+          2400
+        ]
+      },
+      "majorG1": [],
+      "tags": [
+        "小回り",
+        "下坡高速",
+        "先行有利"
+      ],
+      "biasSummary": "2 彎最高點一路下坡至終點，節奏偏快且直線短無急坂，通常利於スピード型與積極前領馬。",
+      "profilePoints": [
+        0.3,
+        0.9,
+        0.7,
+        0.45,
+        0.25,
+        0.1,
+        0.1
+      ]
+    },
+    {
+      "id": "sapporo",
+      "key": "札幌",
+      "name": "札幌競馬場",
+      "nameJa": "札幌競馬場",
+      "nameEn": "Sapporo Racecourse",
+      "region": "北海道",
+      "prefecture": "北海道札幌市中央區",
+      "lat": 43.0766,
+      "lng": 141.3264,
+      "dir": "右轉",
+      "grass": "洋芝",
+      "slopeLabel": "全場最平坦（高差僅0.7m）",
+      "hasSteepSlope": false,
+      "turf": {
+        "lapM": 1640.9,
+        "straightM": 266.1,
+        "elevM": 0.7,
+        "outerLapM": null,
+        "outerStraightM": null,
+        "outerElevM": null,
+        "distances": [
+          1000,
+          1200,
+          1500,
+          1800,
+          2000,
+          2600
+        ]
+      },
+      "dirt": {
+        "lapM": 1487.0,
+        "straightM": 264.3,
+        "elevM": 0.9,
+        "distances": [
+          1000,
+          1700,
+          2400
+        ]
+      },
+      "majorG1": [],
+      "tags": [
+        "純洋芝",
+        "極平坦",
+        "大彎圓形"
+      ],
+      "biasSummary": "JRA 最平坦的草地場地（高低差僅 0.7m），彎道半徑大且近似圓形，考驗持續力與洋芝適性。",
+      "profilePoints": [
+        0.25,
+        0.2,
+        0.22,
+        0.28,
+        0.25,
+        0.22,
+        0.25
+      ]
+    },
+    {
+      "id": "hakodate",
+      "key": "函館",
+      "name": "函館競馬場",
+      "nameJa": "函館競馬場",
+      "nameEn": "Hakodate Racecourse",
+      "region": "北海道",
+      "prefecture": "北海道函館市",
+      "lat": 41.7805,
+      "lng": 140.7717,
+      "dir": "右轉",
+      "grass": "洋芝",
+      "slopeLabel": "連續起伏（高差3.5m）",
+      "hasSteepSlope": false,
+      "turf": {
+        "lapM": 1626.6,
+        "straightM": 262.1,
+        "elevM": 3.5,
+        "outerLapM": null,
+        "outerStraightM": null,
+        "outerElevM": null,
+        "distances": [
+          1000,
+          1200,
+          1700,
+          1800,
+          2000,
+          2600
+        ]
+      },
+      "dirt": {
+        "lapM": 1475.8,
+        "straightM": 260.3,
+        "elevM": 3.5,
+        "distances": [
+          1000,
+          1700,
+          2400
+        ]
+      },
+      "majorG1": [],
+      "tags": [
+        "純洋芝",
+        "最短直線",
+        "高差3.5m"
+      ],
+      "biasSummary": "草地與泥地直線都是全日本最短（262.1m／260.3m），但高低差卻達 3.5m，極考驗洋芝力量與早段站位。",
+      "profilePoints": [
+        0.4,
+        0.1,
+        0.35,
+        0.8,
+        0.9,
+        0.55,
+        0.35
+      ]
+    }
+  ]
+}
