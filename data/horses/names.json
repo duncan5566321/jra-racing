@@ -1,9 +1,9 @@
 {
   "schemaVersion": "1.0",
   "generatedAt": "2027-01-01T07:01:58Z",
-  "totalNames": 1506,
+  "totalNames": 1968,
   "hkjcCount": 40,
-  "manualCount": 1466,
+  "manualCount": 1928,
   "names": {
     "クロワデュノール": {
       "zh": "北十字星",
@@ -9424,6 +9424,2778 @@
       "en": "",
       "isHKJC": false,
       "source": "sire_manual_batch"
+    },
+    "ウオッカ": {
+      "zh": "伏特加",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "メジロマックイーン": {
+      "zh": "目白麥昆",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "エアグルーヴ": {
+      "zh": "氣槽",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "シンボリルドルフ": {
+      "zh": "魯道夫象徵",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "ダンスパートナー": {
+      "zh": "舞伴",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "アパパネ": {
+      "zh": "夏威夷鳥",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "アドマイヤグルーヴ": {
+      "zh": "愛慕氣槽",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "デュランダル": {
+      "zh": "杜蘭達爾",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "スマートレイアー": {
+      "zh": "醒目層次",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "トゥザヴィクトリー": {
+      "zh": "邁向勝利",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "シーキングザパール": {
+      "zh": "採珠",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "ファレノプシス": {
+      "zh": "蝴蝶蘭",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "ニホンピロウイナー": {
+      "zh": "日本皮羅勝者",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "ヌーヴォレコルト": {
+      "zh": "新紀錄",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "ニシノフラワー": {
+      "zh": "西野花",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "フサイチエアデール": {
+      "zh": "房一艾爾代爾",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "ノームコア": {
+      "zh": "樸素無華",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "フラワーパーク": {
+      "zh": "花公園",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "ローズバド": {
+      "zh": "玫瑰花蕾",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "レッドディザイア": {
+      "zh": "紅色渴望",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "ビハインドザマスク": {
+      "zh": "面具之後",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "スカーレットブーケ": {
+      "zh": "緋紅花束",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "ダイナアクトレス": {
+      "zh": "戴娜女演員",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "ラキシス": {
+      "zh": "命運女神",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "シンハライト": {
+      "zh": "錫蘭寶石",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "ゴールドティアラ": {
+      "zh": "金色冠冕",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "クロカミ": {
+      "zh": "黑髮",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "メジロモントレー": {
+      "zh": "目白蒙特雷",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "フサイチコンコルド": {
+      "zh": "房一協和",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "シーザリオ": {
+      "zh": "西沙里奧",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "ファビラスラフイン": {
+      "zh": "非凡笑聲",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "アイリッシュダンス": {
+      "zh": "愛爾蘭舞",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "アヴェンチュラ": {
+      "zh": "冒險",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "アニメイトバイオ": {
+      "zh": "活力寶",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "エピセアローム": {
+      "zh": "香料芬芳",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "マルカコマチ": {
+      "zh": "丸香小町",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "スターバレリーナ": {
+      "zh": "星光芭蕾",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "トウショウボーイ": {
+      "zh": "東商男孩",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "アンドラステ": {
+      "zh": "安德拉斯特",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "エリンコート": {
+      "zh": "愛爾蘭庭院",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "エアトゥーレ": {
+      "zh": "圖勒之風",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "メガミゲラン": {
+      "zh": "女神嬌蘭",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "アグネスフローラ": {
+      "zh": "愛麗花神",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "ダイナカール": {
+      "zh": "戴娜卡爾",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "イルバチオ": {
+      "zh": "一吻",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "リラヴァティ": {
+      "zh": "麗拉瓦蒂",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "ニュースヴァリュー": {
+      "zh": "新聞價值",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "Singspiel": {
+      "zh": "歌唱劇",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "Lando": {
+      "zh": "蘭多",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "エンシェントヒル": {
+      "zh": "古老之丘",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "マイネヌーヴェル": {
+      "zh": "麥內新星",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "グランパドドゥ": {
+      "zh": "大雙人舞",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "クイーンソネット": {
+      "zh": "女王十四行詩",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "ニシノマナムスメ": {
+      "zh": "西野千金",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "ダンスアミーガ": {
+      "zh": "舞動摯友",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "レインボーアンバー": {
+      "zh": "彩虹琥珀",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "ペイシャフェリス": {
+      "zh": "佩沙費利斯",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "フロアクラフト": {
+      "zh": "舞池工藝",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "フラワータテヤマ": {
+      "zh": "立山之花",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "ピエナビーナス": {
+      "zh": "盈滿維納斯",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "ヴァフラーム": {
+      "zh": "瓦弗拉姆",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "バイラリーナ": {
+      "zh": "女舞者",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "クルミナル": {
+      "zh": "巔峰",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "ロンドンブリッジ": {
+      "zh": "倫敦大橋",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "ダンスオールナイト": {
+      "zh": "徹夜共舞",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "ヤマカツマリリン": {
+      "zh": "山勝瑪麗蓮",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "フルールシチー": {
+      "zh": "花之城",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "サンタフェトレイル": {
+      "zh": "聖塔菲古道",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "コルコバード": {
+      "zh": "基督山",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "チリエージェ": {
+      "zh": "櫻桃",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "バンゴール": {
+      "zh": "班戈",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "メジェール": {
+      "zh": "梅傑爾",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "レディブロンド": {
+      "zh": "金髮淑女",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "レンドフェリーチェ": {
+      "zh": "帶來幸福",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "ミュージアムヒル": {
+      "zh": "博物館山丘",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "パールシャドウ": {
+      "zh": "珍珠魅影",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "ツルマルオトメ": {
+      "zh": "鶴丸少女",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "アドマイヤミヤビ": {
+      "zh": "愛慕雅緻",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "アスクコマンダー": {
+      "zh": "問訊指揮官",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "カラフルブラッサム": {
+      "zh": "多彩盛開",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "メジロティターン": {
+      "zh": "目白泰坦",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "トレンドハンター": {
+      "zh": "趨勢獵人",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "エイシンブライドル": {
+      "zh": "榮進韁繩",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "サウンドリアーナ": {
+      "zh": "聲音蕾哈娜",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "クイーンオリーブ": {
+      "zh": "橄欖女王",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "ラタフィア": {
+      "zh": "甜果酒",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "レディブラッサム": {
+      "zh": "花漾淑女",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "サムシングジャスト": {
+      "zh": "恰如其分",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "フレンチノワール": {
+      "zh": "法式黑",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "ダイワズーム": {
+      "zh": "大和變焦",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "イブキスタイリスト": {
+      "zh": "伊吹造型師",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "ユメノオーラ": {
+      "zh": "夢之光環",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "ヒラボクビジン": {
+      "zh": "平牧美人",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "パラダイスガーデン": {
+      "zh": "天堂花園",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "タイキメビウス": {
+      "zh": "大樹莫比烏斯",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "ヤマニンパピオネ": {
+      "zh": "山人彩蝶",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "マダムチェロキー": {
+      "zh": "切羅基夫人",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "イントゥザグルーヴ": {
+      "zh": "投入律動",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "ツィンクルブライド": {
+      "zh": "閃亮新娘",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "マチカネハヤテ": {
+      "zh": "待兼疾風",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "チャーチクワイア": {
+      "zh": "教堂唱詩班",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "フォルナリーナ": {
+      "zh": "福納麗娜",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "エンドレスノット": {
+      "zh": "無盡結",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "ナショナルフラッグ": {
+      "zh": "國旗",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "アフレタータ": {
+      "zh": "疾速樂章",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "マエストラーレ": {
+      "zh": "西北風",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "アドマイヤサンデー": {
+      "zh": "愛慕週日",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "リラコサージュ": {
+      "zh": "丁香胸花",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "ブチコ": {
+      "zh": "布奇科",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "タガノミューチャン": {
+      "zh": "高野小喵",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "ネームヴァリュー": {
+      "zh": "名聲價值",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "ラドラーダ": {
+      "zh": "黃金之路",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "キャンディバローズ": {
+      "zh": "糖果巴羅斯",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "シャンデリアハウス": {
+      "zh": "水晶燈屋",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "エッジースタイル": {
+      "zh": "前衛風格",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "ソルティビッド": {
+      "zh": "鹹味出價",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "スカイキューティー": {
+      "zh": "天空甜心",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "プリディカメント": {
+      "zh": "困境",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "ナイキフェイバー": {
+      "zh": "勝利恩惠",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "シャダイハマナス": {
+      "zh": "社台濱梨",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "ミスドバウィ": {
+      "zh": "杜拜威小姐",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "ワイドサファイア": {
+      "zh": "寬廣藍寶",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "バイラオーラ": {
+      "zh": "佛朗明哥女舞者",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "メジロスプレンダー": {
+      "zh": "目白光輝",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "アグネスレディー": {
+      "zh": "愛麗淑女",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "チカリータ": {
+      "zh": "奇卡麗塔",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "アドマイヤサブリナ": {
+      "zh": "愛慕莎布麗娜",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "アルミレーナ": {
+      "zh": "阿爾米蕾娜",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "アスピリンスノー": {
+      "zh": "阿斯匹靈雪",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "スカラシップ": {
+      "zh": "獎學金",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "スウィートダンス": {
+      "zh": "甜蜜舞步",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "オトメゴコロ": {
+      "zh": "少女心",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "ダンサール": {
+      "zh": "丹薩爾",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "コスモクリスタル": {
+      "zh": "宇宙水晶",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "フィルムフランセ": {
+      "zh": "法國電影",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "トキオリアリティー": {
+      "zh": "東京實感",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "エレクトロアート": {
+      "zh": "電子藝術",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "トウカイライフ": {
+      "zh": "東海人生",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "ウィルパワー": {
+      "zh": "意志力",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "ヒーラ": {
+      "zh": "海拉",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "ポイントフラッグ": {
+      "zh": "點旗",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "アースプレイ": {
+      "zh": "大地祈禱",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "シルバーポジー": {
+      "zh": "銀色花束",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "ザラストドロップ": {
+      "zh": "最後一滴",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "ゴールドチャリス": {
+      "zh": "金聖杯",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "スノースタイル": {
+      "zh": "雪國風格",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "メイショウスイヅキ": {
+      "zh": "名將水月",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "オーシュペール": {
+      "zh": "超級之水",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "ブルークランズ": {
+      "zh": "藍克蘭斯",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "キャレモンショコラ": {
+      "zh": "純粹巧克力",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "ティアーモ": {
+      "zh": "我愛你",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "エバーミランダ": {
+      "zh": "永恆米蘭達",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "ヒルダ": {
+      "zh": "希爾達",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "ネヴァーハーツ": {
+      "zh": "永不傷心",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "ナムラリコリス": {
+      "zh": "名村石蒜",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "ユーワラムジェット": {
+      "zh": "友和衝壓引擎",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "クリスマスローズ": {
+      "zh": "聖誕玫瑰",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "レネットグルーヴ": {
+      "zh": "蕾妮特氣槽",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "リープオブフェイス": {
+      "zh": "信心之躍",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "ヤマニンプードレ": {
+      "zh": "山人香粉",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "ココ": {
+      "zh": "可可",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "マチカネハツシマダ": {
+      "zh": "待兼初島田",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "サワヤカプリンセス": {
+      "zh": "清爽公主",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "ファヴォリ": {
+      "zh": "寵兒",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "ラバヤデール": {
+      "zh": "印度舞姬",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "ケイティーズハート": {
+      "zh": "凱蒂之心",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "フラル": {
+      "zh": "弗拉爾",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "サマーエタニティ": {
+      "zh": "夏日永恆",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "ジャポニカーラ": {
+      "zh": "日本風華",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "ラユロット": {
+      "zh": "拉尤洛特",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "メリュジーヌ": {
+      "zh": "梅露辛",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "ハナランマン": {
+      "zh": "花爛漫",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "ナスカザン": {
+      "zh": "那須火山",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "オメガスピリット": {
+      "zh": "歐米茄之魂",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "ベルカプリ": {
+      "zh": "美麗卡普里",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "エイプリルミスト": {
+      "zh": "四月薄霧",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "アソルータ": {
+      "zh": "絕對",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "オリエンタルアート": {
+      "zh": "東方藝術",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "シナル": {
+      "zh": "西納爾",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "ネヴァーピリオド": {
+      "zh": "永不句點",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "ニシノアモーレ": {
+      "zh": "西野愛戀",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "ローザブランカ": {
+      "zh": "白玫瑰",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "コスモジェミラ": {
+      "zh": "宇宙傑米拉",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "ブリリアントベリー": {
+      "zh": "璀璨莓果",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "トレノエンジェル": {
+      "zh": "托雷諾天使",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "ナスノシベリウス": {
+      "zh": "那須西貝柳斯",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "ハギノウィッシュ": {
+      "zh": "萩野心願",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "バラーディスト": {
+      "zh": "歌謠詩人",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "ヤマニンメルティ": {
+      "zh": "山人融化",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "テンシンランマン": {
+      "zh": "天真爛漫",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "スマイルシャワー": {
+      "zh": "微笑陣雨",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "ロカ": {
+      "zh": "羅卡",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "チャイマックス": {
+      "zh": "茶香巔峰",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "マルーンドロップ": {
+      "zh": "栗色露珠",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "ウォーターピオニー": {
+      "zh": "水牡丹",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "ベルセゾン": {
+      "zh": "美麗季節",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "オータムブリーズ": {
+      "zh": "秋風",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "サラトガヴィーナス": {
+      "zh": "薩拉托加維納斯",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "ヤマニンカルフール": {
+      "zh": "山人十字路口",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "シーギリヤガール": {
+      "zh": "錫吉里耶女孩",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_top200_batch"
+    },
+    "ビバリーヒルズ": {
+      "zh": "比佛利山",
+      "en": "Beverly Hills",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "アモーレヴォレ": {
+      "zh": "多情",
+      "en": "Amorevole",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "シルクピュアハート": {
+      "zh": "絲綢純心",
+      "en": "Silk Pure Heart",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "メジェルダ": {
+      "zh": "梅傑達",
+      "en": "Medjerda",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "エバーシャイニング": {
+      "zh": "永恆閃耀",
+      "en": "Ever Shining",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "リングジアラーム": {
+      "zh": "拉響警報",
+      "en": "Ring the Alarm",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "マルカアイチャン": {
+      "zh": "丸香愛醬",
+      "en": "Maruka Aichan",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "マスターワーク": {
+      "zh": "傑作",
+      "en": "Masterwork",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "エーティーロゼッタ": {
+      "zh": "A T 羅塞塔",
+      "en": "A T Rosetta",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "ステイホット": {
+      "zh": "保持火熱",
+      "en": "Stay Hot",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "レディマドンナ": {
+      "zh": "瑪丹娜夫人",
+      "en": "Lady Madonna",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "ウアジェト": {
+      "zh": "瓦傑特",
+      "en": "Wadjet",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "ジョープシケ": {
+      "zh": "喬普賽克",
+      "en": "Jo Psykhe",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "ミカリーニョ": {
+      "zh": "我的寶貝",
+      "en": "Mi Carino",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "スターアイル": {
+      "zh": "星辰之島",
+      "en": "Star Isle",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "プレシャスドロップ": {
+      "zh": "珍貴露珠",
+      "en": "Precious Drop",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "ハイドラン": {
+      "zh": "海德倫",
+      "en": "Heidrun",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "エリモシューテング": {
+      "zh": "榮進射擊",
+      "en": "Erimo Shooting",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "Montjeu": {
+      "zh": "望族",
+      "en": "モンジュー",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "ツィンクルヴェール": {
+      "zh": "閃亮面紗",
+      "en": "Twinkle Veil",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "パセンジャーシップ": {
+      "zh": "客輪",
+      "en": "Passenger Ship",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "アプト": {
+      "zh": "恰如其分",
+      "en": "Apt",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "ナスノフォルテ": {
+      "zh": "那須強音",
+      "en": "Nasuno Forte",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "ビーポジティブ": {
+      "zh": "保持樂觀",
+      "en": "Be Positive",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "メイショウサチカゼ": {
+      "zh": "名將幸風",
+      "en": "Meisho Sachikaze",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "メイショウスズラン": {
+      "zh": "名將鈴蘭",
+      "en": "Meisho Suzuran",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "ウィキウィキ": {
+      "zh": "維基維基",
+      "en": "Wikiwiki",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "オテンバコマチ": {
+      "zh": "淘氣小町",
+      "en": "Otemba Komachi",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "クロウキャニオン": {
+      "zh": "烏鴉峽谷",
+      "en": "Crow Canyon",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "クロンヌデトワール": {
+      "zh": "星辰皇冠",
+      "en": "Couronne d'Etoiles",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "パストラリズム": {
+      "zh": "田園主義",
+      "en": "Pastoralism",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "スペクトロライト": {
+      "zh": "拉長石",
+      "en": "Spectrolite",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "ヴィトンクイーン": {
+      "zh": "威登女王",
+      "en": "Vuitton Queen",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "マイネシャローナ": {
+      "zh": "麥內莎羅娜",
+      "en": "Meine Sharona",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "スカーレットレディ": {
+      "zh": "緋紅淑女",
+      "en": "Scarlet Lady",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "ナムラキッス": {
+      "zh": "名村之吻",
+      "en": "Namura Kiss",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "パナマックス": {
+      "zh": "巴拿馬極限",
+      "en": "Panamax",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "アウトシャイン": {
+      "zh": "光芒四射",
+      "en": "Outshine",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "レディマーメイド": {
+      "zh": "美人魚小姐",
+      "en": "Lady Mermaid",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "ララプリムヴェール": {
+      "zh": "啦啦春櫻",
+      "en": "La La Primevere",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "マスクオフ": {
+      "zh": "卸下面具",
+      "en": "Mask Off",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "チョウエリート": {
+      "zh": "超精英",
+      "en": "Cho Elite",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "クリスチャンネーム": {
+      "zh": "教名",
+      "en": "Christian Name",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "サクラハゴロモ": {
+      "zh": "櫻花羽衣",
+      "en": "Sakura Hagoromo",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "シャルムダンサー": {
+      "zh": "魅力舞者",
+      "en": "Charme Dancer",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "デサフィアンテ": {
+      "zh": "挑戰者",
+      "en": "Desafiante",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "ナイキトリック": {
+      "zh": "勝利詭計",
+      "en": "Nike Trick",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "ミラクルアスク": {
+      "zh": "奇蹟問訊",
+      "en": "Miracle Ask",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "スターマイライフ": {
+      "zh": "閃耀人生",
+      "en": "Star My Life",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "マイネプリテンダー": {
+      "zh": "麥內偽裝者",
+      "en": "Meine Pretender",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "ステレオタイプ": {
+      "zh": "刻板印象",
+      "en": "Stereotype",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "ミミオブパラダイス": {
+      "zh": "天堂咪咪",
+      "en": "Mimi of Paradise",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "エレベル": {
+      "zh": "她真美",
+      "en": "Elle Est Belle",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "ショウナンアイドル": {
+      "zh": "湘南偶像",
+      "en": "Shonan Idol",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "トウシンハンター": {
+      "zh": "東進獵人",
+      "en": "Toshin Hunter",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "クルミネイト": {
+      "zh": "登峰造極",
+      "en": "Culminate",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "トニービン": {
+      "zh": "東尼賓",
+      "en": "Tony Bin",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "ジョーユーチャリス": {
+      "zh": "喬尤卡里斯",
+      "en": "Jo Eucharis",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "ダンシングハピネス": {
+      "zh": "舞動幸福",
+      "en": "Dancing Happiness",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "ヒカルカリーナ": {
+      "zh": "光輝卡莉娜",
+      "en": "Hikaru Carina",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "ロージーチャーム": {
+      "zh": "玫瑰魅力",
+      "en": "Rosy Charm",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "メイショウツバクロ": {
+      "zh": "名將燕子",
+      "en": "Meisho Tsubakuro",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "ブーケティアラ": {
+      "zh": "花束皇冠",
+      "en": "Bouquetiere",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "レッドミラベル": {
+      "zh": "紅米拉貝爾",
+      "en": "Red Mirabel",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "スタリア": {
+      "zh": "星塔莉亞",
+      "en": "Staria",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "レーゲンボーゲン": {
+      "zh": "彩虹",
+      "en": "Regenbogen",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "オーロトラジェ": {
+      "zh": "黃金軌跡",
+      "en": "Oro Trajet",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "パープルホワイト": {
+      "zh": "紫白",
+      "en": "Purple White",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "プレミアムギフト": {
+      "zh": "尊榮禮物",
+      "en": "Premium Gift",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "ブランダルジャン": {
+      "zh": "白銀",
+      "en": "Blanc d'Argent",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "ロードクロサイト": {
+      "zh": "菱錳礦",
+      "en": "Rhodochrosite",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "ロジカルクィーン": {
+      "zh": "邏輯女王",
+      "en": "Logical Queen",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "ロシアンサモワール": {
+      "zh": "俄國茶炊",
+      "en": "Russian Samovar",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "フォクシーレディ": {
+      "zh": "狐媚淑女",
+      "en": "Foxy Lady",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "クロノロジスト": {
+      "zh": "編年史家",
+      "en": "Chronologist",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "レッダンゴールド": {
+      "zh": "紅與金",
+      "en": "Red and Gold",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "カーリーエンジェル": {
+      "zh": "捲髮天使",
+      "en": "Curly Angel",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "ルクスレジーナ": {
+      "zh": "光之女王",
+      "en": "Lux Regina",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "レディスキッパー": {
+      "zh": "船長夫人",
+      "en": "Lady Skipper",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "ミスイースター": {
+      "zh": "復活節小姐",
+      "en": "Miss Easter",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "ラストグルーヴ": {
+      "zh": "最後氣槽",
+      "en": "Last Groove",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "レディチャーム": {
+      "zh": "魅力淑女",
+      "en": "Lady Charm",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "ショウナンバーチ": {
+      "zh": "湘南巴奇",
+      "en": "Shonan Baci",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "マイネテレジア": {
+      "zh": "麥內特蕾西亞",
+      "en": "Meine Theresia",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "オールフォーゲラン": {
+      "zh": "全為嬌蘭",
+      "en": "All for Guelain",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "ショウナンマライア": {
+      "zh": "湘南瑪麗亞",
+      "en": "Shonan Mariah",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "ソングライティング": {
+      "zh": "歌曲創作",
+      "en": "Songwriting",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "ルールブリタニア": {
+      "zh": "統治不列顛",
+      "en": "Rule Britannia",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "ランズエッジ": {
+      "zh": "土地邊緣",
+      "en": "Land's Edge",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "サクラレーヌ": {
+      "zh": "櫻花女王",
+      "en": "Sakura Reine",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "メイショウコブシ": {
+      "zh": "名將辛夷",
+      "en": "Meisho Kobushi",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "クライウィズジョイ": {
+      "zh": "喜極而泣",
+      "en": "Cry with Joy",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "グレースウーマン": {
+      "zh": "優雅女性",
+      "en": "Grace Woman",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "ショウナンカラット": {
+      "zh": "湘南克拉",
+      "en": "Shonan Carat",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "ニシノカグラ": {
+      "zh": "西野神樂",
+      "en": "Nishino Kagura",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "デイトライン": {
+      "zh": "日期變更線",
+      "en": "Date Line",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "エリカブライト": {
+      "zh": "繪里香光輝",
+      "en": "Erika Bright",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "リヴィア": {
+      "zh": "莉薇亞",
+      "en": "Livia",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "マチカネハナサソウ": {
+      "zh": "待兼花草",
+      "en": "Machikanehanasasou",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "シルバーベル": {
+      "zh": "銀鈴",
+      "en": "Silver Bell",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "クラウンハッピー": {
+      "zh": "皇冠快樂",
+      "en": "Crown Happy",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "スタートアップ": {
+      "zh": "啟動",
+      "en": "Start Up",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "アンバーネックレス": {
+      "zh": "琥珀項鍊",
+      "en": "Amber Necklace",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "ゴールデンサッシュ": {
+      "zh": "金色綬帶",
+      "en": "Golden Sash",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "シビル": {
+      "zh": "女預言家",
+      "en": "Sibyl",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "ファイトボロン": {
+      "zh": "戰鬥硼",
+      "en": "Fight Boron",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "モルトフェリーチェ": {
+      "zh": "非常幸福",
+      "en": "Molto Felice",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "エンジェルドンキ": {
+      "zh": "天使驢",
+      "en": "Angel Donki",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "シーサイドエンゼル": {
+      "zh": "海濱天使",
+      "en": "Seaside Angel",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "ヴァリディオル": {
+      "zh": "瓦利迪奧",
+      "en": "Validior",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "シラユキヒメ": {
+      "zh": "白雪姬",
+      "en": "Shirayukihime",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "ベイリーフスイータ": {
+      "zh": "月桂吹田",
+      "en": "Bay Leaf Suita",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "ライツェント": {
+      "zh": "迷人",
+      "en": "Reizend",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "ピュアティー": {
+      "zh": "純茶",
+      "en": "Pure Tea",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "ペブルガーデン": {
+      "zh": "鵝卵石花園",
+      "en": "Pebble Garden",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "ファーストチェア": {
+      "zh": "首席之位",
+      "en": "First Chair",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "デヴィッドバローズ": {
+      "zh": "大衛巴羅斯",
+      "en": "David Barows",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "ライクザウインド": {
+      "zh": "如風",
+      "en": "Like the Wind",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "ハイノリッジ": {
+      "zh": "高深知識",
+      "en": "High Knowledge",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "グリッターカーラ": {
+      "zh": "閃耀卡拉",
+      "en": "Glitter Chara",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "ラフィントレイル": {
+      "zh": "笑聲小徑",
+      "en": "La Fouine Trail",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "スペシャルグルーヴ": {
+      "zh": "特別氣槽",
+      "en": "Special Groove",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "エンプレスティアラ": {
+      "zh": "皇后冠冕",
+      "en": "Empress Tiara",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "ロレットチャペル": {
+      "zh": "洛雷托禮拜堂",
+      "en": "Loretto Chapel",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "メジロフランシス": {
+      "zh": "目白法蘭西斯",
+      "en": "Mejiro Frances",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "ヒカルパッション": {
+      "zh": "光輝熱情",
+      "en": "Hikaru Passion",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "シンコウエルメス": {
+      "zh": "新光赫耳墨斯",
+      "en": "Shinko Hermes",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "レディーシラオキ": {
+      "zh": "白沖夫人",
+      "en": "Lady Shiraoki",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "ピントゥハティ": {
+      "zh": "心之門",
+      "en": "Pintu Hati",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "ゴールドグレース": {
+      "zh": "金色優雅",
+      "en": "Gold Grace",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "スピードシンボリ": {
+      "zh": "速度象徵",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "バンブーシザラ": {
+      "zh": "竹林琴",
+      "en": "Bamboo Cithara",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "スターアクトレス": {
+      "zh": "星級女演員",
+      "en": "Star Actress",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "クライリング": {
+      "zh": "克萊林",
+      "en": "Krailling",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "フロレンティナ": {
+      "zh": "佛蘿倫蒂娜",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "トーコーディオーネ": {
+      "zh": "東光狄俄涅",
+      "en": "Toko Dione",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "スプリングヘア": {
+      "zh": "春髮",
+      "en": "Spring Hair",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "サクラセダン": {
+      "zh": "櫻花轎車",
+      "en": "Sakura Sedan",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "ナターレ": {
+      "zh": "聖誕之夜",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "ベニバナビゼン": {
+      "zh": "紅花備前",
+      "en": "Benibana Bizen",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "メジロオーロラ": {
+      "zh": "目白極光",
+      "en": "Mejiro Aurola",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "セントフロンティア": {
+      "zh": "聖界邊疆",
+      "en": "Saint Frontier",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "ヤマニンスキー": {
+      "zh": "山人斯基",
+      "en": "Yamaninsky",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "アンジェリカ": {
+      "zh": "當歸",
+      "en": "Angelica",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "Frankel": {
+      "zh": "范高爾",
+      "en": "フランケル",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "アラジ": {
+      "zh": "阿拉濟",
+      "en": "Arazi",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "アローエクスプレス": {
+      "zh": "箭矢快車",
+      "en": "Arrow Express",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "シバスキー": {
+      "zh": "柴斯基",
+      "en": "Shibasky",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "クリプシー": {
+      "zh": "克里普西",
+      "en": "Crippsii",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "Tizway": {
+      "zh": "正是如此",
+      "en": "ティズウェイ",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "ジペッサ": {
+      "zh": "齊佩薩",
+      "en": "Zipessa",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "サニーダイヤ": {
+      "zh": "陽光鑽石",
+      "en": "Sunny Dia",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "River Dancer": {
+      "zh": "河舞者",
+      "en": "リバーダンサー",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "Golden Horn": {
+      "zh": "金號角",
+      "en": "ゴールデンホーン",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "シーヴァージア": {
+      "zh": "西維西亞",
+      "en": "Sieversia",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "クインズミリセント": {
+      "zh": "女王米麗森特",
+      "en": "Queen's Millicent",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "Tiz the Law": {
+      "zh": "法律至上",
+      "en": "ティズザロー",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "ダイナサッシュ": {
+      "zh": "戴娜綬帶",
+      "en": "Dyna Sash",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "Galileo": {
+      "zh": "伽利略",
+      "en": "ガリレオ",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "Dawn Approach": {
+      "zh": "黎明路徑",
+      "en": "ドーンアプローチ",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "マルゼンスキー": {
+      "zh": "丸善斯基",
+      "en": "Maruzensky",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "チェストケローズ": {
+      "zh": "切斯托克玫瑰",
+      "en": "Chesutoke Rose",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "Gleneagles": {
+      "zh": "鷹谷",
+      "en": "グレンイーグルス",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "オーサムウインド": {
+      "zh": "超棒之風",
+      "en": "Awesome Wind",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "Gio Ponti": {
+      "zh": "喬治龐蒂",
+      "en": "ジオポンティ",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "Flightline": {
+      "zh": "航線",
+      "en": "フライトライン",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "Too Darn Hot": {
+      "zh": "炙熱難耐",
+      "en": "トゥーダーンホット",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "アンフィトリテII": {
+      "zh": "安菲特里忒二世",
+      "en": "Amphitrite",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "Farhh": {
+      "zh": "遠飛",
+      "en": "ファー",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "スプレンダークラン": {
+      "zh": "輝煌氏族",
+      "en": "Splendor Clan",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "ジーニアスドール": {
+      "zh": "天才娃娃",
+      "en": "Genius Doll",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "アワーグラス": {
+      "zh": "沙漏",
+      "en": "Hourglass",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "サクラワールド": {
+      "zh": "櫻花世界",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "スイートルナ": {
+      "zh": "甜蜜月亮",
+      "en": "Sweet Luna",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "トウカイミドリ": {
+      "zh": "東海翠綠",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "ハニートリップ": {
+      "zh": "甜蜜之旅",
+      "en": "Honey Trip",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "ジュルビアン": {
+      "zh": "我會回來",
+      "en": "Je Reviens",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "Collected": {
+      "zh": "沉著冷靜",
+      "en": "コレクテッド",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "セントリフュージ": {
+      "zh": "離心機",
+      "en": "Centrifuge",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "Golan": {
+      "zh": "戈蘭",
+      "en": "ゴーラン",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "エイシンミュー": {
+      "zh": "榮進謬",
+      "en": "Eishin Mu",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "リーチトゥピース": {
+      "zh": "觸及和平",
+      "en": "Reach to Peace",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "Ervedya": {
+      "zh": "艾維迪亞",
+      "en": "エルヴェディヤ",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "クロコルージュ": {
+      "zh": "紅鱷魚",
+      "en": "Croco Rouge",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "トリプルピルエット": {
+      "zh": "三重迴旋",
+      "en": "",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "オリーブブランチ": {
+      "zh": "橄欖枝",
+      "en": "Olive Branch",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "フューチャハッピー": {
+      "zh": "未來快樂",
+      "en": "Future Happy",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "De Bertie": {
+      "zh": "德伯蒂",
+      "en": "ドゥバーティ",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "Tiger Hill": {
+      "zh": "虎山",
+      "en": "タイガーヒル",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "シルキーグランス": {
+      "zh": "絲滑一瞥",
+      "en": "Silky Glance",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "Islington": {
+      "zh": "伊斯靈頓",
+      "en": "イズリントン",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "Var": {
+      "zh": "瓦爾",
+      "en": "ヴァー",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "オールドフレイム": {
+      "zh": "老火焰",
+      "en": "Old Flame",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "クラウンドシーザー": {
+      "zh": "加冕凱撒",
+      "en": "Crowned Caesar",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "パネットーネ": {
+      "zh": "義大利麵包",
+      "en": "Panettone",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "キャンプロック": {
+      "zh": "營地搖滾",
+      "en": "Camprock",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "Complexity": {
+      "zh": "複雜性",
+      "en": "コンプレキシティ",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "Running Stag": {
+      "zh": "奔跑雄鹿",
+      "en": "ランニングスタッグ",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "ピラミマ": {
+      "zh": "皮拉米瑪",
+      "en": "Pirramimma",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "ミュージカルウェイ": {
+      "zh": "音樂之路",
+      "en": "Musical Way",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "ランニングヒロイン": {
+      "zh": "奔跑女主角",
+      "en": "Running Heroine",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "マザーリーフ": {
+      "zh": "母葉",
+      "en": "Mother Leaf",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "リスティアアスリー": {
+      "zh": "里斯蒂亞",
+      "en": "Listeia Asli",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "スプリットザナイト": {
+      "zh": "劃破黑夜",
+      "en": "Split the Night",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "ニシノマメユリ": {
+      "zh": "西野豆百合",
+      "en": "Nishino Mame Yuri",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "Dar Re Mi": {
+      "zh": "達蕾米",
+      "en": "ダーレミ",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "エリンバード": {
+      "zh": "愛爾蘭鳥",
+      "en": "Erin Bird",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "ハッピーヴァリュー": {
+      "zh": "快樂價值",
+      "en": "Happy Value",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "Congrats": {
+      "zh": "祝賀",
+      "en": "コングラッツ",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "Iffraaj": {
+      "zh": "伊夫拉",
+      "en": "イフラージ",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "More Than Ready": {
+      "zh": "超乎準備",
+      "en": "モアザンレディ",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "Sea The Stars": {
+      "zh": "海都之星",
+      "en": "シーザスターズ",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "Shalaa": {
+      "zh": "夏拉",
+      "en": "シャラー",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "ノッテビアンカ": {
+      "zh": "白夜",
+      "en": "Notte Bianca",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "Zoffany": {
+      "zh": "佐法尼",
+      "en": "ゾファニー",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "Medaglia d'Oro": {
+      "zh": "金獎章",
+      "en": "メダリアドーロ",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "クイーンパイレーツ": {
+      "zh": "海盜女王",
+      "en": "Queen Pirates",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "コーステッド": {
+      "zh": "滑行",
+      "en": "Coasted",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "ティッカーテープ": {
+      "zh": "彩帶",
+      "en": "Ticker Tape",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "Street Cry": {
+      "zh": "街頭呼喚",
+      "en": "ストリートクライ",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "ポリリズム": {
+      "zh": "多節奏",
+      "en": "Polyrhythm",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "Awtaad": {
+      "zh": "奧塔德",
+      "en": "オウタード",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "Sinndar": {
+      "zh": "仙達",
+      "en": "シンダー",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "レッドミモザ": {
+      "zh": "紅含羞草",
+      "en": "Red Mimosa",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "Invincible Spirit": {
+      "zh": "無敵精神",
+      "en": "インヴィンシブルスピリット",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "Layman": {
+      "zh": "門外漢",
+      "en": "レイマン",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "Lope de Vega": {
+      "zh": "維加之歌",
+      "en": "ロペデベガ",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "キョウエイポズナン": {
+      "zh": "共榮波茲南",
+      "en": "Kyoei Poznan",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "ドクターデヴィアス": {
+      "zh": "德維厄斯醫生",
+      "en": "Dr Devious",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "Urban Sea": {
+      "zh": "都市海洋",
+      "en": "アーバンシー",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "シルヴァースカヤ": {
+      "zh": "銀色絲卡亞",
+      "en": "Silverskaya",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "Ghostzapper": {
+      "zh": "鬼魅電撃",
+      "en": "ゴーストザッパー",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "シンハリーズ": {
+      "zh": "錫蘭姑娘",
+      "en": "Singhalese",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "Dubai Millennium": {
+      "zh": "杜拜千禧",
+      "en": "ドバイミレニアム",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "Feathered": {
+      "zh": "羽翼",
+      "en": "フェザード",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "Gold Away": {
+      "zh": "遠離黃金",
+      "en": "ゴールドアウェイ",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "Pioneerof the Nile": {
+      "zh": "尼羅先驅",
+      "en": "パイオニアオブザナイル",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "シェイディハイツ": {
+      "zh": "綠蔭高地",
+      "en": "Shady Heights",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "Tiznow": {
+      "zh": "就是現在",
+      "en": "ティズナウ",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "Dalakhani": {
+      "zh": "達拉卡尼",
+      "en": "ダラカニ",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "アスタラビクトリア": {
+      "zh": "直到勝利",
+      "en": "Hasta la Victoria",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "Chineur": {
+      "zh": "西努爾",
+      "en": "シヌール",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "Successful Appeal": {
+      "zh": "成功上訴",
+      "en": "サクセスフルアピール",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "リュヌドール": {
+      "zh": "金月",
+      "en": "Lune d'Or",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "Green Tune": {
+      "zh": "綠色旋律",
+      "en": "グリーンチューン",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "Acclamation": {
+      "zh": "喝彩",
+      "en": "アクラメイション",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "イスラコジーン": {
+      "zh": "小將島",
+      "en": "Isla Cozzene",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "Dylan Thomas": {
+      "zh": "迪蘭湯瑪斯",
+      "en": "ディラントーマス",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "Danehurst": {
+      "zh": "丹赫斯特",
+      "en": "デーンハースト",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "Dubai Destination": {
+      "zh": "杜拜終點",
+      "en": "ドバイデスティネーション",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "Strawberry Road": {
+      "zh": "草莓之路",
+      "en": "ストロベリーロード",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "Dream Supreme": {
+      "zh": "夢想至上",
+      "en": "ドリームスプリーム",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "カーリング": {
+      "zh": "卡林",
+      "en": "Carling",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "Goldfield": {
+      "zh": "金田",
+      "en": "ゴールドフィールド",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "Slap Shot": {
+      "zh": "強力射擊",
+      "en": "スラップショット",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "Honest Lady": {
+      "zh": "誠實淑女",
+      "en": "オネストレディ",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "High Hawk": {
+      "zh": "高鷹",
+      "en": "ハイホーク",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "Irish Valley": {
+      "zh": "愛爾蘭山谷",
+      "en": "アイリッシュバレー",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "Orientate": {
+      "zh": "東方定位",
+      "en": "オリエンテイト",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "タイキミステリー": {
+      "zh": "大樹謎團",
+      "en": "Taiki Mystery",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "Silver Skates": {
+      "zh": "銀色冰刀",
+      "en": "シルバースケーツ",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
+    },
+    "East of the Moon": {
+      "zh": "月之東",
+      "en": "イーストオブザムーン",
+      "isHKJC": false,
+      "source": "retired_raced_batch"
     }
   }
 }
