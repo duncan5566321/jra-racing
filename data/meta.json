@@ -1,6 +1,6 @@
 {
   "schemaVersion": "2.0-decoupled",
-  "generatedAt": "2027-01-01T07:01:58Z",
+  "generatedAt": "2027-01-01T11:57:27Z",
   "coursesCount": 10,
   "races2026Count": 3468,
   "races2027Count": 1425,
@@ -9,9 +9,9 @@
   "horsesMainList": 1006,
   "horsesPedigreeParents": 2540,
   "horsesTotalCareerRaces": 23592,
-  "namesTranslatedCount": 1006,
+  "namesTranslatedCount": 1968,
   "namesHkjcVerifiedCount": 40,
-  "namesManualCount": 966,
+  "namesManualCount": 1928,
   "paths": {
     "courses": "data/courses.json",
     "dates": "data/schedule/dates.json",
