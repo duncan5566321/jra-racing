@@ -1408,9 +1408,10 @@
 
     function updateKPIs() {
       const totalRaces = getAllRacesForYear(STATE.year).length;
+      const total2027 = getAllRacesForYear('2027').length;
       const ky = document.getElementById('kpiRaceYear');
-      if (ky) ky.textContent = String(STATE.year || '2027');
-      document.getElementById('kpiRaceCount').textContent = String(totalRaces);
+      if (ky) ky.textContent = '2027';
+      document.getElementById('kpiRaceCount').textContent = String(total2027);
       document.getElementById('noticeRaceTotal').textContent = String(totalRaces);
       const irBadge = document.getElementById('importedRaceCountBadge');
       if (irBadge) irBadge.textContent = `自訂匯入：${(STATE.importedRaces || []).length} 場`;
