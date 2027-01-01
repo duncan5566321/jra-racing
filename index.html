@@ -792,6 +792,19 @@
             </div>
           </div>
 
+          <!-- Track map + animation for test virtual betting -->
+          <div id="vbtTrackSection" class="hidden rounded-xl border border-amber-200 bg-amber-50/40 overflow-hidden">
+            <div class="px-3.5 py-2 border-b border-amber-200 flex items-center justify-between gap-2 bg-white">
+              <div class="text-xs font-bold text-amber-900 flex items-center gap-1.5">
+                <span>賽道地圖與坡度動畫</span>
+                <span id="vbtTrackLabel" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200"></span>
+              </div>
+              <a id="vbtTrackOpenLink" href="./course_map.html" target="_blank" rel="noopener" class="text-[11px] font-bold text-amber-800 hover:underline whitespace-nowrap">放大查看 ↗</a>
+            </div>
+            <iframe id="vbtTrackIframe" src="about:blank" title="測試投注賽事賽道地圖與動畫" class="w-full border-0 bg-white" style="height: 450px;" loading="lazy"></iframe>
+            <div id="vbtTrackFallback" class="hidden px-4 py-3 text-xs text-stone-500">此場為障害賽或特殊距離，暫無對應平地賽道動畫。</div>
+          </div>
+
           <div>
             <div class="flex items-center justify-between gap-2 mb-2">
               <label class="text-xs font-bold text-stone-700">點選真實出馬表馬番（已選：<span id="vbtSelLabel" class="text-amber-700">尚未選擇</span>）</label>
@@ -928,6 +941,27 @@
         <div id="modalPaneResults" class="hidden space-y-3"></div>
         <div id="modalPaneAnalysis" class="hidden space-y-3"></div>
       </div>
+    </div>
+  </div>
+
+  <!-- HORSE DETAIL MODAL (with clickable pedigree parent links + full career raceHistory) -->
+  <div id="horseDetailModal" onclick="if(event.target===this) closeHorseDetailModal()" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/55 backdrop-blur-[2px]">
+    <div class="modal-enter bg-white w-full max-w-5xl rounded-2xl shadow-2xl overflow-hidden border border-stone-200 max-h-[94vh] flex flex-col">
+      <div class="turf-pattern px-5 py-4 text-white flex items-start justify-between gap-3 shrink-0">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap mb-1">
+            <button id="hdBackBtn" type="button" onclick="horseDetailGoBack()" class="hidden px-2 py-0.5 rounded bg-white/15 hover:bg-white/25 text-white text-[11px] font-bold cursor-pointer">← 返回上一匹</button>
+            <span id="hdRoleBadge" class="text-[11px] font-bold px-2 py-0.5 rounded bg-gold-500 text-turf-950">現役馬</span>
+            <span id="hdStatusBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded bg-white/15 text-emerald-50"></span>
+          </div>
+          <h3 id="hdTitleZh" class="text-xl font-black tracking-tight truncate">—</h3>
+          <p id="hdSubJaEn" class="text-xs text-emerald-100/85 mt-0.5 truncate">—</p>
+        </div>
+        <button id="closeHorseModalBtn" type="button" onclick="closeHorseDetailModal()" aria-label="關閉馬匹詳情" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white transition cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="hdBody" class="p-5 overflow-y-auto space-y-5 bg-stone-50/50"></div>
     </div>
   </div>
 
@@ -4478,6 +4512,9 @@
           ? `${target.race.date2026} · ${target.race.course} ${target.race.surface}${target.race.distance}m · 真實馬名 8 頭（人氣與結果隨機）`
           : `${target.race.date2026 || ''} · ${target.race.course} ${target.race.surface}${target.race.distance}m · 真實出馬 ${target.rd.entries.length} 頭`;
       }
+      if (typeof updateTrackEmbed === 'function' && target && target.race) {
+        updateTrackEmbed('vbtTrack', target.race.course, target.race.surface, target.race.distance);
+      }
 
       // Answer Box
       const ansBtn = document.getElementById('vbtToggleAnswerBtn');
@@ -4642,7 +4679,8 @@
         const hit = idxMap.byJa[cleanName] || idxMap.byEn[cleanName.toLowerCase()];
         if (hit) targetId = hit.id;
       }
-      const zhEntry = (typeof HORSE_NAMES !== 'undefined' && HORSE_NAMES[cleanName]) ? HORSE_NAMES[cleanName] : null;
+      const baseName = cleanName.replace(/\s*[\(（][^\)）]+[\)）]\s*$/, '').trim();
+      const zhEntry = (typeof HORSE_NAMES !== 'undefined' && (HORSE_NAMES[cleanName] || HORSE_NAMES[baseName])) || null;
       const zhText = (zhEntry && zhEntry.zh && zhEntry.zh !== cleanName) ? `（${zhEntry.zh}）` : '';
 
       if (targetId) {
@@ -4729,7 +4767,8 @@
         return;
       }
 
-      const zhName = profile.nameZh || (HORSE_NAMES[profile.nameJa]?.zh) || (HORSE_NAMES[profile.nameEn]?.zh) || profile.nameJa || profile.nameEn || horseId;
+      const _pBase = (profile.nameJa || '').replace(/\s*[\(（][^\)）]+[\)）]\s*$/, '').trim();
+      const zhName = profile.nameZh || (HORSE_NAMES[profile.nameJa]?.zh) || (HORSE_NAMES[_pBase]?.zh) || (HORSE_NAMES[profile.nameEn]?.zh) || profile.nameJa || profile.nameEn || horseId;
       document.getElementById('hdTitleZh').textContent = zhName;
       document.getElementById('hdSubJaEn').textContent = [profile.nameJa, profile.nameEn].filter(Boolean).join(' ｜ ');
       document.getElementById('hdRoleBadge').textContent = profile.role === 'list' ? '現役／主清單賽馬' : '血統親馬';
@@ -4837,37 +4876,24 @@
       __HD_HISTORY.length = 0;
     }
 
-    document.getElementById('closeHorseModalBtn')?.addEventListener('click', closeHorseDetailModal);
-    document.getElementById('horseDetailModal')?.addEventListener('click', (e) => {
-      if (e.target.id === 'horseDetailModal') closeHorseDetailModal();
-    });
-    document.getElementById('hdBackBtn')?.addEventListener('click', () => {
+    function horseDetailGoBack() {
       const prevId = __HD_HISTORY.pop();
-      if (prevId) openHorseDetailById(prevId, false);
+      if (prevId) {
+        openHorseDetailById(prevId, false);
+      } else {
+        closeHorseDetailModal();
+      }
+    }
+    window.horseDetailGoBack = horseDetailGoBack;
+    window.closeHorseDetailModal = closeHorseDetailModal;
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const hm = document.getElementById('horseDetailModal');
+        if (hm && !hm.classList.contains('hidden')) closeHorseDetailModal();
+      }
     });
 
   </script>
 
-  <!-- HORSE DETAIL MODAL (with clickable pedigree parent links + full career raceHistory) -->
-  <div id="horseDetailModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/55 backdrop-blur-[2px]">
-    <div class="modal-enter bg-white w-full max-w-5xl rounded-2xl shadow-2xl overflow-hidden border border-stone-200 max-h-[94vh] flex flex-col">
-      <div class="turf-pattern px-5 py-4 text-white flex items-start justify-between gap-3 shrink-0">
-        <div class="min-w-0">
-          <div class="flex items-center gap-2 flex-wrap mb-1">
-            <button id="hdBackBtn" type="button" class="hidden px-2 py-0.5 rounded bg-white/15 hover:bg-white/25 text-white text-[11px] font-bold cursor-pointer">← 返回上一匹</button>
-            <span id="hdRoleBadge" class="text-[11px] font-bold px-2 py-0.5 rounded bg-gold-500 text-turf-950">現役馬</span>
-            <span id="hdStatusBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded bg-white/15 text-emerald-50"></span>
-          </div>
-          <h3 id="hdTitleZh" class="text-xl font-black tracking-tight truncate">—</h3>
-          <p id="hdSubJaEn" class="text-xs text-emerald-100/85 mt-0.5 truncate">—</p>
-        </div>
-        <button id="closeHorseModalBtn" type="button" aria-label="關閉馬匹詳情" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white transition cursor-pointer">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-      <div id="hdBody" class="p-5 overflow-y-auto space-y-5 bg-stone-50/50"></div>
-    </div>
-  </div>
-
-</body>
+  </body>
 </html>
