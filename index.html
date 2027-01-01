@@ -413,8 +413,7 @@
                 <th class="py-3 px-4 font-bold">日文原名 / 羅馬拼音</th>
                 <th class="py-3 px-4 font-bold">最高級別</th>
                 <th class="py-3 px-4 font-bold">場地適性</th>
-                <th class="py-3 px-4 font-bold">2026 代表勝場／紀錄</th>
-                <th class="py-3 px-4 font-bold">主要勝場距離</th>
+                <th class="py-3 px-4 font-bold text-right">詳情</th>
               </tr>
             </thead>
             <tbody id="horsesTbody" class="divide-y divide-stone-100"></tbody>
@@ -646,6 +645,18 @@
                 <button type="button" data-vb-stake="10000" class="px-2 py-0.5 rounded bg-stone-100 hover:bg-stone-200 text-[11px] font-bold text-stone-700 cursor-pointer">10,000</button>
               </div>
             </div>
+          </div>
+
+          <!-- Track map + animation for selected betting race -->
+          <div id="vbTrackSection" class="hidden rounded-xl border border-stone-200 bg-stone-50/60 overflow-hidden">
+            <div class="px-3.5 py-2 border-b border-stone-200 flex items-center justify-between gap-2 bg-white">
+              <div class="text-xs font-bold text-turf-900 flex items-center gap-1.5">
+                <span>賽道地圖與坡度動畫</span>
+                <span id="vbTrackLabel" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200"></span>
+              </div>
+              <a id="vbTrackOpenLink" href="./course_map.html" target="_blank" rel="noopener" class="text-[11px] font-bold text-turf-800 hover:underline whitespace-nowrap">放大查看 ↗</a>
+            </div>
+            <iframe id="vbTrackIframe" src="about:blank" title="投注賽事賽道地圖與動畫" class="w-full border-0 bg-white" style="height: 450px;" loading="lazy"></iframe>
           </div>
 
           <div>
@@ -885,6 +896,19 @@
             <div class="text-[11px] text-stone-500">2026 冠軍馬</div>
             <div id="modalWinner" class="text-sm font-bold text-turf-800 mt-0.5"></div>
           </div>
+        </div>
+
+        <!-- Single-race track map + animation -->
+        <div id="modalTrackSection" class="rounded-xl border border-stone-200 bg-stone-50/70 overflow-hidden">
+          <div class="px-3.5 py-2 border-b border-stone-200 flex items-center justify-between gap-2 bg-white">
+            <div class="text-xs font-bold text-turf-900 flex items-center gap-1.5">
+              <span>賽道地圖與坡度動畫</span>
+              <span id="modalTrackLabel" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200"></span>
+            </div>
+            <a id="modalTrackOpenLink" href="./course_map.html" target="_blank" rel="noopener" class="text-[11px] font-bold text-turf-800 hover:underline whitespace-nowrap">放大查看 ↗</a>
+          </div>
+          <iframe id="modalTrackIframe" src="about:blank" title="比賽距離賽道地圖與動畫" class="w-full border-0 bg-white" style="height: 490px;" loading="lazy"></iframe>
+          <div id="modalTrackFallback" class="hidden px-4 py-3 text-xs text-stone-500">此場為障害賽或特殊距離，暫無對應平地賽道動畫。</div>
         </div>
 
         <div>
@@ -1528,7 +1552,7 @@
       document.getElementById('horseResultCount').textContent = `顯示 ${filtered.length} / ${all.length} 匹賽馬`;
       const tbody = document.getElementById('horsesTbody');
       if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" class="py-10 text-center text-stone-400">找不到符合條件的賽馬資料</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="5" class="py-10 text-center text-stone-400">找不到符合條件的賽馬資料</td></tr>`;
         return;
       }
 
@@ -1537,10 +1561,12 @@
         const badgeCls = h.source === 'imported'
           ? 'bg-purple-100 text-purple-800'
           : getGradeBadgeClass(h.bestGrade);
+        const lookupJa = (h.nameJa || '').replace(/'/g, "\\'");
+        const lookupEn = (h.name || '').replace(/'/g, "\\'");
         return `
-          <tr class="hover:bg-stone-50/80 transition">
+          <tr onclick="openHorseDetailByName('${lookupJa}', '${lookupEn}')" class="hover:bg-emerald-50/60 transition cursor-pointer group">
             <td class="py-3 px-4">
-              <div class="font-bold text-stone-900 flex items-center gap-1.5 flex-wrap">
+              <div class="font-bold text-stone-900 group-hover:text-turf-900 flex items-center gap-1.5 flex-wrap">
                 <span>${escapeHtml(h.nameZh || h.name)}</span>
                 ${h.source !== 'imported' && h.hasTranslation ? (h.isHKJC
                   ? '<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-gold-100 text-gold-600 border border-gold-400/40">馬會譯名</span>'
@@ -1555,8 +1581,9 @@
             </td>
             <td class="py-3 px-4"><span class="text-[11px] font-bold px-2 py-0.5 rounded ${badgeCls}">${escapeHtml(h.source === 'imported' ? '匯入資料' : h.bestGrade)}</span></td>
             <td class="py-3 px-4"><span class="inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded ${st.bg} ${st.text}">${escapeHtml(h.surface)}</span></td>
-            <td class="py-3 px-4 text-xs text-stone-600"><span class="font-bold text-stone-800 mr-1">${h.starts ? `${h.starts}戦${h.wins}勝：` : ''}</span>${escapeHtml(h.records.join('、'))}</td>
-            <td class="py-3 px-4 text-xs font-medium text-stone-700">${escapeHtml(h.distances.join(', '))}</td>
+            <td class="py-3 px-4 text-right whitespace-nowrap">
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-stone-100 group-hover:bg-turf-800 group-hover:text-white text-[11px] font-bold text-stone-700 transition">查看詳情 →</span>
+            </td>
           </tr>
         `;
       }).join('');
@@ -2003,6 +2030,9 @@
         : (r.winner2026 && r.winner2026 !== '—' ? `待開跑 (2026: ${formatHorseInline(r.winner2026)})` : '待開跑');
       document.getElementById('modalNoteInput').value = STATE.notes[raceId] || '';
       updateModalWatchBtn(raceId);
+      if (typeof updateTrackEmbed === 'function') {
+        updateTrackEmbed('modalTrack', r.course, r.surface, r.distance);
+      }
       switchModalTab('info');
       renderRaceSubTables(raceId);
       if (typeof renderAnalysisPane === 'function') renderAnalysisPane(raceId);
@@ -3508,6 +3538,9 @@
       const need = vbRequiredPickCount(ticketType);
       const rNo = target.race.raceNo ? `${target.race.raceNo}R ` : '';
       document.getElementById('vbSlipRaceTitle').textContent = `${target.date}｜${target.race.course || ''} ${rNo}${target.race.nameZh} (${target.race.grade})・${target.race.surface}${target.race.distance}m`;
+      if (typeof updateTrackEmbed === 'function') {
+        updateTrackEmbed('vbTrack', target.race.course, target.race.surface, target.race.distance);
+      }
       const selEl = document.getElementById('vbSelLabel');
       if (selEl) {
         selEl.textContent = VB_STATE.selectedNos.length
@@ -4544,6 +4577,297 @@
     document.getElementById('vbTestOpenTabBtn')?.addEventListener('click', () => switchTab('betting-test'));
     // === [TEST VIRTUAL BETTING END] ===
 
+  
+    // === Single-race Track Embed Helper ===
+    function updateTrackEmbed(prefix, course, surface, distance) {
+      const section = document.getElementById(prefix + 'Section');
+      const iframe = document.getElementById(prefix + 'Iframe');
+      const label = document.getElementById(prefix + 'Label');
+      const link = document.getElementById(prefix + 'OpenLink');
+      const fallback = document.getElementById(prefix + 'Fallback');
+      if (!section || !iframe) return;
+
+      const cStr = String(course || '').trim();
+      const sStr = String(surface || '').trim();
+      const dNum = parseInt(String(distance || '').replace(/[^0-9]/g, ''), 10);
+      const isJump = /障|jump|steeple/i.test(sStr);
+      const validCourses = ['東京','中山','阪神','京都','中京','新潟','福島','小倉','札幌','函館'];
+      const matchedCourse = validCourses.find(vc => cStr.includes(vc));
+
+      if (!matchedCourse || isJump || isNaN(dNum)) {
+        section.classList.remove('hidden');
+        iframe.classList.add('hidden');
+        iframe.src = 'about:blank';
+        if (fallback) fallback.classList.remove('hidden');
+        if (label) label.textContent = `${cStr || '場地'} ${sStr} ${isNaN(dNum) ? '' : dNum + 'm'}`.trim();
+        return;
+      }
+
+      const surfParam = /泥|dirt|ダート/i.test(sStr) ? 'dirt' : 'turf';
+      const surfZh = surfParam === 'dirt' ? '泥地' : '草地';
+      const url = `./course_map.html?embed=1&course=${encodeURIComponent(matchedCourse)}&surface=${surfParam}&dist=${dNum}`;
+      section.classList.remove('hidden');
+      iframe.classList.remove('hidden');
+      if (fallback) fallback.classList.add('hidden');
+      if (label) label.textContent = `${matchedCourse}・${surfZh} ${dNum.toLocaleString()}m`;
+      if (link) link.href = url;
+      if (iframe.getAttribute('data-loaded-url') !== url) {
+        iframe.src = url;
+        iframe.setAttribute('data-loaded-url', url);
+      }
+    }
+
+    // === Full Horse Detail Modal + Clickable Pedigree Parent Navigation ===
+    const __HD_HISTORY = [];
+    let __HD_CURRENT_ID = null;
+
+    function __formatJpyYen(n) {
+      const v = Number(n || 0);
+      if (!v) return '—';
+      if (v >= 100000000) return `${(v / 100000000).toFixed(2)} 億日圓`;
+      if (v >= 10000) return `${Math.round(v / 10000).toLocaleString()} 萬日圓`;
+      return `${v.toLocaleString()} 日圓`;
+    }
+
+    function __buildParentLinkHtml(label, name, horseId, idxMap) {
+      const cleanName = (name || '').trim();
+      if (!cleanName) {
+        return `<div class="rounded-xl bg-white border border-stone-200 p-3">
+          <div class="text-[10px] font-bold text-stone-400">${label}</div>
+          <div class="text-sm font-bold text-stone-400 mt-0.5">—</div>
+        </div>`;
+      }
+      let targetId = horseId || '';
+      if (!targetId && idxMap) {
+        const hit = idxMap.byJa[cleanName] || idxMap.byEn[cleanName.toLowerCase()];
+        if (hit) targetId = hit.id;
+      }
+      const zhEntry = (typeof HORSE_NAMES !== 'undefined' && HORSE_NAMES[cleanName]) ? HORSE_NAMES[cleanName] : null;
+      const zhText = (zhEntry && zhEntry.zh && zhEntry.zh !== cleanName) ? `（${zhEntry.zh}）` : '';
+
+      if (targetId) {
+        return `<button type="button" onclick="openHorseDetailById('${escapeHtml(targetId)}', true)" class="text-left rounded-xl bg-white border border-emerald-200 hover:border-turf-700 hover:bg-emerald-50/70 p-3 transition cursor-pointer group w-full">
+          <div class="text-[10px] font-bold text-emerald-700 flex items-center justify-between">
+            <span>${label}</span>
+            <span class="group-hover:translate-x-0.5 transition">查看詳情 →</span>
+          </div>
+          <div class="text-sm font-black text-turf-900 mt-0.5 group-hover:underline">${escapeHtml(cleanName)}${escapeHtml(zhText)}</div>
+        </button>`;
+      }
+      return `<div class="rounded-xl bg-white border border-stone-200 p-3">
+        <div class="text-[10px] font-bold text-stone-400">${label}（無獨立馬檔）</div>
+        <div class="text-sm font-bold text-stone-700 mt-0.5">${escapeHtml(cleanName)}${escapeHtml(zhText)}</div>
+      </div>`;
+    }
+
+    async function __getHorseIndexMaps() {
+      const idx = await window.loadHorseIndex();
+      if (!idx || !Array.isArray(idx.horses)) return null;
+      if (!idx.__maps) {
+        const byId = {}, byJa = {}, byEn = {};
+        for (const h of idx.horses) {
+          byId[h.id] = h;
+          if (h.ja) byJa[h.ja] = h;
+          if (h.en) byEn[h.en.toLowerCase()] = h;
+        }
+        idx.__maps = { byId, byJa, byEn };
+      }
+      return idx.__maps;
+    }
+
+    async function openHorseDetailByName(nameJa, nameEn) {
+      const modal = document.getElementById('horseDetailModal');
+      const body = document.getElementById('hdBody');
+      if (!modal || !body) return;
+      __HD_HISTORY.length = 0;
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      document.getElementById('hdBackBtn')?.classList.add('hidden');
+      document.getElementById('hdTitleZh').textContent = '載入馬匹資料中...';
+      document.getElementById('hdSubJaEn').textContent = nameJa || nameEn || '';
+      body.innerHTML = `<div class="py-12 text-center text-sm text-stone-500">正在讀取完整馬檔與戰績...</div>`;
+
+      const maps = await __getHorseIndexMaps();
+      const hit = maps ? (maps.byJa[nameJa] || maps.byEn[(nameEn || '').toLowerCase()]) : null;
+      if (!hit) {
+        document.getElementById('hdTitleZh').textContent = nameJa || nameEn || '—';
+        document.getElementById('hdSubJaEn').textContent = '查無對應的完整馬檔';
+        body.innerHTML = `<div class="py-10 text-center text-sm text-stone-500">找不到「${escapeHtml(nameJa || nameEn || '')}」的獨立馬檔資料。</div>`;
+        return;
+      }
+      await openHorseDetailById(hit.id, false);
+    }
+
+    async function openHorseDetailById(horseId, pushHistory) {
+      const modal = document.getElementById('horseDetailModal');
+      const body = document.getElementById('hdBody');
+      if (!modal || !body) return;
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+
+      if (pushHistory && __HD_CURRENT_ID && __HD_CURRENT_ID !== horseId) {
+        __HD_HISTORY.push(__HD_CURRENT_ID);
+      }
+      __HD_CURRENT_ID = horseId;
+
+      const backBtn = document.getElementById('hdBackBtn');
+      if (backBtn) {
+        backBtn.classList.toggle('hidden', __HD_HISTORY.length === 0);
+      }
+
+      document.getElementById('hdTitleZh').textContent = '載入馬匹資料中...';
+      body.innerHTML = `<div class="py-12 text-center text-sm text-stone-500">正在讀取完整馬檔與血統...</div>`;
+
+      const [profile, maps] = await Promise.all([
+        window.loadHorseProfile(horseId),
+        __getHorseIndexMaps(),
+      ]);
+      if (!profile) {
+        document.getElementById('hdTitleZh').textContent = `馬匹 ID：${horseId}`;
+        document.getElementById('hdSubJaEn').textContent = '找不到此馬匹的獨立 JSON 馬檔';
+        body.innerHTML = `<div class="py-10 text-center text-sm text-stone-500">此親馬（ID: ${escapeHtml(horseId)}）暫無獨立檔案（可能為較早期的海外祖先馬）。</div>`;
+        return;
+      }
+
+      const zhName = profile.nameZh || (HORSE_NAMES[profile.nameJa]?.zh) || (HORSE_NAMES[profile.nameEn]?.zh) || profile.nameJa || profile.nameEn || horseId;
+      document.getElementById('hdTitleZh').textContent = zhName;
+      document.getElementById('hdSubJaEn').textContent = [profile.nameJa, profile.nameEn].filter(Boolean).join(' ｜ ');
+      document.getElementById('hdRoleBadge').textContent = profile.role === 'list' ? '現役／主清單賽馬' : '血統親馬';
+      document.getElementById('hdStatusBadge').textContent = profile.statusLine || (profile.isActive ? '現役' : '引退');
+
+      const cr = profile.careerRecord || {};
+      const recStr = profile.careerRaw || `${cr.starts || 0}戦${cr.wins || 0}勝 [${cr.wins || 0}-${cr.seconds || 0}-${cr.thirds || 0}-${cr.unplaced || 0}]`;
+      const ped = profile.pedigree || {};
+      const pedIds = profile.pedigreeIds || {};
+      const races = Array.isArray(profile.raceHistory) ? profile.raceHistory : [];
+
+      const raceRowsHtml = races.length
+        ? races.map(rc => {
+            const fin = String(rc.finish ?? rc.rank ?? rc.pos ?? '—');
+            const finCls = fin === '1' ? 'bg-amber-100 text-amber-900 font-black' : (fin === '2' ? 'bg-slate-200 text-slate-900 font-bold' : (fin === '3' ? 'bg-orange-100 text-orange-900 font-bold' : 'text-stone-700'));
+            return `<tr class="hover:bg-stone-50">
+              <td class="py-2 px-2.5 whitespace-nowrap text-[11px] text-stone-500">${escapeHtml(rc.date || '—')}</td>
+              <td class="py-2 px-2.5 whitespace-nowrap text-[11px] font-semibold text-stone-700">${escapeHtml(rc.course || rc.venue || '—')}</td>
+              <td class="py-2 px-2.5 text-xs font-bold text-stone-900">${escapeHtml(rc.raceName || rc.name || '—')}</td>
+              <td class="py-2 px-2.5 whitespace-nowrap text-[11px] text-stone-600">${escapeHtml(rc.distanceRaw || rc.distance || '—')}</td>
+              <td class="py-2 px-2.5 whitespace-nowrap text-[11px] text-stone-600">${escapeHtml(rc.trackCond || rc.trackCondition || rc.condition || '—')}</td>
+              <td class="py-2 px-2.5 whitespace-nowrap text-center text-[11px] text-stone-600">${escapeHtml(String(rc.no ?? rc.horseNo ?? rc.post ?? '—'))}</td>
+              <td class="py-2 px-2.5 whitespace-nowrap text-center text-[11px] text-stone-600">${escapeHtml(String(rc.popularity ?? rc.fav ?? '—'))}</td>
+              <td class="py-2 px-2.5 whitespace-nowrap text-center"><span class="inline-block min-w-[26px] px-1.5 py-0.5 rounded text-xs ${finCls}">${escapeHtml(fin)}</span></td>
+              <td class="py-2 px-2.5 whitespace-nowrap text-[11px] text-stone-700">${escapeHtml(rc.jockey || '—')}</td>
+              <td class="py-2 px-2.5 whitespace-nowrap text-[11px] text-stone-600">${escapeHtml(String(rc.carry ?? rc.carryWeight ?? rc.weight ?? '—'))}</td>
+              <td class="py-2 px-2.5 whitespace-nowrap text-[11px] font-mono text-stone-700">${escapeHtml(rc.time || '—')}</td>
+              <td class="py-2 px-2.5 whitespace-nowrap text-[11px] text-stone-500">${escapeHtml(rc.horseWeight || rc.bodyWeight || '—')}</td>
+            </tr>`;
+          }).join('')
+        : `<tr><td colspan="12" class="py-6 text-center text-xs text-stone-400">此馬匹無生涯出賽紀錄（可能為種牡馬／繁殖牝馬或未出賽馬）</td></tr>`;
+
+      body.innerHTML = `
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div class="rounded-xl bg-white border border-stone-200 p-3">
+            <div class="text-[10px] font-bold text-stone-400">出生日期 / 毛色</div>
+            <div class="text-sm font-bold text-stone-900 mt-0.5">${escapeHtml(profile.birthDate || (profile.birthYear ? profile.birthYear + '年' : '—'))} · ${escapeHtml(profile.coat || '—')}</div>
+          </div>
+          <div class="rounded-xl bg-white border border-stone-200 p-3">
+            <div class="text-[10px] font-bold text-stone-400">所屬 / 練馬師</div>
+            <div class="text-sm font-bold text-stone-900 mt-0.5">${escapeHtml([profile.affiliation, profile.trainer].filter(Boolean).join('・') || '—')}</div>
+          </div>
+          <div class="rounded-xl bg-white border border-stone-200 p-3">
+            <div class="text-[10px] font-bold text-stone-400">通算成績</div>
+            <div class="text-sm font-black text-turf-900 mt-0.5">${escapeHtml(recStr)}</div>
+          </div>
+          <div class="rounded-xl bg-white border border-stone-200 p-3">
+            <div class="text-[10px] font-bold text-stone-400">中央總獎金</div>
+            <div class="text-sm font-black text-amber-700 mt-0.5">${escapeHtml(profile.earningsRaw || __formatJpyYen(profile.earningsJpy))}</div>
+          </div>
+          <div class="rounded-xl bg-white border border-stone-200 p-3 col-span-2">
+            <div class="text-[10px] font-bold text-stone-400">馬主</div>
+            <div class="text-sm font-bold text-stone-800 mt-0.5">${escapeHtml(profile.owner || '—')}</div>
+          </div>
+          <div class="rounded-xl bg-white border border-stone-200 p-3 col-span-2">
+            <div class="text-[10px] font-bold text-stone-400">生產牧場</div>
+            <div class="text-sm font-bold text-stone-800 mt-0.5">${escapeHtml(profile.breeder || '—')}</div>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-black text-stone-700 mb-2">血統資訊（點擊父母連結可查看詳細資料）</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            ${__buildParentLinkHtml('父（Sire）', ped.sire, pedIds.sireId, maps)}
+            ${__buildParentLinkHtml('母（Dam）', ped.dam, pedIds.damId, maps)}
+            ${__buildParentLinkHtml('母父（Broodmare Sire）', ped.bms, pedIds.bmsId, maps)}
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-white border border-stone-200 overflow-hidden">
+          <div class="px-4 py-2.5 border-b border-stone-200 flex items-center justify-between bg-stone-50">
+            <h4 class="text-xs font-black text-stone-800">完整生涯戰績（共 ${races.length} 場）</h4>
+            ${profile.sourceUrl ? `<a href="${escapeHtml(profile.sourceUrl)}" target="_blank" rel="noopener" class="text-[11px] font-bold text-turf-800 hover:underline">netkeiba 原始頁面 ↗</a>` : ''}
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-stone-50 border-b border-stone-200 text-[10px] text-stone-500 font-bold">
+                <tr>
+                  <th class="py-2 px-2.5">日期</th>
+                  <th class="py-2 px-2.5">場地</th>
+                  <th class="py-2 px-2.5">賽事名稱</th>
+                  <th class="py-2 px-2.5">距離</th>
+                  <th class="py-2 px-2.5">馬場</th>
+                  <th class="py-2 px-2.5 text-center">馬番</th>
+                  <th class="py-2 px-2.5 text-center">人氣</th>
+                  <th class="py-2 px-2.5 text-center">着順</th>
+                  <th class="py-2 px-2.5">騎師</th>
+                  <th class="py-2 px-2.5">負重</th>
+                  <th class="py-2 px-2.5">時間</th>
+                  <th class="py-2 px-2.5">馬體重</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-stone-100">${raceRowsHtml}</tbody>
+            </table>
+          </div>
+        </div>
+      `;
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    function closeHorseDetailModal() {
+      document.getElementById('horseDetailModal')?.classList.add('hidden');
+      document.body.style.overflow = '';
+      __HD_CURRENT_ID = null;
+      __HD_HISTORY.length = 0;
+    }
+
+    document.getElementById('closeHorseModalBtn')?.addEventListener('click', closeHorseDetailModal);
+    document.getElementById('horseDetailModal')?.addEventListener('click', (e) => {
+      if (e.target.id === 'horseDetailModal') closeHorseDetailModal();
+    });
+    document.getElementById('hdBackBtn')?.addEventListener('click', () => {
+      const prevId = __HD_HISTORY.pop();
+      if (prevId) openHorseDetailById(prevId, false);
+    });
+
   </script>
+
+  <!-- HORSE DETAIL MODAL (with clickable pedigree parent links + full career raceHistory) -->
+  <div id="horseDetailModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/55 backdrop-blur-[2px]">
+    <div class="modal-enter bg-white w-full max-w-5xl rounded-2xl shadow-2xl overflow-hidden border border-stone-200 max-h-[94vh] flex flex-col">
+      <div class="turf-pattern px-5 py-4 text-white flex items-start justify-between gap-3 shrink-0">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap mb-1">
+            <button id="hdBackBtn" type="button" class="hidden px-2 py-0.5 rounded bg-white/15 hover:bg-white/25 text-white text-[11px] font-bold cursor-pointer">← 返回上一匹</button>
+            <span id="hdRoleBadge" class="text-[11px] font-bold px-2 py-0.5 rounded bg-gold-500 text-turf-950">現役馬</span>
+            <span id="hdStatusBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded bg-white/15 text-emerald-50"></span>
+          </div>
+          <h3 id="hdTitleZh" class="text-xl font-black tracking-tight truncate">—</h3>
+          <p id="hdSubJaEn" class="text-xs text-emerald-100/85 mt-0.5 truncate">—</p>
+        </div>
+        <button id="closeHorseModalBtn" type="button" aria-label="關閉馬匹詳情" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white transition cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="hdBody" class="p-5 overflow-y-auto space-y-5 bg-stone-50/50"></div>
+    </div>
+  </div>
+
 </body>
 </html>

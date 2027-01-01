@@ -607,6 +607,27 @@
     border-color: var(--dirt);
   }
 
+
+body.embed-mode { background: #fff; }
+body.embed-mode .hero,
+body.embed-mode .strip-card,
+body.embed-mode .main-grid > section:first-child,
+body.embed-mode .wrap > section.card:last-of-type { display: none !important; }
+body.embed-mode .wrap { max-width: 100%; margin: 0; padding: 8px; }
+body.embed-mode .main-grid { display: block; margin: 0; }
+body.embed-mode #detailCard { border: 0; box-shadow: none; padding: 6px; border-radius: 0; }
+body.embed-mode .surface-tabs,
+body.embed-mode .dist-pills,
+body.embed-mode .info-grid,
+body.embed-mode .action-row { display: none !important; }
+body.embed-mode .detail-head { margin-bottom: 8px; }
+body.embed-mode .elev-section { margin-top: 8px; }
+body.embed-mode .embed-dist-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 800;
+  background: #e6f4ec; color: #064e3b; border: 1px solid #a7f3d0;
+}
+.embed-dist-badge { display: none; }
 </style>
 </head>
 <body>
@@ -4594,6 +4615,47 @@ function renderAll() {
   renderCompare();
 }
 renderAll();
+// === Embed mode for single race distance (map + animation only) ===
+(function() {
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('embed') !== '1') return;
+  document.body.classList.add('embed-mode');
+  const rawCourse = (params.get('course') || '').trim();
+  const rawSurface = (params.get('surface') || '').trim();
+  const rawDist = parseInt(params.get('dist') || '', 10);
+
+  const courseObj = COURSES.find(c => c.id === rawCourse || c.key === rawCourse || c.name === rawCourse || c.nameJa === rawCourse);
+  if (courseObj) STATE.selectedId = courseObj.id;
+
+  const isDirt = /dirt|泥|ダート/i.test(rawSurface);
+  STATE.surface = isDirt ? 'dirt' : 'turf';
+  STATE.loop = 'base';
+  STATE.selectedDist = null;
+
+  const cur = COURSES.find(c => c.id === STATE.selectedId);
+  const avail = (cur && cur[STATE.surface] && Array.isArray(cur[STATE.surface].distances)) ? cur[STATE.surface].distances : [];
+  if (!isNaN(rawDist) && avail.length) {
+    if (avail.includes(rawDist)) {
+      setDist(rawDist);
+    } else {
+      const nearest = avail.reduce((best, d) => Math.abs(d - rawDist) < Math.abs(best - rawDist) ? d : best, avail[0]);
+      setDist(nearest);
+    }
+  } else {
+    renderAll();
+  }
+
+  // Inject compact single-distance header pill
+  const head = document.querySelector('#detailCard .detail-head');
+  if (head && cur) {
+    const badge = document.createElement('span');
+    badge.className = 'embed-dist-badge';
+    const surfLabel = isDirt ? '泥地' : '草地';
+    const distLabel = !isNaN(rawDist) ? `${rawDist.toLocaleString()}m` : (STATE.selectedDist ? `${STATE.selectedDist.toLocaleString()}m` : '');
+    badge.textContent = `${cur.key}・${surfLabel} ${distLabel}`.trim();
+    head.appendChild(badge);
+  }
+})();
 </script>
 </body>
 </html>
