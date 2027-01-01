@@ -1,9 +1,9 @@
 {
   "schemaVersion": "1.0",
   "generatedAt": "2027-01-01T07:01:58Z",
-  "totalNames": 1126,
+  "totalNames": 1506,
   "hkjcCount": 40,
-  "manualCount": 1086,
+  "manualCount": 1466,
   "names": {
     "クロワデュノール": {
       "zh": "北十字星",
@@ -7141,6 +7141,2286 @@
     },
     "ダノンレジェンド": {
       "zh": "野田傳奇",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "マンデラ": {
+      "zh": "曼德拉",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Acatenango (独)": {
+      "zh": "阿卡特南戈",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Footstepsinthesand (英)": {
+      "zh": "沙中足跡",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Shamardal (米)": {
+      "zh": "沙馬達",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "トゥザワールド": {
+      "zh": "邁向世界",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "More Than Ready (米)": {
+      "zh": "超乎準備",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "トーセンラー": {
+      "zh": "東瀛佐羅",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "コンデュイット": {
+      "zh": "水道管",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "カリフォルニアクローム": {
+      "zh": "加州鉻",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "ロゴタイプ": {
+      "zh": "標誌",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Dark Angel (愛)": {
+      "zh": "暗黑天使",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Tizway (米)": {
+      "zh": "正是如此",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "ハードスパン": {
+      "zh": "硬朗跨步",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "ウインブライト": {
+      "zh": "勝光",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "ディスクリートキャット": {
+      "zh": "謹慎之貓",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Global Hunter (亜)": {
+      "zh": "環球獵手",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "ニューイヤーズデイ": {
+      "zh": "元旦",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Invincible Spirit (愛)": {
+      "zh": "無敵精神",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Lope de Vega (愛)": {
+      "zh": "維加之歌",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "チチカステナンゴ": {
+      "zh": "奇奇卡斯",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "ヴァーミリアン": {
+      "zh": "朱紅",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "ホワイトマズル": {
+      "zh": "白口罩",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "ダノンスマッシュ": {
+      "zh": "野田重擊",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "サンダースノー": {
+      "zh": "雷雪",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "ミスターメロディ": {
+      "zh": "旋律先生",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Mineshaft (米)": {
+      "zh": "礦井",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Curlin (米)": {
+      "zh": "克林",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "シュヴァルグラン": {
+      "zh": "高尚駿逸",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "ワイルドラッシュ": {
+      "zh": "狂野衝刺",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Bernardini (米)": {
+      "zh": "伯納迪尼",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Redoute's Choice (豪)": {
+      "zh": "利得精選",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Danehill Dancer (愛)": {
+      "zh": "丹山舞者",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "カレンブラックヒル": {
+      "zh": "黑山",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "タニノギムレット": {
+      "zh": "谷野美酒",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "タートルボウル": {
+      "zh": "龜碗",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "ストリートセンス": {
+      "zh": "街頭感",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "ベーカバド": {
+      "zh": "巴卡巴多",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "タリスマニック": {
+      "zh": "護身符",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "ロックオブジブラルタル": {
+      "zh": "直布羅陀",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Ghostzapper (米)": {
+      "zh": "鬼魅電撃",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "クリソベリル": {
+      "zh": "金綠寶石",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "エスケンデレヤ": {
+      "zh": "埃斯肯德",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "ヤマカツエース": {
+      "zh": "山勝王牌",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "スニッツェル": {
+      "zh": "斯尼策爾",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Flightline (米)": {
+      "zh": "航線",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Not for Sale (亜)": {
+      "zh": "非賣品",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Sea The Stars (愛)": {
+      "zh": "海都之星",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Night of Thunder (愛)": {
+      "zh": "雷鳴之夜",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Dansili (英)": {
+      "zh": "丹西利",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Holy Roman Emperor (愛)": {
+      "zh": "神聖羅馬帝",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Kendargent (仏)": {
+      "zh": "銀肯達",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Zoffany (愛)": {
+      "zh": "佐法尼",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Closing Argument (米)": {
+      "zh": "結案陳詞",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "フェノーメノ": {
+      "zh": "超常駿驥",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "City Zip (米)": {
+      "zh": "都市疾馳",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "シーホーク": {
+      "zh": "海鷹",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "New Approach (愛)": {
+      "zh": "新路徑",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "ディープスカイ": {
+      "zh": "天空深處",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Street Cry (愛)": {
+      "zh": "街頭呼喚",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Unusual Heat (米)": {
+      "zh": "異常熱浪",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Sinndar (愛)": {
+      "zh": "仙達",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "シーキングザダイヤ": {
+      "zh": "尋鑽",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Dynaformer (米)": {
+      "zh": "動力成形",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "ストーミングホーム": {
+      "zh": "風暴歸家",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "High Chaparral (愛)": {
+      "zh": "灌木叢",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Lizard Island (米)": {
+      "zh": "蜥蜴島",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Siyouni (仏)": {
+      "zh": "先勇名駒",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Thewayyouare (米)": {
+      "zh": "你的模樣",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Monsun (独)": {
+      "zh": "季風",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "エイシンフラッシュ": {
+      "zh": "榮進閃耀",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "グラスワンダー": {
+      "zh": "草上飛",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "マツリダゴッホ": {
+      "zh": "梵高",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Blame (米)": {
+      "zh": "責備",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Sightseeing": {
+      "zh": "觀光",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "キセキ": {
+      "zh": "神業",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "ホークビル": {
+      "zh": "鷹喙",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "アイルハヴアナザー": {
+      "zh": "再來一杯",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "ラブリーデイ": {
+      "zh": "美好一日",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "マーベラスサンデー": {
+      "zh": "美麗週日",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "スターリングローズ": {
+      "zh": "純銀玫瑰",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "ディーマジェスティ": {
+      "zh": "氣概非凡",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "バトルプラン": {
+      "zh": "作戰計畫",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "コパノリッキー": {
+      "zh": "小林歷奇",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "リーチザクラウン": {
+      "zh": "觸及皇冠",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "ミッキーロケット": {
+      "zh": "米奇火箭",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "フィレンツェファイア": {
+      "zh": "佛羅倫斯火",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Kodiac (英)": {
+      "zh": "科迪亞克",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "All American (豪)": {
+      "zh": "全美",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Kingman (英)": {
+      "zh": "皇僕",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Fastnet Rock (豪)": {
+      "zh": "燈塔島",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "メイショウボーラー": {
+      "zh": "名將投球手",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "ゴールドアクター": {
+      "zh": "黃金伶人",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "ナカヤマフェスタ": {
+      "zh": "中山慶典",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Afleet Alex (米)": {
+      "zh": "艾弗利亞歷克斯",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Successful Appeal (米)": {
+      "zh": "成功上訴",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "アニマルキングダム": {
+      "zh": "動物王國",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "パレスマリス": {
+      "zh": "宮殿惡意",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "モーニン": {
+      "zh": "早晨",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "アフリート": {
+      "zh": "疾速艾弗利",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "ビーチパトロール": {
+      "zh": "沙灘巡邏",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "ローレルゲレイロ": {
+      "zh": "桂冠戰士",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "ファルブラヴ": {
+      "zh": "飛霸",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "ミスチヴィアスアレックス": {
+      "zh": "頑皮亞歷克斯",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "フリオーソ": {
+      "zh": "狂怒",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Oasis Dream (英)": {
+      "zh": "綠洲夢",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Twirling Candy (米)": {
+      "zh": "旋轉糖果",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "ヘンリーバローズ": {
+      "zh": "亨利巴羅斯",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Birdstone (米)": {
+      "zh": "鳥石",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "レッドスパーダ": {
+      "zh": "紅劍",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "アドマイヤコジーン": {
+      "zh": "愛慕小將",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Practical Joke (米)": {
+      "zh": "惡作劇",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Tiznow (米)": {
+      "zh": "就是現在",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Charlatan (米)": {
+      "zh": "江湖術士",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "カジノドライヴ": {
+      "zh": "賭場快車",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Cape Cross (愛)": {
+      "zh": "好望角",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "ワールドプレミア": {
+      "zh": "世界首映",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Sri Pekan (米)": {
+      "zh": "斯里佩坎",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Celt (米)": {
+      "zh": "凱爾特",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Eon (米)": {
+      "zh": "永恆紀元",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Sebring (豪)": {
+      "zh": "賽百靈",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Relko (仏)": {
+      "zh": "雷爾科",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Owen Tudor (英)": {
+      "zh": "歐文都鐸",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Omnium (仏)": {
+      "zh": "奧姆尼姆",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "St. Gatien (英)": {
+      "zh": "聖加蒂安",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "ソヴィエトスター": {
+      "zh": "蘇聯之星",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "L'Emigrant (米)": {
+      "zh": "移民者",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "ジェネラス": {
+      "zh": "慷慨",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Rafeef (豪)": {
+      "zh": "拉菲夫",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Var (米)": {
+      "zh": "瓦爾",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Ballyogan (英)": {
+      "zh": "巴利歐根",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Panorama (英)": {
+      "zh": "全景",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Wisdom (英)": {
+      "zh": "智慧",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Vespasian (英)": {
+      "zh": "維斯帕先",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Sind (英)": {
+      "zh": "信德",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Hunter's Moon (英)": {
+      "zh": "獵人月",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Alamosa (新)": {
+      "zh": "阿拉莫薩",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Iffraaj (英)": {
+      "zh": "伊夫拉",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Full Mast (米)": {
+      "zh": "滿帆",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Catrail (米)": {
+      "zh": "貓蹤",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Absalom (英)": {
+      "zh": "押沙龍",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "トウカイテイオー": {
+      "zh": "東海帝王",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Bated Breath (英)": {
+      "zh": "屏息以待",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Pantheon (英)": {
+      "zh": "萬神殿",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Magpie (英)": {
+      "zh": "喜鵲",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "ビゼンニシキ": {
+      "zh": "備前錦",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "クラウンドプリンス": {
+      "zh": "加冕王子",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Shalaa (愛)": {
+      "zh": "夏拉",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Canford Cliffs (愛)": {
+      "zh": "坎福德崖",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Southern Image (米)": {
+      "zh": "南方印象",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Reckless Abandon (英)": {
+      "zh": "魯莽放任",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Farhh (英)": {
+      "zh": "遠飛",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Kingmambo (米)": {
+      "zh": "金滿寶",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Harlington (米)": {
+      "zh": "哈靈頓",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Opott (米)": {
+      "zh": "奧波",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Chulo (仏)": {
+      "zh": "楚洛",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Phil Drake (仏)": {
+      "zh": "菲爾德雷克",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Nearco (伊)": {
+      "zh": "尼亞高",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "スキャン": {
+      "zh": "掃描",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "スルーザドラゴン": {
+      "zh": "屠龍者",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "アルカング": {
+      "zh": "阿爾坎",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "ノーザンテースト": {
+      "zh": "北方風味",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Linamix (仏)": {
+      "zh": "利納米克斯",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Deputy Minister (加)": {
+      "zh": "副部長",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Channel Swell": {
+      "zh": "海峽浪湧",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Le Grand Duc (仏)": {
+      "zh": "大公爵",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Duke of Marmalade (愛)": {
+      "zh": "果醬公爵",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "No Nay Never (米)": {
+      "zh": "絕不說不",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Dragon Pulse (愛)": {
+      "zh": "龍脈",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Persimmon (英)": {
+      "zh": "柿子",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Amphion (英)": {
+      "zh": "安菲翁",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "バンブーアトラス": {
+      "zh": "竹林阿特拉斯",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Stroll (米)": {
+      "zh": "漫步",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Uncle Mo (米)": {
+      "zh": "莫叔叔",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Offlee Wild (米)": {
+      "zh": "極度狂野",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Royal Applause (英)": {
+      "zh": "皇家掌聲",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Sanction": {
+      "zh": "制裁",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Sharp Edge (愛)": {
+      "zh": "銳利鋒芒",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Collected (米)": {
+      "zh": "沉著冷靜",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Kitten's Joy (米)": {
+      "zh": "小貓之喜",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Pivotal (英)": {
+      "zh": "樞紐",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Scat Daddy (米)": {
+      "zh": "搖滾老爸",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "First Dude (米)": {
+      "zh": "第一夥計",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "シビルウォー": {
+      "zh": "內戰",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Desman (英)": {
+      "zh": "德斯曼",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Childwick (英)": {
+      "zh": "柴爾德威克",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "パドトロワ": {
+      "zh": "三人舞",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Golden Horn (英)": {
+      "zh": "金號角",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Halling (米)": {
+      "zh": "哈林",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "エイシンヒカリ": {
+      "zh": "榮進之光",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "バチアー": {
+      "zh": "巴提亞",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Vespone (愛)": {
+      "zh": "維斯波內",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Awtaad (英)": {
+      "zh": "奧塔德",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Areion (独)": {
+      "zh": "阿雷翁",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Gleneagles (愛)": {
+      "zh": "鷹谷",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "ブリニス": {
+      "zh": "布里尼斯",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Quality Road (米)": {
+      "zh": "品質之路",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "オース": {
+      "zh": "誓言",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "キートザボルト": {
+      "zh": "鎖住閃電",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Sir Gallahad (仏)": {
+      "zh": "加拉哈德爵士",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Gay Crusader (英)": {
+      "zh": "歡樂十字軍",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Ya Primo (智)": {
+      "zh": "亞普里莫",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "ダノンキングリー": {
+      "zh": "野田賢君",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "タニノフランケル": {
+      "zh": "谷野范高爾",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Layman (米)": {
+      "zh": "門外漢",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Sir Ivor (米)": {
+      "zh": "艾佛爵士",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Traffic Judge (米)": {
+      "zh": "交通法官",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "トワイニング": {
+      "zh": "川寧",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Too Darn Hot (英)": {
+      "zh": "炙熱難耐",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Raven's Pass (米)": {
+      "zh": "渡鴉隘口",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "キャプテントゥーレ": {
+      "zh": "托勒隊長",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Dashing Blade (英)": {
+      "zh": "銳利之刃",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Surumu (独)": {
+      "zh": "蘇魯穆",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Blenheim (英)": {
+      "zh": "布倫海姆",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Stimulus (米)": {
+      "zh": "刺激",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "アルカセット": {
+      "zh": "阿爾卡薩",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Golan (愛)": {
+      "zh": "戈蘭",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "ローエングリン": {
+      "zh": "羅恩格林",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Myboycharlie (愛)": {
+      "zh": "我的查理",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Complexity (米)": {
+      "zh": "複雜性",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Tiz the Law (米)": {
+      "zh": "法律至上",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "First Samurai (米)": {
+      "zh": "第一武士",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Burning Roma (米)": {
+      "zh": "燃燒羅馬",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Sligo Bay (愛)": {
+      "zh": "斯萊戈灣",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "ダンカーク": {
+      "zh": "敦克爾克",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Smoke Glacken (米)": {
+      "zh": "煙霧格拉肯",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Power (愛)": {
+      "zh": "力量",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Temple City (米)": {
+      "zh": "神殿城",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "アサクサキングス": {
+      "zh": "淺草之王",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "サングレーザー": {
+      "zh": "太陽掠影",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "American Post (愛)": {
+      "zh": "美國郵報",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Baaeed (英)": {
+      "zh": "勝千里",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "マテラスカイ": {
+      "zh": "馬泰拉天空",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "スズカコーズウェイ": {
+      "zh": "鈴鹿堤道",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "スマートボーイ": {
+      "zh": "聰明男孩",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "スマートオーディン": {
+      "zh": "聰明奧丁",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Lomitas (英)": {
+      "zh": "洛米塔斯",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Platini (独)": {
+      "zh": "普拉蒂尼",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Elusive City (米)": {
+      "zh": "隱秘之城",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Include (米)": {
+      "zh": "涵蓋",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Star Dabbler (米)": {
+      "zh": "星際玩家",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "ザファクター": {
+      "zh": "關鍵因素",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Sunday Break": {
+      "zh": "週日休憩",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Docksider (米)": {
+      "zh": "碼頭工",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Ready's Image (米)": {
+      "zh": "準備之影",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "メジロベイリー": {
+      "zh": "目白貝利",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Spirit One (仏)": {
+      "zh": "靈魂第一",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Fast Company (愛)": {
+      "zh": "疾速同伴",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "ソングオブウインド": {
+      "zh": "風之歌",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Congaree (米)": {
+      "zh": "康加里",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Zensational (米)": {
+      "zh": "禪意非凡",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "トーセンジョーダン": {
+      "zh": "東瀛喬丹",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "ファスリエフ": {
+      "zh": "法斯利夫",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "トーセンレーヴ": {
+      "zh": "東瀛夢境",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "ネロ": {
+      "zh": "尼祿",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "ゴールドドリーム": {
+      "zh": "金色夢",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "スキャターザゴールド": {
+      "zh": "散播黃金",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "ヘクタープロテクター": {
+      "zh": "赫克托守護",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "ムタファーウエク": {
+      "zh": "卓越不凡",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "スターオブコジーン": {
+      "zh": "小將之星",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Starspangledbanner (豪)": {
+      "zh": "星條旗",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Lord of England (独)": {
+      "zh": "英格蘭領主",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "デインヒル": {
+      "zh": "丹山",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Mizzen Mast (米)": {
+      "zh": "後桅",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Whipper (米)": {
+      "zh": "鞭策者",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Tale of Ekati (米)": {
+      "zh": "伊卡蒂傳說",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Harlan's Holiday (米)": {
+      "zh": "哈蘭假期",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "ベルシャザール": {
+      "zh": "伯沙撒",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "ボストンハーバー": {
+      "zh": "波士頓港",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "City Banker (亜)": {
+      "zh": "城市銀行家",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Oratorio (愛)": {
+      "zh": "清唱劇",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Dutch Art (英)": {
+      "zh": "荷蘭藝術",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Sevres Rose (愛)": {
+      "zh": "塞夫爾玫瑰",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Solon (独)": {
+      "zh": "梭倫",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Mr. Greeley (米)": {
+      "zh": "格里利先生",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "エリシオ": {
+      "zh": "艾利西歐",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "ヴァンセンヌ": {
+      "zh": "文森",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "スタチューオブリバティ": {
+      "zh": "自由女神",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Exceed And Excel (豪)": {
+      "zh": "超越極限",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Bellamy Road (米)": {
+      "zh": "貝拉米之路",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "ナリタトップロード": {
+      "zh": "成田路",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "キャプテンスティーヴ": {
+      "zh": "史蒂夫船長",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Wrote (愛)": {
+      "zh": "書寫",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Magic Albert": {
+      "zh": "魔法阿爾伯特",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Get Stormy (米)": {
+      "zh": "風暴將至",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Pierro (豪)": {
+      "zh": "皮耶羅",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Blue Point (愛)": {
+      "zh": "藍點",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Dubai Destination (米)": {
+      "zh": "杜拜終點",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "オペラハウス": {
+      "zh": "歌劇院",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Dream Ahead (英)": {
+      "zh": "夢向前",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "スクワートルスクワート": {
+      "zh": "傑尼龜",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Style Vendome (仏)": {
+      "zh": "旺多姆風格",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Karakontie": {
+      "zh": "卡拉孔蒂",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "レッドファルクス": {
+      "zh": "紅獵鷹",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Grand Slam (米)": {
+      "zh": "大滿貫",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Nayef (米)": {
+      "zh": "納耶夫",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "ジャンダルム": {
+      "zh": "憲兵",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Bolt d'Oro (米)": {
+      "zh": "黃金閃電",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Concorde's Tune (米)": {
+      "zh": "協和曲調",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Smarty Jones (米)": {
+      "zh": "聰明瓊斯",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Nathaniel (愛)": {
+      "zh": "納撒尼爾",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "サクラユタカオー": {
+      "zh": "櫻花豐王",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Saxon Warrior (安平町)": {
+      "zh": "撒克遜戰士",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "プリサイスエンド": {
+      "zh": "精準終點",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "スピルバーグ": {
+      "zh": "史匹堡",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Tale of the Cat (米)": {
+      "zh": "貓之傳說",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Maclean's Music (米)": {
+      "zh": "麥克林音樂",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "ハットトリック": {
+      "zh": "帽子戲法",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Malibu Moon (米)": {
+      "zh": "馬里布之月",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Seeking the Gold (米)": {
+      "zh": "尋金",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Le Havre (愛)": {
+      "zh": "勒阿弗爾",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "ノボジャック": {
+      "zh": "諾沃傑克",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Langfuhr (加)": {
+      "zh": "蘭富",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "エンドスウィープ": {
+      "zh": "邊鋒橫掃",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Justify (米)": {
+      "zh": "正義",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "ワンアンドオンリー": {
+      "zh": "唯一",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "ゴールドヘイロー": {
+      "zh": "金色光環",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Kodi Bear (愛)": {
+      "zh": "科迪熊",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "サンライズノヴァ": {
+      "zh": "日出新星",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Warrior's Reward (米)": {
+      "zh": "戰士報酬",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "スズカマンボ": {
+      "zh": "鈴鹿曼波",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "ハウスバスター": {
+      "zh": "破門者",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "メジロカツザン": {
+      "zh": "目白勝山",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "イツセイ": {
+      "zh": "一世",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "エイシンサンディ": {
+      "zh": "榮進山迪",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "フォーティナイナー": {
+      "zh": "淘金客",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "ハイランドリール": {
+      "zh": "高地之舞",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Flower Alley (米)": {
+      "zh": "花巷",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "ステルヴィオ": {
+      "zh": "斯泰爾維奧",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "グランデッツァ": {
+      "zh": "宏偉壯麗",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "アポロキングダム": {
+      "zh": "阿波羅王國",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "アジュディケーティング": {
+      "zh": "裁決者",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Songandaprayer (米)": {
+      "zh": "歌與祈禱",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Harry Angel (愛)": {
+      "zh": "哈利天使",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Dalakhani (愛)": {
+      "zh": "達拉卡尼",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "エピカリス": {
+      "zh": "埃皮卡利斯",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "リンカーン": {
+      "zh": "林肯",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Mitole (米)": {
+      "zh": "米托爾",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Tapizar (米)": {
+      "zh": "塔皮扎",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "マヤノトップガン": {
+      "zh": "重砲",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "ダノンシャンティ": {
+      "zh": "野田尚城",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "ディクタット": {
+      "zh": "命令",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "エルコンドルパサー": {
+      "zh": "神鷹",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "ストロングリターン": {
+      "zh": "強勢回歸",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "アドマイヤベガ": {
+      "zh": "愛慕織姬",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Canadian Frontier (米)": {
+      "zh": "加拿大邊境",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "カデナ": {
+      "zh": "卡德納",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Hawk Wing (米)": {
+      "zh": "鷹翼",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Hero's Honor (米)": {
+      "zh": "英雄榮耀",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Liam's Map (米)": {
+      "zh": "利亞姆地圖",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Bluegrass Cat (米)": {
+      "zh": "藍草貓",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "El Corredor (米)": {
+      "zh": "跑者",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Compton Place (英)": {
+      "zh": "康普頓廣場",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Intense Focus (米)": {
+      "zh": "高度專注",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Gun Runner (米)": {
+      "zh": "槍砲手",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "メジロライアン": {
+      "zh": "目白賴恩",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Nashville (米)": {
+      "zh": "納什維爾",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "War Pass (米)": {
+      "zh": "戰爭通道",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Jack Christopher (米)": {
+      "zh": "傑克克里斯托弗",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "ダンディコマンド": {
+      "zh": "花花公子指令",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Freud (米)": {
+      "zh": "佛洛伊德",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Mr Speaker (米)": {
+      "zh": "議長先生",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Dabirsim (仏)": {
+      "zh": "達比西姆",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Green Tune (米)": {
+      "zh": "綠色旋律",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "シゲルカガ": {
+      "zh": "茂加賀",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "スマートファルコン": {
+      "zh": "聰明獵鷹",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Henrythenavigator (米)": {
+      "zh": "航海家亨利",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Stormy Atlantic (米)": {
+      "zh": "風暴大西洋",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "ミッキーグローリー": {
+      "zh": "米奇榮耀",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "アルデバランII": {
+      "zh": "畢宿五二世",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "ヤマニンセラフィム": {
+      "zh": "山人熾天使",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Tiz Wonderful (米)": {
+      "zh": "正是精彩",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Smiling Tiger (米)": {
+      "zh": "微笑之虎",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Liaison (米)": {
+      "zh": "聯絡官",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Dance Brightly (加)": {
+      "zh": "明亮舞步",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Equal Stripes (亜)": {
+      "zh": "平等條紋",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Broken Vow (米)": {
+      "zh": "破誓",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "ロジユニヴァース": {
+      "zh": "邏輯宇宙",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Efisio (英)": {
+      "zh": "埃菲西奧",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "Azamour (愛)": {
+      "zh": "阿扎穆爾",
+      "en": "",
+      "isHKJC": false,
+      "source": "sire_manual_batch"
+    },
+    "ケイムホーム": {
+      "zh": "歸家",
       "en": "",
       "isHKJC": false,
       "source": "sire_manual_batch"

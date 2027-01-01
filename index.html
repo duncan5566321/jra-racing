@@ -369,7 +369,16 @@
 
     <!-- TAB 2: ACTIVE HORSES -->
     <section id="tab-horses" class="hidden space-y-5">
-      <div class="bg-white rounded-2xl border border-stone-200 p-4 shadow-sm">
+      <!-- Active / Retired mode switcher -->
+      <div class="flex items-center justify-between flex-wrap gap-3">
+        <div class="inline-flex p-1 rounded-xl bg-stone-200/80 border border-stone-300/60">
+          <button id="horseModeActiveBtn" type="button" onclick="setHorseViewMode('active')" class="px-4 py-2 rounded-lg text-xs font-black bg-turf-900 text-white shadow-sm transition cursor-pointer">現役賽馬</button>
+          <button id="horseModeRetiredBtn" type="button" onclick="setHorseViewMode('retired')" class="px-4 py-2 rounded-lg text-xs font-black text-stone-600 hover:text-stone-900 transition cursor-pointer">退役馬／血統名馬</button>
+        </div>
+        <div id="horseModeHint" class="text-[11px] font-medium text-stone-500">主清單現役與近期活躍賽馬（1,006 匹）</div>
+      </div>
+
+      <div id="activeHorsesControls" class="bg-white rounded-2xl border border-stone-200 p-4 shadow-sm">
         <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
           <div class="sm:col-span-5 relative">
             <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
@@ -418,6 +427,56 @@
             </thead>
             <tbody id="horsesTbody" class="divide-y divide-stone-100"></tbody>
           </table>
+        </div>
+      </div>
+
+      <!-- Retired / Pedigree Horses Panel (reads existing data/horses/index.json) -->
+      <div id="retiredHorsesPanel" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl border border-stone-200 p-4 shadow-sm">
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+            <div class="sm:col-span-6 relative">
+              <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+              <input id="retiredSearchInput" type="text" oninput="onRetiredFilterChange()" placeholder="搜尋中文名、日文名、英文名、父／母／母父..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-stone-200 bg-stone-50 focus:bg-white text-sm" />
+            </div>
+            <div class="sm:col-span-3">
+              <select id="retiredSortSelect" onchange="onRetiredFilterChange()" aria-label="退役馬排序方式" class="w-full px-3 py-2.5 rounded-xl border border-stone-200 bg-stone-50 focus:bg-white text-sm font-medium">
+                <option value="earnings">總獎金：高 → 低</option>
+                <option value="starts">出賽場數：多 → 少</option>
+                <option value="wins">勝場數：多 → 少</option>
+                <option value="birthYear">出生年份：新 → 舊</option>
+              </select>
+            </div>
+            <div class="sm:col-span-3 flex items-center sm:justify-end">
+              <label class="inline-flex items-center gap-2 text-xs font-bold text-stone-700 cursor-pointer select-none px-3 py-2 rounded-xl bg-stone-50 border border-stone-200 hover:bg-stone-100">
+                <input id="retiredHasRacesOnly" type="checkbox" onchange="onRetiredFilterChange()" class="rounded border-stone-300 text-turf-900 focus:ring-turf-700" />
+                僅顯示有戰績
+              </label>
+            </div>
+          </div>
+          <div class="flex items-center justify-between mt-3 pt-3 border-t border-stone-100 text-xs text-stone-500">
+            <span id="retiredResultCount">尚未載入退役馬資料</span>
+            <span>點擊任一馬匹可檢視完整戰績與血統父母連結</span>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead class="bg-stone-50 border-b border-stone-200 text-xs text-stone-500 uppercase">
+                <tr>
+                  <th class="py-3 px-4 font-bold">中文譯名</th>
+                  <th class="py-3 px-4 font-bold">日文原名 / 英文名</th>
+                  <th class="py-3 px-4 font-bold">通算戰績</th>
+                  <th class="py-3 px-4 font-bold text-right">中央總獎金</th>
+                  <th class="py-3 px-4 font-bold text-right">詳情</th>
+                </tr>
+              </thead>
+              <tbody id="retiredHorsesTbody" class="divide-y divide-stone-100"></tbody>
+            </table>
+          </div>
+          <div id="retiredLoadMoreWrap" class="hidden p-4 border-t border-stone-100 text-center bg-stone-50/60">
+            <button id="retiredLoadMoreBtn" type="button" onclick="loadMoreRetiredHorses()" class="px-5 py-2 rounded-xl bg-white hover:bg-stone-100 border border-stone-300 text-xs font-bold text-stone-800 shadow-sm transition cursor-pointer">載入更多</button>
+          </div>
         </div>
       </div>
     </section>
@@ -4905,6 +4964,165 @@
         }
       });
     });
+
+  
+    // === Retired / Pedigree Horses View (in-tab switcher, reads data/horses/index.json) ===
+    let __HORSE_VIEW_MODE = 'active';
+    let __RETIRED_LIST = null;
+    let __RETIRED_FILTERED = [];
+    let __RETIRED_LIMIT = 100;
+
+    function setHorseViewMode(mode) {
+      __HORSE_VIEW_MODE = mode === 'retired' ? 'retired' : 'active';
+      const isRet = __HORSE_VIEW_MODE === 'retired';
+      const actBtn = document.getElementById('horseModeActiveBtn');
+      const retBtn = document.getElementById('horseModeRetiredBtn');
+      const hint = document.getElementById('horseModeHint');
+      if (actBtn) {
+        actBtn.className = isRet
+          ? 'px-4 py-2 rounded-lg text-xs font-black text-stone-600 hover:text-stone-900 transition cursor-pointer'
+          : 'px-4 py-2 rounded-lg text-xs font-black bg-turf-900 text-white shadow-sm transition cursor-pointer';
+      }
+      if (retBtn) {
+        retBtn.className = isRet
+          ? 'px-4 py-2 rounded-lg text-xs font-black bg-turf-900 text-white shadow-sm transition cursor-pointer'
+          : 'px-4 py-2 rounded-lg text-xs font-black text-stone-600 hover:text-stone-900 transition cursor-pointer';
+      }
+      document.getElementById('activeHorsesControls')?.classList.toggle('hidden', isRet);
+      document.getElementById('horsesTableWrap')?.classList.toggle('hidden', isRet);
+      document.getElementById('retiredHorsesPanel')?.classList.toggle('hidden', !isRet);
+      if (hint) {
+        hint.textContent = isRet
+          ? '收錄血統親馬、種牡馬、繁殖牝馬與歷代名馬'
+          : '主清單現役與近期活躍賽馬（1,006 匹）';
+      }
+      if (isRet) ensureRetiredHorsesLoaded();
+    }
+    window.setHorseViewMode = setHorseViewMode;
+
+    async function ensureRetiredHorsesLoaded() {
+      const tbody = document.getElementById('retiredHorsesTbody');
+      if (__RETIRED_LIST !== null) {
+        renderRetiredHorses();
+        return;
+      }
+      if (tbody) tbody.innerHTML = '<tr><td colspan="5" class="py-10 text-center text-sm text-stone-500">正在載入退役／血統名馬索引...</td></tr>';
+      const idx = await window.loadHorseIndex();
+      if (!idx || !Array.isArray(idx.horses)) {
+        if (tbody) tbody.innerHTML = '<tr><td colspan="5" class="py-10 text-center text-sm text-rose-600">無法載入 data/horses/index.json</td></tr>';
+        return;
+      }
+      __RETIRED_LIST = idx.horses.filter(h => h.role !== 'list' || !h.active);
+      __RETIRED_LIMIT = 100;
+      renderRetiredHorses();
+    }
+
+    function onRetiredFilterChange() {
+      __RETIRED_LIMIT = 100;
+      renderRetiredHorses();
+    }
+    window.onRetiredFilterChange = onRetiredFilterChange;
+
+    function loadMoreRetiredHorses() {
+      __RETIRED_LIMIT += 100;
+      renderRetiredHorses();
+    }
+    window.loadMoreRetiredHorses = loadMoreRetiredHorses;
+
+    function __getRetiredZh(h) {
+      if (h.zh) return h.zh;
+      const ja = h.ja || '';
+      const baseJa = ja.replace(/\s*[\(（][^\)）]+[\)）]\s*$/, '').trim();
+      if (typeof HORSE_NAMES !== 'undefined') {
+        if (HORSE_NAMES[ja]?.zh) return HORSE_NAMES[ja].zh;
+        if (HORSE_NAMES[baseJa]?.zh) return HORSE_NAMES[baseJa].zh;
+        if (h.en && HORSE_NAMES[h.en]?.zh) return HORSE_NAMES[h.en].zh;
+      }
+      return '';
+    }
+
+    function renderRetiredHorses() {
+      const tbody = document.getElementById('retiredHorsesTbody');
+      const countEl = document.getElementById('retiredResultCount');
+      const moreWrap = document.getElementById('retiredLoadMoreWrap');
+      const moreBtn = document.getElementById('retiredLoadMoreBtn');
+      if (!tbody || !__RETIRED_LIST) return;
+
+      const q = (document.getElementById('retiredSearchInput')?.value || '').trim().toLowerCase();
+      const sortBy = document.getElementById('retiredSortSelect')?.value || 'earnings';
+      const hasRacesOnly = !!document.getElementById('retiredHasRacesOnly')?.checked;
+
+      let list = __RETIRED_LIST.filter(h => {
+        if (hasRacesOnly && !((h.starts || 0) > 0 || (h.races || 0) > 0)) return false;
+        if (!q) return true;
+        const zh = __getRetiredZh(h);
+        const hay = `${zh} ${h.ja || ''} ${h.en || ''} ${h.trainer || ''} ${h.sire || ''} ${h.dam || ''} ${h.bms || ''}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      list = list.slice().sort((a, b) => {
+        if (sortBy === 'starts') {
+          return (b.starts || 0) - (a.starts || 0) || (b.earningsJpy || 0) - (a.earningsJpy || 0);
+        }
+        if (sortBy === 'wins') {
+          return (b.wins || 0) - (a.wins || 0) || (b.earningsJpy || 0) - (a.earningsJpy || 0);
+        }
+        if (sortBy === 'birthYear') {
+          return (b.birthYear || 0) - (a.birthYear || 0) || (b.earningsJpy || 0) - (a.earningsJpy || 0);
+        }
+        return (b.earningsJpy || 0) - (a.earningsJpy || 0) || (b.starts || 0) - (a.starts || 0);
+      });
+
+      __RETIRED_FILTERED = list;
+      const shown = list.slice(0, __RETIRED_LIMIT);
+      if (countEl) {
+        countEl.textContent = `顯示 ${shown.length.toLocaleString()} / ${list.length.toLocaleString()} 匹（總收錄 ${__RETIRED_LIST.length.toLocaleString()} 匹）`;
+      }
+
+      if (!shown.length) {
+        tbody.innerHTML = '<tr><td colspan="5" class="py-10 text-center text-stone-400">找不到符合條件的退役馬／血統親馬</td></tr>';
+        moreWrap?.classList.add('hidden');
+        return;
+      }
+
+      tbody.innerHTML = shown.map(h => {
+        const zh = __getRetiredZh(h);
+        const rec = (h.starts || h.wins) ? `${h.starts || 0}戦${h.wins || 0}勝` : '無出賽紀錄';
+        const earn = h.earningsJpy ? __formatJpyYen(h.earningsJpy) : '—';
+        const subMeta = [h.birthYear ? `${h.birthYear}年` : '', h.sex || '', h.affiliation || '', h.trainer || ''].filter(Boolean).join(' · ');
+        return `
+          <tr onclick="openHorseDetailById('${escapeHtml(h.id)}', false)" class="hover:bg-emerald-50/60 transition cursor-pointer group">
+            <td class="py-3 px-4">
+              <div class="font-bold text-stone-900 group-hover:text-turf-900 flex items-center gap-1.5 flex-wrap">
+                <span>${escapeHtml(zh || h.ja || h.en || h.id)}</span>
+                ${!zh ? '<span class="text-[10px] font-medium px-1.5 py-0.5 rounded bg-stone-100 text-stone-500">原文</span>' : ''}
+              </div>
+              <div class="text-[11px] text-stone-400 mt-0.5">${escapeHtml(subMeta || '血統親馬')}</div>
+            </td>
+            <td class="py-3 px-4">
+              <div class="text-xs font-semibold text-stone-800">${escapeHtml(h.ja || '—')}</div>
+              <div class="text-[11px] text-stone-400">${escapeHtml(h.en || '—')}</div>
+            </td>
+            <td class="py-3 px-4 text-xs font-semibold text-stone-700 whitespace-nowrap">${escapeHtml(rec)}</td>
+            <td class="py-3 px-4 text-xs font-bold text-amber-700 text-right whitespace-nowrap">${escapeHtml(earn)}</td>
+            <td class="py-3 px-4 text-right whitespace-nowrap">
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-stone-100 group-hover:bg-turf-800 group-hover:text-white text-[11px] font-bold text-stone-700 transition">查看詳情 →</span>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      const rem = list.length - shown.length;
+      if (moreWrap && moreBtn) {
+        if (rem > 0) {
+          moreWrap.classList.remove('hidden');
+          moreBtn.textContent = `載入更多（剩餘 ${rem.toLocaleString()} 筆）`;
+        } else {
+          moreWrap.classList.add('hidden');
+        }
+      }
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
 
   </script>
 
