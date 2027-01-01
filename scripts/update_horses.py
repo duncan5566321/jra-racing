@@ -73,8 +73,24 @@ def fetch_profile(horse_id: str) -> dict | None:
         if r.status_code != 200:
             print(f"[WARN] profile HTTP {r.status_code}: {url}")
             return None
-        r.encoding = "euc-jp"
-        soup = BeautifulSoup(r.text, "lxml")
+        raw = r.content
+        head = raw[:4096].decode("ascii", errors="ignore").lower()
+        ct = (r.headers.get("Content-Type") or "").lower()
+        cands = []
+        if "utf-8" in ct or "utf-8" in head: cands.append("utf-8")
+        if "euc-jp" in ct or "euc-jp" in head: cands.append("euc_jp")
+        for f in ("utf-8", "euc_jp", "cp932"):
+            if f not in cands: cands.append(f)
+        html = None
+        for enc in cands:
+            try:
+                html = raw.decode(enc)
+                break
+            except (UnicodeDecodeError, LookupError):
+                continue
+        if html is None:
+            html = raw.decode("utf-8", errors="replace")
+        soup = BeautifulSoup(html, "lxml")
         h1 = soup.select_one("div.horse_title h1")
         if not h1:
             return None

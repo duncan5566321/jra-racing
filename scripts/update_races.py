@@ -67,6 +67,45 @@ def save_json(path: Path, payload, compact: bool = True):
         path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
+def decode_html_smart(raw: bytes, content_type: str = "", encoding_hint: str | None = None) -> str:
+    """Safely decode Japanese HTML without mojibake (prefers strict UTF-8 detection)."""
+    head = raw[:4096].decode("ascii", errors="ignore").lower()
+    ct = (content_type or "").lower()
+
+    # Build ordered candidate list
+    candidates = []
+    if "utf-8" in ct or "utf-8" in head or "utf8" in head:
+        candidates.append("utf-8")
+    if "euc-jp" in ct or "euc-jp" in head:
+        candidates.append("euc_jp")
+    if "shift_jis" in ct or "shift_jis" in head or "cp932" in ct or "sjis" in head:
+        candidates.append("cp932")
+    if encoding_hint:
+        norm = encoding_hint.lower().replace("-", "_")
+        if norm == "shift_jis":
+            norm = "cp932"
+        if norm not in candidates:
+            candidates.append(norm)
+    for fallback in ("utf-8", "euc_jp", "cp932"):
+        if fallback not in candidates:
+            candidates.append(fallback)
+
+    # First pass: strict decode (zero replacement chars)
+    for enc in candidates:
+        try:
+            return raw.decode(enc)
+        except (UnicodeDecodeError, LookupError):
+            continue
+    return raw.decode("utf-8", errors="replace")
+
+
+def is_clean_name(s: str) -> bool:
+    if not s or "\ufffd" in s:
+        return False
+    # Reject strings containing mostly replacement/control chars
+    return any(ch.isalnum() or ("\u3040" <= ch <= "\u9fff") for ch in s)
+
+
 def fetch_html(url: str, timeout: int = 18, encoding_hint: str | None = None) -> str | None:
     try:
         time.sleep(random.uniform(1.0, 2.2))
@@ -74,11 +113,7 @@ def fetch_html(url: str, timeout: int = 18, encoding_hint: str | None = None) ->
         if r.status_code != 200:
             print(f"[WARN] HTTP {r.status_code}: {url}")
             return None
-        if encoding_hint:
-            r.encoding = encoding_hint
-        else:
-            r.encoding = r.apparent_encoding or "utf-8"
-        text = r.text
+        text = decode_html_smart(r.content, r.headers.get("Content-Type", ""), encoding_hint)
         if not text or len(text) < 400:
             print(f"[WARN] empty/short body: {url}")
             return None
@@ -110,7 +145,7 @@ def find_target_races(now_jst: datetime, window_days: int = 4) -> list[dict]:
 # ---------------------------------------------------------------------------
 def netkeiba_race_list(yyyymmdd: str) -> list[dict]:
     url = f"https://race.netkeiba.com/top/race_list_sub.html?kaisai_date={yyyymmdd}"
-    html = fetch_html(url, encoding_hint="euc-jp")
+    html = fetch_html(url, encoding_hint="utf-8")
     if not html:
         return []
     soup = BeautifulSoup(html, "lxml")
@@ -130,7 +165,7 @@ def netkeiba_race_list(yyyymmdd: str) -> list[dict]:
 
 def netkeiba_entries(race_id: str) -> list[dict]:
     url = f"https://race.netkeiba.com/race/shutuba.html?race_id={race_id}"
-    html = fetch_html(url, encoding_hint="euc-jp")
+    html = fetch_html(url, encoding_hint="utf-8")
     if not html:
         return []
     soup = BeautifulSoup(html, "lxml")
@@ -410,12 +445,14 @@ def main():
                 }
             new_cards += 1
 
-    # Save pending unseen horse names queue for update_horses.py
+    # Save pending unseen horse names queue for update_horses.py (auto-purges mojibake)
     pending_file = DATA_DIR / "horses/_pending_queue.json"
-    if not args.dry_run and seen_horse_names:
-        existing_pending = set(load_json(pending_file, []))
-        merged = sorted(existing_pending | seen_horse_names)
-        save_json(pending_file, merged, compact=True)
+    if not args.dry_run:
+        existing_pending = {n for n in load_json(pending_file, []) if is_clean_name(n)}
+        clean_new = {n for n in seen_horse_names if is_clean_name(n)}
+        merged = sorted(existing_pending | clean_new)
+        if merged != load_json(pending_file, []):
+            save_json(pending_file, merged, compact=True)
 
     if not args.dry_run and new_cards > 0:
         latest["updatedAt"] = now_jst.strftime("%Y-%m-%dT%H:%M:%S+09:00")
