@@ -196,14 +196,22 @@
     font-weight: 600;
   }
   .mini-course.active .mc-meta { color: rgba(255,255,255,0.82); }
+  .mini-course { overflow: hidden; }
   .mini-course .g1-dot {
     position: absolute;
-    top: 5px;
-    right: 6px;
-    width: 6px;
-    height: 6px;
+    top: 4px;
+    right: 4px;
+    width: 5px;
+    height: 5px;
     border-radius: 50%;
     background: var(--gold);
+    pointer-events: none;
+  }
+  @media (max-width: 520px) {
+    .course-strip { gap: 5px; }
+    .mini-course { padding: 7px 2px; border-radius: 10px; }
+    .mini-course .mc-name { font-size: 12.5px; }
+    .mini-course .mc-meta { font-size: 9px; letter-spacing: -0.25px; white-space: nowrap; }
   }
 
   /* Main Two-Column Grid */
@@ -608,7 +616,9 @@
   }
 
 
-body.embed-mode { background: #fff; }
+body.embed-mode { background: #fff; overflow: hidden; }
+html.embed-mode { overflow: hidden; }
+body.embed-mode .track-svg-box svg { max-height: 360px; width: 100%; height: auto; margin: 0 auto; }
 body.embed-mode .hero,
 body.embed-mode .strip-card,
 body.embed-mode .main-grid > section:first-child,
@@ -1504,7 +1514,7 @@ function buildNakayama2DSvg(surface) {
       <g transform="translate(362, 18) rotate(32)">
         <polygon points="24,6 14,0 14,3.8 0,3.8 0,8.2 14,8.2 14,12" fill="#0b8744"/>
       </g>
-      <text x="412" y="34" font-size="9.5" font-weight="900" fill="#0b6e3d">右轉（順時針）</text>
+      <text x="386" y="34" font-size="9.5" font-weight="900" fill="#0b6e3d">右轉（順時針）</text>
 
       <!-- ===== LAYER 1: TURF OUTER + INNER (strict active/inactive dimming) ===== -->
       <g opacity="${isTurf ? 1 : 0.22}" style="${isTurf ? '' : 'filter:grayscale(85%);'}">
@@ -2149,7 +2159,7 @@ function buildHakodate2DSvg(surface) {
       <g transform="translate(384, 72) rotate(48)">
         <polygon points="24,6 14,0 14,3.8 0,3.8 0,8.2 14,8.2 14,12" fill="#0b8744"/>
       </g>
-      <text x="366" y="32" font-size="9.5" font-weight="900" fill="#0b6e3d">右轉（順時針・純洋芝）</text>
+      <text x="352" y="32" font-size="9.5" font-weight="900" fill="#0b6e3d">右轉（順時針・純洋芝）</text>
 
       <!-- ===== LAYER 1: TURF OVAL + 1,200m & 2,000m POCKETS ===== -->
       <g opacity="${isTurf ? 1 : 0.22}" style="${isTurf ? '' : 'filter:grayscale(85%);'}">
@@ -2392,7 +2402,7 @@ function buildSapporo2DSvg(surface) {
       <g transform="translate(384, 70) rotate(48)">
         <polygon points="24,6 14,0 14,3.8 0,3.8 0,8.2 14,8.2 14,12" fill="#0b8744"/>
       </g>
-      <text x="366" y="30" font-size="9.5" font-weight="900" fill="#0b6e3d">右轉（順時針・純洋芝）</text>
+      <text x="352" y="30" font-size="9.5" font-weight="900" fill="#0b6e3d">右轉（順時針・純洋芝）</text>
 
       <!-- ===== LAYER 1: TURF OVAL + FAMOUS 1,500m VERTICAL POCKET + 1,200m / 2,000m POCKETS ===== -->
       <g opacity="${isTurf ? 1 : 0.22}" style="${isTurf ? '' : 'filter:grayscale(85%);'}">
@@ -4662,15 +4672,27 @@ renderAll();
     badge.textContent = `${cur.key}・${surfLabel} ${distLabel}${loopLabel}`.trim();
     head.appendChild(badge);
   }
+  document.documentElement.classList.add('embed-mode');
   const __postH = () => {
-    const h = Math.ceil(document.documentElement.scrollHeight);
-    if (window.parent && window.parent !== window) {
+    const card = document.getElementById('detailCard');
+    const wrap = document.querySelector('.wrap');
+    const h = Math.ceil(Math.max(
+      card ? card.getBoundingClientRect().height + 20 : 0,
+      wrap ? wrap.getBoundingClientRect().height : 0,
+      document.body.scrollHeight
+    ));
+    if (h > 100 && window.parent && window.parent !== window) {
       window.parent.postMessage({ type: 'jraCourseEmbedHeight', height: h, search: window.location.search }, '*');
     }
   };
-  setTimeout(__postH, 120);
-  setTimeout(__postH, 500);
+  setTimeout(__postH, 80);
+  setTimeout(__postH, 320);
+  setTimeout(__postH, 750);
+  window.addEventListener('load', __postH);
   window.addEventListener('resize', __postH);
+  if (window.ResizeObserver) {
+    new ResizeObserver(() => __postH()).observe(document.body);
+  }
 })();
 </script>
 </body>

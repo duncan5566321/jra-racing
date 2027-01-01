@@ -97,7 +97,6 @@
             <h1 class="text-base sm:text-lg font-black tracking-tight truncate">日本中央競馬會</h1>
             <span class="hidden sm:inline-block text-[10px] font-bold px-2 py-0.5 rounded bg-white/15 border border-white/25 text-white shrink-0">中文簡化版</span>
           </div>
-          <p class="text-[11px] text-emerald-100/90 truncate">sp.jra.jp 風格 · 重賞出馬表、賽果、派彩與月曆</p>
         </div>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
@@ -521,7 +520,7 @@
           <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 border-b border-stone-100">
             <div>
               <h2 class="text-lg font-bold text-turf-900">我的關注賽事清單</h2>
-              <p class="text-xs text-stone-500 mt-0.5">儲存在本機瀏覽器中，方便追蹤心水賽事與筆記</p>
+              <p class="text-xs text-stone-500 mt-0.5">儲存在本機瀏覽器中，方便追蹤看好賽事與筆記</p>
             </div>
             <div class="flex items-center gap-2">
               <button id="copyWatchlistBtn" type="button" class="px-3 py-1.5 rounded-lg bg-turf-900 hover:bg-turf-800 text-white text-xs font-semibold inline-flex items-center gap-1.5 transition">
@@ -605,9 +604,8 @@
         </div>
         <div id="importRaceStatus" class="hidden text-xs font-medium px-3 py-2 rounded-lg bg-[#E6F4EC] text-[#006837] border border-[#2E7D14]/25"></div>
       </div>
-    </section>
-
-    <details class="mt-6 rounded-xl bg-white border border-stone-200 px-4 py-2.5 text-xs text-stone-600">
+    
+      <details class="mt-6 rounded-xl bg-white border border-stone-200 px-4 py-2.5 text-xs text-stone-600">
       <summary class="cursor-pointer font-semibold text-stone-700 flex items-center gap-1.5 select-none">
         <i data-lucide="info" class="w-3.5 h-3.5 text-[#006837]"></i>
         資料範圍說明（內建 <span id="noticeRaceTotal">0</span> 場 · 支援自行匯入 CSV／JSON）
@@ -616,7 +614,8 @@
         本工具依 <span class="font-semibold">sp.jra.jp</span> 手機版查詢架構中文化簡化。已內建全部 10 座 JRA 競馬場、26 場 2026 G1／J·G1 完整賽果與 8 項派彩（出馬表含前四走紀錄）、主要 G2／G3／J·G2／J·G3 重賞及部分代表性 L／OP／3勝賽事，並可於「關注清單與匯入」匯入其他 CSV／JSON 賽程。
       </p>
     </details>
-    <!-- TAB: VIRTUAL BETTING (虛擬投注模擬) -->
+    </section>
+<!-- TAB: VIRTUAL BETTING (虛擬投注模擬) -->
     <section id="tab-betting" class="hidden space-y-5">
       <!-- Virtual Wallet Summary -->
       <div class="bg-gradient-to-br from-[#006837] to-[#004d28] text-white rounded-2xl p-4 sm:p-5 shadow-sm">
@@ -715,7 +714,7 @@
               </div>
               <a id="vbTrackOpenLink" href="./course_map.html" target="_blank" rel="noopener" class="text-[11px] font-bold text-turf-800 hover:underline whitespace-nowrap">放大查看 ↗</a>
             </div>
-            <iframe id="vbTrackIframe" src="about:blank" title="投注賽事賽道地圖與動畫" class="w-full border-0 bg-white" style="height: 600px;" loading="lazy"></iframe>
+            <iframe id="vbTrackIframe" src="about:blank" scrolling="no" title="投注賽事賽道地圖與動畫" class="w-full border-0 bg-white block overflow-hidden" style="height: 520px; overflow: hidden;" loading="lazy"></iframe>
           </div>
 
           <div>
@@ -860,7 +859,7 @@
               </div>
               <a id="vbtTrackOpenLink" href="./course_map.html" target="_blank" rel="noopener" class="text-[11px] font-bold text-amber-800 hover:underline whitespace-nowrap">放大查看 ↗</a>
             </div>
-            <iframe id="vbtTrackIframe" src="about:blank" title="測試投注賽事賽道地圖與動畫" class="w-full border-0 bg-white" style="height: 600px;" loading="lazy"></iframe>
+            <iframe id="vbtTrackIframe" src="about:blank" scrolling="no" title="測試投注賽事賽道地圖與動畫" class="w-full border-0 bg-white block overflow-hidden" style="height: 520px; overflow: hidden;" loading="lazy"></iframe>
             <div id="vbtTrackFallback" class="hidden px-4 py-3 text-xs text-stone-500">此場為障害賽或特殊距離，暫無對應平地賽道動畫。</div>
           </div>
 
@@ -930,9 +929,10 @@
     <div class="modal-enter bg-white w-full max-w-5xl rounded-2xl shadow-2xl overflow-hidden border border-stone-200 max-h-[94vh] flex flex-col">
       <div class="turf-pattern px-5 py-4 text-white flex items-start justify-between gap-3">
         <div>
-          <div class="flex items-center gap-2 mb-1">
+          <div class="flex flex-wrap items-center gap-x-2 gap-y-1 mb-1">
             <span id="modalGradeBadge" class="text-[11px] font-bold px-2 py-0.5 rounded bg-gold-500 text-turf-950"></span>
             <span id="modalMonthBadge" class="text-xs text-emerald-100 font-medium"></span>
+            <span id="modalKaisaiBadge" class="text-xs text-amber-200 font-bold"></span>
           </div>
           <h3 id="modalTitle" class="text-xl font-black tracking-tight"></h3>
           <p id="modalSubTitle" class="text-xs text-emerald-100/80 mt-0.5"></p>
@@ -979,12 +979,12 @@
             </div>
             <a id="modalTrackOpenLink" href="./course_map.html" target="_blank" rel="noopener" class="text-[11px] font-bold text-turf-800 hover:underline whitespace-nowrap">放大查看 ↗</a>
           </div>
-          <iframe id="modalTrackIframe" src="about:blank" title="比賽距離賽道地圖與動畫" class="w-full border-0 bg-white" style="height: 620px;" loading="lazy"></iframe>
+          <iframe id="modalTrackIframe" src="about:blank" scrolling="no" title="比賽距離賽道地圖與動畫" class="w-full border-0 bg-white block overflow-hidden" style="height: 520px; overflow: hidden;" loading="lazy"></iframe>
           <div id="modalTrackFallback" class="hidden px-4 py-3 text-xs text-stone-500">此場為障害賽或特殊距離，暫無對應平地賽道動畫。</div>
         </div>
 
         <div>
-          <label for="modalNoteInput" class="block text-xs font-bold text-stone-700 mb-1.5">個人賽事筆記 / 心水馬匹</label>
+          <label for="modalNoteInput" class="block text-xs font-bold text-stone-700 mb-1.5">個人賽事筆記 / 看好馬匹</label>
           <textarea id="modalNoteInput" rows="3" placeholder="輸入您對該場重賞或參賽馬的觀察..." class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-stone-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-turf-700/30 text-sm resize-none"></textarea>
         </div>
 
@@ -2113,14 +2113,19 @@
       mgb.textContent = r.grade;
       mgb.className = `text-xs font-extrabold px-2.5 py-0.5 rounded ${getGradeBadgeClass(r.grade)}`;
       document.getElementById('modalMonthBadge').textContent = getRaceDate(r);
+      const mk = document.getElementById('modalKaisaiBadge');
+      if (mk) {
+        const kParts = [r.kaisai || (r.course ? `${r.course}` : ''), r.raceNo ? `${r.raceNo}R` : ''].filter(Boolean);
+        mk.textContent = kParts.join(' ');
+      }
       document.getElementById('modalTitle').textContent = r.nameJa;
       document.getElementById('modalSubTitle').textContent = r.nameZh;
       document.getElementById('modalCourse').textContent = `${r.course}競馬場 (${r.surface})`;
       document.getElementById('modalDistance').textContent = `${r.distance.toLocaleString()} 公尺`;
       document.getElementById('modalEligibility').textContent = r.eligibility;
       document.getElementById('modalWinner').textContent = STATE.year === '2026'
-        ? (r.winner2026 && r.winner2026 !== '—' ? (HORSE_NAMES[r.winner2026] ? `${HORSE_NAMES[r.winner2026].zh}｜${HORSE_NAMES[r.winner2026].ja} (${HORSE_NAMES[r.winner2026].romaji})` : r.winner2026) : '—')
-        : (r.winner2026 && r.winner2026 !== '—' ? `待開跑 (2026: ${formatHorseInline(r.winner2026)})` : '待開跑');
+        ? (r.winner2026 && r.winner2026 !== '—' ? (HORSE_NAMES[r.winner2026] ? `${HORSE_NAMES[r.winner2026].zh}｜${HORSE_NAMES[r.winner2026].ja} (${HORSE_NAMES[r.winner2026].romaji})` : r.winner2026) : '無資料')
+        : (r.winner2026 && r.winner2026 !== '—' ? `待開跑 (2026: ${formatHorseInline(r.winner2026)})` : '無資料');
       document.getElementById('modalNoteInput').value = STATE.notes[raceId] || '';
       updateModalWatchBtn(raceId);
       if (typeof updateTrackEmbed === 'function') {
@@ -5112,7 +5117,7 @@
     // Auto-resize embedded single-race course map iframes to avoid inner scrollbars
     window.addEventListener('message', (e) => {
       if (!e.data || e.data.type !== 'jraCourseEmbedHeight') return;
-      const h = Math.max(360, Math.min(920, Number(e.data.height) || 600));
+      const h = Math.max(320, Math.min(1400, Number(e.data.height) || 560));
       ['modalTrackIframe', 'vbTrackIframe', 'vbtTrackIframe'].forEach(id => {
         const el = document.getElementById(id);
         if (el && el.contentWindow === e.source) {
