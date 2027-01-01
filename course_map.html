@@ -616,10 +616,15 @@ body.embed-mode .wrap > section.card:last-of-type { display: none !important; }
 body.embed-mode .wrap { max-width: 100%; margin: 0; padding: 8px; }
 body.embed-mode .main-grid { display: block; margin: 0; }
 body.embed-mode #detailCard { border: 0; box-shadow: none; padding: 6px; border-radius: 0; }
+body.embed-mode .controls-row,
 body.embed-mode .surface-tabs,
 body.embed-mode .dist-pills,
 body.embed-mode .info-grid,
 body.embed-mode .action-row { display: none !important; }
+body.embed-mode .kpis { margin: 8px 0; gap: 8px; }
+body.embed-mode .kpi { padding: 7px 10px; }
+body.embed-mode .track-stage { margin-top: 8px; padding: 10px; }
+body.embed-mode .elev-section { margin-top: 8px; }
 body.embed-mode .detail-head { margin-bottom: 8px; }
 body.embed-mode .elev-section { margin-top: 8px; }
 body.embed-mode .embed-dist-badge {
@@ -4652,9 +4657,20 @@ renderAll();
     badge.className = 'embed-dist-badge';
     const surfLabel = isDirt ? '泥地' : '草地';
     const distLabel = !isNaN(rawDist) ? `${rawDist.toLocaleString()}m` : (STATE.selectedDist ? `${STATE.selectedDist.toLocaleString()}m` : '');
-    badge.textContent = `${cur.key}・${surfLabel} ${distLabel}`.trim();
+    const hasLoop = cur && STATE.surface === 'turf' && cur.turf && cur.turf.outerLapM;
+    const loopLabel = hasLoop ? (STATE.loop === 'outer' ? '・外回り' : '・內回り') : '';
+    badge.textContent = `${cur.key}・${surfLabel} ${distLabel}${loopLabel}`.trim();
     head.appendChild(badge);
   }
+  const __postH = () => {
+    const h = Math.ceil(document.documentElement.scrollHeight);
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({ type: 'jraCourseEmbedHeight', height: h, search: window.location.search }, '*');
+    }
+  };
+  setTimeout(__postH, 120);
+  setTimeout(__postH, 500);
+  window.addEventListener('resize', __postH);
 })();
 </script>
 </body>
