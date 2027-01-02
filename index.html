@@ -4371,15 +4371,24 @@
               </tr>
             </thead>
             <tbody class="divide-y divide-stone-100">
-              ${items.map((it, i) => `<tr class="${i < 3 ? 'bg-emerald-50/40' : ''} hover:bg-stone-50">
-                <td class="py-1.5 px-2 text-center font-bold">${it.no ? it.no : '<span class="text-[9px] text-amber-700">待抽</span>'}</td>
-                <td class="py-1.5 px-2 font-bold text-stone-900"><button type="button" onclick="openHorseProfile('${escapeHtml(String(it.name || '').replace(/'/g, ''))}','${escapeHtml(target.race.id)}')" class="hover:underline text-left cursor-pointer">${escapeHtml(it.nameZh || it.nameJa || it.name || '—')}</button></td>
-                <td class="py-1.5 px-1.5 text-center tabular-nums">${it.course ?? '—'}</td>
-                <td class="py-1.5 px-1.5 text-center tabular-nums">${it.pedigree ?? '—'}</td>
-                <td class="py-1.5 px-1.5 text-center tabular-nums">${it.jockey ?? '—'}</td>
-                <td class="py-1.5 px-1.5 text-center tabular-nums">${it.form ?? '—'}</td>
-                <td class="py-1.5 px-2 text-center font-black ${i === 0 ? 'text-[#006837]' : 'text-stone-800'} tabular-nums">${it.total ?? '—'}</td>
-              </tr>`).join('')}
+              ${items.map((it, i) => {
+                const rawName = (it.entry && it.entry.name) || '';
+                const hn = (typeof HORSE_NAMES !== 'undefined' && HORSE_NAMES[rawName]) ? HORSE_NAMES[rawName] : null;
+                const dispZh = (hn && hn.zh) || '';
+                const dispJa = (it.entry && it.entry.nameJa) || (hn && hn.ja) || rawName || '—';
+                const dispName = dispZh && dispZh !== dispJa ? `${dispZh}｜${dispJa}` : dispJa;
+                const sc = it.scores || {};
+                const safeArg = rawName.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+                return `<tr class="${i < 3 ? 'bg-emerald-50/40' : ''} hover:bg-stone-50">
+                  <td class="py-1.5 px-2 text-center font-bold">${it.no ? it.no : '<span class="text-[9px] text-amber-700">待抽</span>'}</td>
+                  <td class="py-1.5 px-2 font-bold text-stone-900"><button type="button" onclick="openHorseProfile('${escapeHtml(safeArg)}','${escapeHtml(target.race.id)}')" class="hover:underline text-left cursor-pointer">${escapeHtml(dispName)}</button></td>
+                  <td class="py-1.5 px-1.5 text-center tabular-nums">${sc.track ?? '—'}</td>
+                  <td class="py-1.5 px-1.5 text-center tabular-nums">${sc.pedigree ?? '—'}</td>
+                  <td class="py-1.5 px-1.5 text-center tabular-nums">${sc.jockey ?? '—'}</td>
+                  <td class="py-1.5 px-1.5 text-center tabular-nums">${sc.form ?? '—'}</td>
+                  <td class="py-1.5 px-2 text-center font-black ${i === 0 ? 'text-[#006837]' : 'text-stone-800'} tabular-nums">${it.total ?? '—'}</td>
+                </tr>`;
+              }).join('')}
             </tbody>
           </table>
         </div>`;
