@@ -1923,7 +1923,72 @@
     let OFFICIAL_PREV4 = {}; // loaded from ./data/
     let LIVE_RACECARDS = {}; // loaded from ./data/latest.json (liveRacecards)
 
-    function getHorsePrev4Runs(horseName, currentRaceId) {
+    const __PREV4_MISS_IDS = new Set();
+    let __PREV4_HYDRATING_RACE = null;
+
+    function resolveHorseIdForPrev4(horseName, entryObj) {
+      if (entryObj && entryObj.horseId) return String(entryObj.horseId);
+      const idx = (typeof __JRA_DATA_CACHE !== 'undefined') ? __JRA_DATA_CACHE.horseIndex : null;
+      const list = (idx && Array.isArray(idx.horses)) ? idx.horses : [];
+      if (!list.length) return '';
+      const info = HORSE_NAMES[horseName];
+      const jaTarget = (info && info.ja) || horseName || '';
+      const hit = list.find(h =>
+        (jaTarget && h.ja === jaTarget) ||
+        (horseName && (h.en === horseName || h.zh === horseName || h.ja === horseName))
+      );
+      return hit ? String(hit.id || '') : '';
+    }
+
+    function detectRunGrade(raceName) {
+      const n = String(raceName || '');
+      if (/J\.?G[I1]\b|\(J\.?G1\)/i.test(n)) return 'J.G1';
+      if (/J\.?G[I]{2}\b|J\.?G2\b/i.test(n)) return 'J.G2';
+      if (/J\.?G[I]{3}\b|J\.?G3\b/i.test(n)) return 'J.G3';
+      if (/\(G[I1]\)|（G1）/i.test(n)) return 'G1';
+      if (/\(GII\)|\(G2\)|（G2）/i.test(n)) return 'G2';
+      if (/\(GIII\)|\(G3\)|（G3）/i.test(n)) return 'G3';
+      if (/\(L\)|（L）/i.test(n)) return 'L';
+      if (/\(OP\)|オープン/i.test(n)) return 'OP';
+      if (/3勝|1600万/i.test(n)) return '3勝';
+      if (/2勝|1000万/i.test(n)) return '2勝';
+      if (/1勝|500万/i.test(n)) return '1勝';
+      if (/未勝利/i.test(n)) return '未勝利';
+      if (/新馬/i.test(n)) return '新馬';
+      return '';
+    }
+
+    function mapProfileRunToPrevCard(rh) {
+      if (!rh || !rh.date) return null;
+      const dateStr = String(rh.date).replace(/\//g, '-');
+      const venueClean = String(rh.venue || '').replace(/^\d+/, '').replace(/\d+$/, '').trim() || String(rh.venue || '');
+      const rkRaw = String(rh.rank || '').trim();
+      const rk = /^\d+$/.test(rkRaw) ? parseInt(rkRaw, 10) : (rkRaw || '—');
+      const pop = rh.popularity && String(rh.popularity).trim() !== '' ? ` ${rh.popularity}人氣` : '';
+      const metaParts = [];
+      if (rh.runners) metaParts.push(`${rh.runners}頭`);
+      if (rh.no) metaParts.push(`${rh.no}番${pop}`);
+      else if (pop) metaParts.push(pop.trim());
+      const cond = String(rh.trackCond || '').trim().replace(/^稍$/, '稍重');
+      return {
+        date: dateStr,
+        course: venueClean,
+        raceName: String(rh.raceName || '').replace(/\s*\((?:J\.?)?G[I123]+\)\s*/gi, '').trim() || String(rh.raceName || '—'),
+        grade: detectRunGrade(rh.raceName) || '平地',
+        rank: rk,
+        meta: metaParts.join(' '),
+        jockey: rh.jockey || '—',
+        carry: rh.carry || '—',
+        dist: rh.distance || '—',
+        time: rh.time || '—',
+        going: cond || '—',
+        f3: rh.last3f || '—',
+        weight: rh.bodyWeight || '—',
+        note: rh.margin && rh.margin !== '0.0' && rh.margin !== '—' ? `差 ${rh.margin}` : '',
+      };
+    }
+
+    function getHorsePrev4Runs(horseName, currentRaceId, entryObj) {
       if (currentRaceId === 'arima-kinen') {
         if (OFFICIAL_PREV4[horseName]) return OFFICIAL_PREV4[horseName];
         const info = HORSE_NAMES[horseName];
@@ -1931,9 +1996,11 @@
         if (info && info.ja === 'ジュウリョクピエロ') return OFFICIAL_PREV4['Juryoku Pierrot'];
       }
       const curRace = findRaceById(currentRaceId);
-      const curDate = curRace ? curRace.date2026 : '9999-99-99';
+      const curDate = curRace ? (curRace.date2027 || curRace.date2026 || '9999-99-99') : '9999-99-99';
       const matches = [];
+      const seenKeys = new Set();
       const curJa = (HORSE_NAMES[horseName] && HORSE_NAMES[horseName].ja) || '';
+
       RACES.forEach(rr => {
         if (rr.id === currentRaceId) return;
         if (!rr.date2026 || rr.date2026 >= curDate) return;
@@ -1945,6 +2012,8 @@
           return curJa && rJa && curJa === rJa;
         });
         if (!found) return;
+        const key = `${rr.date2026}_${rr.course}`;
+        seenKeys.add(key);
         const winRow = rd.results.find(x => x.rank === 1);
         const winJa = winRow ? ((HORSE_NAMES[winRow.name] && HORSE_NAMES[winRow.name].ja) || winRow.name) : '';
         matches.push({
@@ -1964,8 +2033,67 @@
           note: winJa ? `${winJa}${found.margin && found.margin !== '—' ? ' (' + found.margin + ')' : ''}` : '',
         });
       });
+
+      // Fallback & fill-in from data/horses/profiles/<horseId>.json (already cached)
+      if (matches.length < 4 && typeof __JRA_DATA_CACHE !== 'undefined') {
+        const hid = resolveHorseIdForPrev4(horseName, entryObj);
+        const prof = hid ? __JRA_DATA_CACHE.profiles[hid] : null;
+        if (prof && Array.isArray(prof.raceHistory)) {
+          prof.raceHistory.forEach(rh => {
+            const card = mapProfileRunToPrevCard(rh);
+            if (!card || !card.date || card.date >= curDate) return;
+            const key = `${card.date}_${card.course}`;
+            if (seenKeys.has(key)) return;
+            seenKeys.add(key);
+            matches.push(card);
+          });
+        }
+      }
+
       matches.sort((a, b) => b.date.localeCompare(a.date));
       return matches.slice(0, 4);
+    }
+
+    async function hydratePrev4ProfilesForRace(raceId, entries) {
+      if (!Array.isArray(entries) || !entries.length) return;
+      if (typeof window.loadHorseProfile !== 'function') return;
+      const token = `${raceId}_${Date.now()}`;
+      __PREV4_HYDRATING_RACE = token;
+
+      if (typeof window.loadHorseIndex === 'function' && (!__JRA_DATA_CACHE || !__JRA_DATA_CACHE.horseIndex)) {
+        try { await window.loadHorseIndex(); } catch (e) {}
+      }
+
+      const needIds = [];
+      const uniq = new Set();
+      entries.forEach(e => {
+        const cur = getHorsePrev4Runs(e.name, raceId, e);
+        if (cur.length >= 4) return;
+        const hid = resolveHorseIdForPrev4(e.name, e);
+        if (!hid || uniq.has(hid) || __PREV4_MISS_IDS.has(hid)) return;
+        if (__JRA_DATA_CACHE.profiles[hid]) return;
+        uniq.add(hid);
+        needIds.push(hid);
+      });
+
+      if (!needIds.length) return;
+      let loadedAny = false;
+      for (let i = 0; i < needIds.length; i += 6) {
+        const batch = needIds.slice(i, i + 6);
+        const results = await Promise.allSettled(batch.map(id => window.loadHorseProfile(id)));
+        results.forEach((res, bi) => {
+          const id = batch[bi];
+          if (res.status === 'fulfilled' && res.value) {
+            loadedAny = true;
+          } else {
+            __PREV4_MISS_IDS.add(id);
+          }
+        });
+      }
+
+      if (loadedAny && __PREV4_HYDRATING_RACE === token && STATE.selectedRaceId === raceId) {
+        renderRaceSubTables(raceId, true);
+      }
     }
 
     function renderPrevRunCard(run) {
@@ -2089,6 +2217,7 @@
         waku: e.waku || '',
         no: e.no || String(idx + 1),
         name: e.nameJa || e.name || '',
+        horseId: e.horseId || '',
         sexAge: e.sexAge || '',
         carry: e.carry || '',
         jockey: e.jockey || '',
@@ -2208,7 +2337,7 @@
         </div>`;
     }
 
-    function renderRaceSubTables(raceId) {
+    function renderRaceSubTables(raceId, skipHydrate) {
       const r = findRaceById(raceId);
       const customKey = `${STATE.year}_${raceId}`;
       const liveCard = findLiveRacecardForRace(r);
@@ -2309,7 +2438,7 @@
             </thead>
             <tbody class="divide-y divide-stone-100">
               ${data.entries.map(e => {
-                const prev4 = getHorsePrev4Runs(e.name, raceId);
+                const prev4 = getHorsePrev4Runs(e.name, raceId, e);
                 return `
                 <tr class="hover:bg-stone-50/90 align-top">
                   <td class="py-2 px-1.5 text-center">${wakuBadge(e.waku)}</td>
@@ -2338,6 +2467,9 @@
           </table>
         </div>
       `;
+      if (!skipHydrate && typeof hydratePrev4ProfilesForRace === 'function') {
+        hydratePrev4ProfilesForRace(raceId, data.entries);
+      }
 
       const isRichResults = data.results.some(x => x.f3 || x.pass);
       resultsEl.innerHTML = `
