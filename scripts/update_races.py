@@ -173,6 +173,50 @@ def _clean_fav(txt: str) -> str:
     return t if re.match(r"^\d+$", t) else ""
 
 
+def _extract_carry(tr, wt_el) -> str:
+    """Extract 斤量 (weight carried, e.g. 57.0). In netkeiba shutuba.html, it sits right after td.Barei."""
+    if wt_el is not None:
+        nxt = wt_el.find_next_sibling("td")
+        if nxt is not None:
+            t = nxt.get_text(strip=True)
+            if re.match(r"^\d{2}(?:\.\d+)?$", t):
+                return t
+    for td in tr.select("td.Txt_C"):
+        t = td.get_text(strip=True)
+        if re.match(r"^[4-6]\d(?:\.\d+)?$", t):
+            return t
+    return ""
+
+
+def netkeiba_win_odds(race_id: str) -> dict[str, tuple[str, str]]:
+    """Fetch public netkeiba win odds & popularity JSON API keyed by zero-padded umaban (e.g. '01')."""
+    api_url = (
+        f"https://race.netkeiba.com/api/api_get_jra_odds.html"
+        f"?race_id={race_id}&type=1&action=init&sort=odds"
+    )
+    try:
+        headers = {**HEADERS, "Referer": f"https://race.netkeiba.com/race/shutuba.html?race_id={race_id}"}
+        r = requests.get(api_url, headers=headers, timeout=12)
+        if r.status_code != 200:
+            return {}
+        payload = r.json()
+        odds_map = ((payload.get("data") or {}).get("odds") or {}).get("1") or {}
+        if not isinstance(odds_map, dict):
+            return {}
+        out: dict[str, tuple[str, str]] = {}
+        for k, vals in odds_map.items():
+            if not isinstance(vals, list) or len(vals) < 1:
+                continue
+            o = _clean_odds(str(vals[0]))
+            f = _clean_fav(str(vals[2])) if len(vals) >= 3 else ""
+            if o or f:
+                out[str(k).zfill(2)] = (o, f)
+        return out
+    except Exception as exc:
+        print(f"[WARN] netkeiba odds API skipped for {race_id}: {exc}")
+        return {}
+
+
 def netkeiba_entries(race_id: str) -> list[dict]:
     url = f"https://race.netkeiba.com/race/shutuba.html?race_id={race_id}"
     html = fetch_html(url, encoding_hint="utf-8")
@@ -180,6 +224,7 @@ def netkeiba_entries(race_id: str) -> list[dict]:
         return []
     soup = BeautifulSoup(html, "lxml")
     entries = []
+    html_odds_hits = 0
     for tr in soup.select("tr.HorseList"):
         no_el = tr.select_one("td[class*='Umaban']")
         waku_el = tr.select_one("td[class*='Waku']")
@@ -187,7 +232,6 @@ def netkeiba_entries(race_id: str) -> list[dict]:
         jockey_el = tr.select_one("td.Jockey a")
         trainer_el = tr.select_one("td.Trainer a")
         wt_el = tr.select_one("td.Barei")
-        carry_el = tr.select_one("td.Txt_C")
         odds_el = tr.select_one("span[id^='odds-'], td.Popular.Txt_R span, td.Txt_R.Popular span")
         fav_el = tr.select_one("span[id^='ninki-'], td.Popular_Ninki span")
         if not name_el:
@@ -196,6 +240,8 @@ def netkeiba_entries(race_id: str) -> list[dict]:
         hm = re.search(r"/horse/(\d+)", href)
         odds_txt = _clean_odds(odds_el.get_text(strip=True) if odds_el else "")
         fav_txt = _clean_fav(fav_el.get_text(strip=True) if fav_el else "")
+        if odds_txt or fav_txt:
+            html_odds_hits += 1
         entry = {
             "waku": waku_el.get_text(strip=True) if waku_el else "",
             "no": no_el.get_text(strip=True) if no_el else "",
@@ -204,7 +250,7 @@ def netkeiba_entries(race_id: str) -> list[dict]:
             "horseId": hm.group(1) if hm else "",
             "sexAge": wt_el.get_text(strip=True) if wt_el else "",
             "jockey": jockey_el.get_text(strip=True) if jockey_el else "",
-            "carry": carry_el.get_text(strip=True) if carry_el else "",
+            "carry": _extract_carry(tr, wt_el),
         }
         if trainer_el:
             t_txt = trainer_el.get_text(strip=True)
@@ -215,6 +261,25 @@ def netkeiba_entries(race_id: str) -> list[dict]:
         if fav_txt:
             entry["fav"] = fav_txt
         entries.append(entry)
+
+    # Fallback: if static HTML had placeholders (---.- / **), pull from public odds JSON API
+    if entries and html_odds_hits == 0:
+        has_any_no = any(str(e.get("no") or "").strip().isdigit() for e in entries)
+        if has_any_no:
+            api_odds = netkeiba_win_odds(race_id)
+            api_hits = 0
+            for e in entries:
+                no_s = str(e.get("no") or "").strip()
+                if no_s.isdigit():
+                    pair = api_odds.get(no_s.zfill(2))
+                    if pair:
+                        if pair[0]:
+                            e["odds"] = pair[0]
+                        if pair[1]:
+                            e["fav"] = pair[1]
+                        api_hits += 1
+            if api_hits:
+                print(f"[ODDS] race_id={race_id} api_hits={api_hits}/{len(entries)}")
     return entries
 
 

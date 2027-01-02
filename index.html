@@ -2170,7 +2170,8 @@
               <td class="py-2 px-2 text-center text-stone-700 whitespace-nowrap">${escapeHtml(e.sexAge || '—')}</td>
               <td class="py-2 px-2 text-center text-stone-700 whitespace-nowrap">${e.carry ? escapeHtml(e.carry) + 'kg' : '—'}</td>
               <td class="py-2 px-2 text-turf-800 font-semibold whitespace-nowrap">${escapeHtml(e.jockey || '未定')}</td>
-              ${hasAnyOdds || hasAnyFav ? `<td class="py-2 px-2 text-right whitespace-nowrap">${oddsCell}</td><td class="py-2 px-2 text-center whitespace-nowrap">${favBadgeHtml(e.fav)}</td>` : ''}
+              <td class="py-2 px-2 text-right whitespace-nowrap">${oddsCell}</td>
+              <td class="py-2 px-2 text-center whitespace-nowrap">${favBadgeHtml(e.fav)}</td>
               <td class="py-2 px-2 text-center whitespace-nowrap">${statusBadge}</td>
             </tr>`;
         }).join('');
@@ -2181,7 +2182,7 @@
             <span class="text-[11px] text-amber-800/80">來源：${escapeHtml(srcLabel)}${updLabel ? ' · 更新：' + escapeHtml(updLabel) : ''}</span>
           </div>
           <div class="overflow-x-auto rounded-xl border border-stone-200">
-            <table class="w-full text-left border-collapse text-xs ${hasAnyOdds || hasAnyFav ? 'min-w-[620px]' : 'min-w-[520px]'}">
+            <table class="w-full text-left border-collapse text-xs min-w-[620px]">
               <thead class="bg-turf-900 text-white">
                 <tr>
                   <th class="py-2 px-2 text-center w-9">#</th>
@@ -2189,7 +2190,8 @@
                   <th class="py-2 px-2 text-center whitespace-nowrap">性齡</th>
                   <th class="py-2 px-2 text-center whitespace-nowrap">負磅</th>
                   <th class="py-2 px-2 whitespace-nowrap">騎師</th>
-                  ${hasAnyOdds || hasAnyFav ? `<th class="py-2 px-2 text-right whitespace-nowrap">予想賠率</th><th class="py-2 px-2 text-center whitespace-nowrap">人氣</th>` : ''}
+                  <th class="py-2 px-2 text-right whitespace-nowrap">予想賠率</th>
+                  <th class="py-2 px-2 text-center whitespace-nowrap">人氣</th>
                   <th class="py-2 px-2 text-center whitespace-nowrap">狀態</th>
                 </tr>
               </thead>
