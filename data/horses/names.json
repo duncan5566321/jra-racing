@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "generatedAt": "2027-01-01T07:01:58Z",
-  "totalNames": 1983,
+  "totalNames": 1998,
   "hkjcCount": 40,
   "manualCount": 1928,
   "names": {
@@ -12298,6 +12298,111 @@
     "アディエル": {
       "zh": "",
       "en": "Adiel",
+      "isHKJC": false,
+      "needsTranslation": true,
+      "source": "auto_pending"
+    },
+    "アイルエクラ": {
+      "zh": "",
+      "en": "I'll Eclat",
+      "isHKJC": false,
+      "needsTranslation": true,
+      "source": "auto_pending"
+    },
+    "アスクフェーヴル": {
+      "zh": "",
+      "en": "Ask Fevre",
+      "isHKJC": false,
+      "needsTranslation": true,
+      "source": "auto_pending"
+    },
+    "アトラステソーロ": {
+      "zh": "",
+      "en": "Atlas Tesoro",
+      "isHKJC": false,
+      "needsTranslation": true,
+      "source": "auto_pending"
+    },
+    "アドバンスパイロン": {
+      "zh": "",
+      "en": "Advance Pylon",
+      "isHKJC": false,
+      "needsTranslation": true,
+      "source": "auto_pending"
+    },
+    "アビヤント": {
+      "zh": "",
+      "en": "A Bientot",
+      "isHKJC": false,
+      "needsTranslation": true,
+      "source": "auto_pending"
+    },
+    "アヘッドオブオール": {
+      "zh": "",
+      "en": "Ahead of All",
+      "isHKJC": false,
+      "needsTranslation": true,
+      "source": "auto_pending"
+    },
+    "アマイ": {
+      "zh": "",
+      "en": "Amai",
+      "isHKJC": false,
+      "needsTranslation": true,
+      "source": "auto_pending"
+    },
+    "アメジストプレミア": {
+      "zh": "",
+      "en": "Amethyst Premiere",
+      "isHKJC": false,
+      "needsTranslation": true,
+      "source": "auto_pending"
+    },
+    "アラネア": {
+      "zh": "",
+      "en": "Aranea",
+      "isHKJC": false,
+      "needsTranslation": true,
+      "source": "auto_pending"
+    },
+    "アルデニクス": {
+      "zh": "",
+      "en": "Arde Nyx",
+      "isHKJC": false,
+      "needsTranslation": true,
+      "source": "auto_pending"
+    },
+    "アルマデオロ": {
+      "zh": "",
+      "en": "Alma de Oro",
+      "isHKJC": false,
+      "needsTranslation": true,
+      "source": "auto_pending"
+    },
+    "アレクレア": {
+      "zh": "",
+      "en": "Allez Claire",
+      "isHKJC": false,
+      "needsTranslation": true,
+      "source": "auto_pending"
+    },
+    "アンジュエール": {
+      "zh": "",
+      "en": "Ange Ailes",
+      "isHKJC": false,
+      "needsTranslation": true,
+      "source": "auto_pending"
+    },
+    "アンデルストープ": {
+      "zh": "",
+      "en": "Anderstorp",
+      "isHKJC": false,
+      "needsTranslation": true,
+      "source": "auto_pending"
+    },
+    "アンビバレント": {
+      "zh": "",
+      "en": "Ambivalent",
       "isHKJC": false,
       "needsTranslation": true,
       "source": "auto_pending"
