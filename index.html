@@ -2094,8 +2094,8 @@
         jockey: e.jockey || '',
         trainer: e.trainer || '',
         weight: e.weight || '',
-        odds: e.odds || '',
-        fav: e.fav || ''
+        odds: e.odds ? (String(e.odds).includes('倍') ? e.odds : `${e.odds}倍`) : '',
+        fav: e.fav ? (String(e.fav).includes('人') ? e.fav : `${e.fav}人気`) : ''
       }));
     }
 
@@ -2128,12 +2128,37 @@
       if (liveCard && Array.isArray(liveCard.entries) && liveCard.entries.length > 0) {
         const srcLabel = LIVE_SOURCE_LABELS[liveCard.source] || liveCard.source || '雲端自動抓取';
         const updLabel = fmtLiveUpdatedAt(liveCard.updatedAt);
-        const rowsHtml = liveCard.entries.map((e, idx) => {
+        const hasAnyFav = liveCard.entries.some(e => /^\d+$/.test(String(e.fav || '').trim()));
+        const hasAnyOdds = liveCard.entries.some(e => /^\d+(?:\.\d+)?$/.test(String(e.odds || '').trim()));
+        const displayEntries = hasAnyFav
+          ? [...liveCard.entries].sort((a, b) => {
+              const fa = /^\d+$/.test(String(a.fav || '').trim()) ? parseInt(a.fav, 10) : 999;
+              const fb = /^\d+$/.test(String(b.fav || '').trim()) ? parseInt(b.fav, 10) : 999;
+              return fa - fb;
+            })
+          : liveCard.entries;
+
+        const favBadgeHtml = (favVal) => {
+          const s = String(favVal || '').trim();
+          if (!/^\d+$/.test(s)) return '<span class="text-stone-300">—</span>';
+          const n = parseInt(s, 10);
+          const cls = n === 1 ? 'bg-amber-300/90 text-stone-900 font-black'
+            : n === 2 ? 'bg-sky-200 text-sky-950 font-black'
+            : n === 3 ? 'bg-orange-200 text-orange-950 font-black'
+            : 'bg-stone-100 text-stone-700 font-bold';
+          return `<span class="inline-flex items-center justify-center min-w-[26px] h-6 px-1.5 rounded text-[11px] ${cls}">${n}</span>`;
+        };
+
+        const rowsHtml = displayEntries.map((e, idx) => {
           const jaName = e.nameJa || e.name || '—';
           const info = HORSE_NAMES[jaName];
           const horseCell = info
             ? `<div class="font-bold text-stone-900 flex items-center gap-1 flex-wrap">${escapeHtml(info.zh)}${info.isHKJC ? '<span class="text-[9px] px-1 rounded bg-gold-100 text-gold-600 font-semibold">馬會</span>' : ''}</div><div class="text-[10px] text-stone-400">${escapeHtml(info.ja)}${info.romaji ? ' · ' + escapeHtml(info.romaji) : ''}</div>`
             : `<div class="font-bold text-stone-900">${escapeHtml(jaName)}</div>`;
+          const oddsNum = parseFloat(e.odds);
+          const oddsCell = /^\d+(?:\.\d+)?$/.test(String(e.odds || '').trim())
+            ? `<span class="font-mono font-bold ${oddsNum < 10 ? 'text-rose-600' : 'text-stone-800'}">${escapeHtml(e.odds)}</span>`
+            : '<span class="text-stone-300">—</span>';
           const hasNo = /^\d+$/.test(String(e.no || '').trim());
           const statusBadge = hasNo
             ? `<span class="inline-flex px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">馬番 ${escapeHtml(e.no)}</span>`
@@ -2145,6 +2170,7 @@
               <td class="py-2 px-2 text-center text-stone-700 whitespace-nowrap">${escapeHtml(e.sexAge || '—')}</td>
               <td class="py-2 px-2 text-center text-stone-700 whitespace-nowrap">${e.carry ? escapeHtml(e.carry) + 'kg' : '—'}</td>
               <td class="py-2 px-2 text-turf-800 font-semibold whitespace-nowrap">${escapeHtml(e.jockey || '未定')}</td>
+              ${hasAnyOdds || hasAnyFav ? `<td class="py-2 px-2 text-right whitespace-nowrap">${oddsCell}</td><td class="py-2 px-2 text-center whitespace-nowrap">${favBadgeHtml(e.fav)}</td>` : ''}
               <td class="py-2 px-2 text-center whitespace-nowrap">${statusBadge}</td>
             </tr>`;
         }).join('');
@@ -2155,7 +2181,7 @@
             <span class="text-[11px] text-amber-800/80">來源：${escapeHtml(srcLabel)}${updLabel ? ' · 更新：' + escapeHtml(updLabel) : ''}</span>
           </div>
           <div class="overflow-x-auto rounded-xl border border-stone-200">
-            <table class="w-full text-left border-collapse text-xs min-w-[520px]">
+            <table class="w-full text-left border-collapse text-xs ${hasAnyOdds || hasAnyFav ? 'min-w-[620px]' : 'min-w-[520px]'}">
               <thead class="bg-turf-900 text-white">
                 <tr>
                   <th class="py-2 px-2 text-center w-9">#</th>
@@ -2163,13 +2189,14 @@
                   <th class="py-2 px-2 text-center whitespace-nowrap">性齡</th>
                   <th class="py-2 px-2 text-center whitespace-nowrap">負磅</th>
                   <th class="py-2 px-2 whitespace-nowrap">騎師</th>
+                  ${hasAnyOdds || hasAnyFav ? `<th class="py-2 px-2 text-right whitespace-nowrap">予想賠率</th><th class="py-2 px-2 text-center whitespace-nowrap">人氣</th>` : ''}
                   <th class="py-2 px-2 text-center whitespace-nowrap">狀態</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-stone-100">${rowsHtml}</tbody>
             </table>
           </div>
-          <p class="text-[11px] text-stone-500 text-center">實際出賽馬匹、枠番與最終負磅將於賽前 JRA 官方公布正式出馬表後更新。</p>`;
+          <p class="text-[11px] text-stone-500 text-center">予想賠率與人氣為賽前暫定參考${hasAnyFav ? '（已依人氣排序）' : ''}，實際出賽馬匹、枠番、負磅與最終賠率以 JRA 官方公布為準。</p>`;
         return;
       }
 

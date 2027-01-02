@@ -163,6 +163,16 @@ def netkeiba_race_list(yyyymmdd: str) -> list[dict]:
     return out
 
 
+def _clean_odds(txt: str) -> str:
+    t = (txt or "").strip()
+    return t if re.match(r"^\d+(?:\.\d+)?$", t) else ""
+
+
+def _clean_fav(txt: str) -> str:
+    t = (txt or "").strip()
+    return t if re.match(r"^\d+$", t) else ""
+
+
 def netkeiba_entries(race_id: str) -> list[dict]:
     url = f"https://race.netkeiba.com/race/shutuba.html?race_id={race_id}"
     html = fetch_html(url, encoding_hint="utf-8")
@@ -175,13 +185,18 @@ def netkeiba_entries(race_id: str) -> list[dict]:
         waku_el = tr.select_one("td[class*='Waku']")
         name_el = tr.select_one("span.HorseName a")
         jockey_el = tr.select_one("td.Jockey a")
+        trainer_el = tr.select_one("td.Trainer a")
         wt_el = tr.select_one("td.Barei")
         carry_el = tr.select_one("td.Txt_C")
+        odds_el = tr.select_one("span[id^='odds-'], td.Popular.Txt_R span, td.Txt_R.Popular span")
+        fav_el = tr.select_one("span[id^='ninki-'], td.Popular_Ninki span")
         if not name_el:
             continue
         href = name_el.get("href", "")
         hm = re.search(r"/horse/(\d+)", href)
-        entries.append({
+        odds_txt = _clean_odds(odds_el.get_text(strip=True) if odds_el else "")
+        fav_txt = _clean_fav(fav_el.get_text(strip=True) if fav_el else "")
+        entry = {
             "waku": waku_el.get_text(strip=True) if waku_el else "",
             "no": no_el.get_text(strip=True) if no_el else "",
             "nameJa": name_el.get_text(strip=True),
@@ -190,7 +205,16 @@ def netkeiba_entries(race_id: str) -> list[dict]:
             "sexAge": wt_el.get_text(strip=True) if wt_el else "",
             "jockey": jockey_el.get_text(strip=True) if jockey_el else "",
             "carry": carry_el.get_text(strip=True) if carry_el else "",
-        })
+        }
+        if trainer_el:
+            t_txt = trainer_el.get_text(strip=True)
+            if t_txt:
+                entry["trainer"] = t_txt
+        if odds_txt:
+            entry["odds"] = odds_txt
+        if fav_txt:
+            entry["fav"] = fav_txt
+        entries.append(entry)
     return entries
 
 
