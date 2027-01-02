@@ -50,21 +50,57 @@ def save_json(path: Path, payload, compact: bool = True):
 
 
 def search_horse_id_utf8(name_ja: str) -> str | None:
-    """IMPORTANT: db.netkeiba.com requires UTF-8 encoding + match=b."""
-    url = f"https://db.netkeiba.com/horse/list.html?word={quote(name_ja, encoding='utf-8')}&match=b"
+    """Search db.netkeiba.com for exact horse ID.
+    CRITICAL: db.netkeiba.com treats `word` as EUC-JP unless `input=UTF-8` is passed!
+    """
+    candidates = [
+        f"https://db.netkeiba.com/horse/list.html?word={quote(name_ja, encoding='utf-8')}&match=b&input=UTF-8",
+        f"https://db.netkeiba.com/?pid=horse_list&word={quote(name_ja, encoding='utf-8')}&match=b&input=UTF-8",
+    ]
     try:
-        time.sleep(random.uniform(1.2, 2.4))
-        r = requests.get(url, headers=HEADERS, timeout=20, allow_redirects=True)
-        if r.status_code != 200:
-            return None
-        m = re.search(r"/horse/([0-9a-zA-Z]{10})/?", r.url)
-        if m:
-            return m.group(1)
-        m2 = re.search(r"/horse/([0-9a-zA-Z]{10})/?", r.text)
-        return m2.group(1) if m2 else None
-    except Exception as exc:
-        print(f"[WARN] search failed for {name_ja}: {exc}")
-        return None
+        euc_q = quote(name_ja.encode("euc-jp"))
+        candidates.append(f"https://db.netkeiba.com/?pid=horse_list&word={euc_q}&match=b")
+    except UnicodeEncodeError:
+        pass
+
+    for idx, url in enumerate(candidates):
+        try:
+            time.sleep(random.uniform(1.0, 2.0) if idx == 0 else random.uniform(0.6, 1.1))
+            r = requests.get(url, headers=HEADERS, timeout=20, allow_redirects=True)
+            if r.status_code != 200:
+                print(f"  [DEBUG] HTTP {r.status_code} on candidate #{idx+1}: {r.url}")
+                continue
+            m = re.search(r"/horse/([0-9a-zA-Z]{10})/?$", r.url)
+            if m:
+                return m.group(1)
+            raw = r.content
+            html = None
+            for enc in ("euc_jp", "utf-8", "cp932"):
+                try:
+                    html = raw.decode(enc)
+                    break
+                except UnicodeDecodeError:
+                    continue
+            if html is None:
+                html = raw.decode("utf-8", errors="replace")
+            soup = BeautifulSoup(html, "lxml")
+            # Prefer exact horse name link match in search result table
+            for a in soup.select('table.nk_tb_common a[href*="/horse/"], table a[href*="/horse/"]'):
+                txt = " ".join(a.get_text(" ", strip=True).split())
+                if txt == name_ja:
+                    mh = re.search(r"/horse/([0-9a-zA-Z]{10})/?", a.get("href", ""))
+                    if mh:
+                        return mh.group(1)
+            # Fallback: first valid 10-char horse ID in result table only (avoid sidebar ads/links)
+            tb = soup.select_one("table.nk_tb_common")
+            if tb:
+                for a in tb.select('a[href*="/horse/"]'):
+                    mh = re.search(r"/horse/([0-9a-zA-Z]{10})/?", a.get("href", ""))
+                    if mh:
+                        return mh.group(1)
+        except Exception as exc:
+            print(f"  [WARN] search error ({name_ja}, #{idx+1}): {exc}")
+    return None
 
 
 def fetch_profile(horse_id: str) -> dict | None:
@@ -214,7 +250,7 @@ def main():
         pending = []
     auto_missing = collect_missing_from_catalog(names_map, known_ja)
     merged_queue = []
-    for n in pending + auto_missing:
+    for n in auto_missing + pending:
         if n and n not in known_ja and n not in merged_queue:
             merged_queue.append(n)
     if not merged_queue:
