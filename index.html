@@ -704,33 +704,6 @@
           <button type="button" id="vbCloseSlipBtn" class="px-2.5 py-1 rounded-lg bg-white text-xs font-bold text-stone-600 border border-stone-200 cursor-pointer">關閉</button>
         </div>
         <div class="p-4 space-y-4">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-bold text-stone-700 mb-1">投注種類（馬券式別）</label>
-              <select id="vbTicketType" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm font-semibold bg-white">
-                <option value="単勝">単勝（1 頭）</option>
-                <option value="複勝">複勝（1 頭）</option>
-                <option value="馬連">馬連（2 頭，不限順序）</option>
-                <option value="馬単">馬単（2 頭，指定順序）</option>
-                <option value="ワイド">ワイド（2 頭，不限順序）</option>
-                <option value="枠連">枠連（2 枠）</option>
-                <option value="3連複">3連複（3 頭，不限順序）</option>
-                <option value="3連単">3連単（3 頭，指定順序）</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-stone-700 mb-1">單注金額（pt）</label>
-              <input id="vbStakeInput" type="number" min="100" step="100" value="1000" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm font-bold tabular-nums">
-              <div class="flex gap-1.5 mt-1.5 flex-wrap">
-                <button type="button" data-vb-stake="100" class="px-2 py-0.5 rounded bg-stone-100 hover:bg-stone-200 text-[11px] font-bold text-stone-700 cursor-pointer">100</button>
-                <button type="button" data-vb-stake="500" class="px-2 py-0.5 rounded bg-stone-100 hover:bg-stone-200 text-[11px] font-bold text-stone-700 cursor-pointer">500</button>
-                <button type="button" data-vb-stake="1000" class="px-2 py-0.5 rounded bg-stone-100 hover:bg-stone-200 text-[11px] font-bold text-stone-700 cursor-pointer">1,000</button>
-                <button type="button" data-vb-stake="5000" class="px-2 py-0.5 rounded bg-stone-100 hover:bg-stone-200 text-[11px] font-bold text-stone-700 cursor-pointer">5,000</button>
-                <button type="button" data-vb-stake="10000" class="px-2 py-0.5 rounded bg-stone-100 hover:bg-stone-200 text-[11px] font-bold text-stone-700 cursor-pointer">10,000</button>
-              </div>
-            </div>
-          </div>
-
           <!-- Track map + animation for selected betting race -->
           <div id="vbTrackSection" class="hidden rounded-xl border border-stone-200 bg-stone-50/60 overflow-hidden">
             <div class="px-3.5 py-2 border-b border-stone-200 flex items-center justify-between gap-2 bg-white">
@@ -738,7 +711,10 @@
                 <span>賽道地圖與坡度動畫</span>
                 <span id="vbTrackLabel" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200"></span>
               </div>
-              <a id="vbTrackOpenLink" href="./course_map.html" target="_blank" rel="noopener" class="text-[11px] font-bold text-turf-800 hover:underline whitespace-nowrap">放大查看 ↗</a>
+              <div class="flex items-center gap-2 shrink-0">
+                <button type="button" id="vbTrackToggleBtn" onclick="toggleTrackSection('vbTrack')" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-[#E6F4EC] hover:bg-[#d4ebdd] text-[#006837] transition cursor-pointer whitespace-nowrap">收起配置圖</button>
+                <a id="vbTrackOpenLink" href="./course_map.html" target="_blank" rel="noopener" class="text-[11px] font-bold text-turf-800 hover:underline whitespace-nowrap">放大查看 ↗</a>
+              </div>
             </div>
             <iframe id="vbTrackIframe" src="about:blank" scrolling="no" title="投注賽事賽道地圖與動畫" class="w-full border-0 bg-white block overflow-hidden" style="height: 520px; overflow: hidden;" loading="lazy"></iframe>
           </div>
@@ -763,6 +739,33 @@
               <button type="button" id="vbClearSelBtn" class="shrink-0 whitespace-nowrap text-[11px] font-semibold text-stone-500 hover:text-stone-800 cursor-pointer">清除重選</button>
             </div>
             <div id="vbHorsePicker" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 max-h-72 overflow-y-auto pr-1"></div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 border-t border-stone-100">
+            <div>
+              <label class="block text-xs font-bold text-stone-700 mb-1">投注種類（馬券式別）</label>
+              <select id="vbTicketType" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm font-semibold bg-white">
+                <option value="単勝">単勝（1 頭）</option>
+                <option value="複勝">複勝（1 頭）</option>
+                <option value="馬連">馬連（2 頭，不限順序）</option>
+                <option value="馬単">馬単（2 頭，指定順序）</option>
+                <option value="ワイド">ワイド（2 頭，不限順序）</option>
+                <option value="枠連">枠連（2 枠）</option>
+                <option value="3連複">3連複（3 頭，不限順序）</option>
+                <option value="3連単">3連単（3 頭，指定順序）</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-stone-700 mb-1">單注金額（pt）</label>
+              <input id="vbStakeInput" type="number" min="100" step="100" value="1000" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm font-bold tabular-nums">
+              <div class="flex gap-1.5 mt-1.5 flex-wrap">
+                <button type="button" data-vb-stake="100" class="px-2 py-0.5 rounded bg-stone-100 hover:bg-stone-200 text-[11px] font-bold text-stone-700 cursor-pointer">100</button>
+                <button type="button" data-vb-stake="500" class="px-2 py-0.5 rounded bg-stone-100 hover:bg-stone-200 text-[11px] font-bold text-stone-700 cursor-pointer">500</button>
+                <button type="button" data-vb-stake="1000" class="px-2 py-0.5 rounded bg-stone-100 hover:bg-stone-200 text-[11px] font-bold text-stone-700 cursor-pointer">1,000</button>
+                <button type="button" data-vb-stake="5000" class="px-2 py-0.5 rounded bg-stone-100 hover:bg-stone-200 text-[11px] font-bold text-stone-700 cursor-pointer">5,000</button>
+                <button type="button" data-vb-stake="10000" class="px-2 py-0.5 rounded bg-stone-100 hover:bg-stone-200 text-[11px] font-bold text-stone-700 cursor-pointer">10,000</button>
+              </div>
+            </div>
           </div>
 
           <button type="button" id="vbSubmitBetBtn" class="w-full py-3 rounded-xl bg-[#006837] hover:bg-[#00522b] text-white text-sm font-black shadow-sm transition cursor-pointer">確認送出虛擬投注</button>
@@ -884,7 +887,45 @@
         <div id="vbtAnswerBox" class="hidden bg-stone-50 border-b border-stone-200 px-4 py-3 space-y-2"></div>
 
         <div class="p-4 space-y-4">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <!-- Track map + animation for test virtual betting -->
+          <div id="vbtTrackSection" class="hidden rounded-xl border border-amber-200 bg-amber-50/40 overflow-hidden">
+            <div class="px-3.5 py-2 border-b border-amber-200 flex items-center justify-between gap-2 bg-white">
+              <div class="text-xs font-bold text-amber-900 flex items-center gap-1.5">
+                <span>賽道地圖與坡度動畫</span>
+                <span id="vbtTrackLabel" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200"></span>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button type="button" id="vbtTrackToggleBtn" onclick="toggleTrackSection('vbtTrack')" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 transition cursor-pointer whitespace-nowrap">收起配置圖</button>
+                <a id="vbtTrackOpenLink" href="./course_map.html" target="_blank" rel="noopener" class="text-[11px] font-bold text-amber-800 hover:underline whitespace-nowrap">放大查看 ↗</a>
+              </div>
+            </div>
+            <iframe id="vbtTrackIframe" src="about:blank" scrolling="no" title="測試投注賽事賽道地圖與動畫" class="w-full border-0 bg-white block overflow-hidden" style="height: 520px; overflow: hidden;" loading="lazy"></iframe>
+            <div id="vbtTrackFallback" class="hidden px-4 py-3 text-xs text-stone-500">此場為障害賽或特殊距離，暫無對應平地賽道動畫。</div>
+          </div>
+
+          <div id="vbtAnalysisSection" class="rounded-xl border border-amber-300/60 bg-amber-50/30 overflow-hidden">
+            <div class="px-3.5 py-2.5 flex items-center justify-between gap-2 flex-wrap bg-white border-b border-stone-100">
+              <div class="text-xs font-black text-amber-900 flex items-center gap-1.5">
+                <span>6 維度全因素分析</span>
+                <span id="vbtAnalysisBadge" class="hidden text-[10px] px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200 font-bold">隨機模擬・試算</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" id="vbtToggleAnalysisBtn" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 transition cursor-pointer">展開分析</button>
+                <button type="button" id="vbtOpenModalAnalysisBtn" class="text-[11px] font-bold text-amber-800 hover:underline cursor-pointer">完整分析 ↗</button>
+              </div>
+            </div>
+            <div id="vbtAnalysisBody" class="hidden p-3 space-y-2 max-h-80 overflow-y-auto"></div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <label class="text-xs font-bold text-stone-700">點選真實出馬表馬番（已選：<span id="vbtSelLabel" class="text-amber-700">尚未選擇</span>）</label>
+              <button type="button" id="vbtClearSelBtn" class="shrink-0 whitespace-nowrap text-[11px] font-semibold text-stone-500 hover:text-stone-800 cursor-pointer">清除重選</button>
+            </div>
+            <div id="vbtHorsePicker" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 max-h-80 overflow-y-auto pr-1"></div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 border-t border-stone-100">
             <div>
               <label class="block text-xs font-bold text-stone-700 mb-1">投注種類（馬券式別）</label>
               <select id="vbtTicketType" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm font-semibold bg-white">
@@ -909,27 +950,6 @@
                 <button type="button" data-vbt-stake="10000" class="px-2 py-0.5 rounded bg-stone-100 hover:bg-stone-200 text-[11px] font-bold text-stone-700 cursor-pointer">10,000</button>
               </div>
             </div>
-          </div>
-
-          <!-- Track map + animation for test virtual betting -->
-          <div id="vbtTrackSection" class="hidden rounded-xl border border-amber-200 bg-amber-50/40 overflow-hidden">
-            <div class="px-3.5 py-2 border-b border-amber-200 flex items-center justify-between gap-2 bg-white">
-              <div class="text-xs font-bold text-amber-900 flex items-center gap-1.5">
-                <span>賽道地圖與坡度動畫</span>
-                <span id="vbtTrackLabel" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200"></span>
-              </div>
-              <a id="vbtTrackOpenLink" href="./course_map.html" target="_blank" rel="noopener" class="text-[11px] font-bold text-amber-800 hover:underline whitespace-nowrap">放大查看 ↗</a>
-            </div>
-            <iframe id="vbtTrackIframe" src="about:blank" scrolling="no" title="測試投注賽事賽道地圖與動畫" class="w-full border-0 bg-white block overflow-hidden" style="height: 520px; overflow: hidden;" loading="lazy"></iframe>
-            <div id="vbtTrackFallback" class="hidden px-4 py-3 text-xs text-stone-500">此場為障害賽或特殊距離，暫無對應平地賽道動畫。</div>
-          </div>
-
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-2">
-              <label class="text-xs font-bold text-stone-700">點選真實出馬表馬番（已選：<span id="vbtSelLabel" class="text-amber-700">尚未選擇</span>）</label>
-              <button type="button" id="vbtClearSelBtn" class="shrink-0 whitespace-nowrap text-[11px] font-semibold text-stone-500 hover:text-stone-800 cursor-pointer">清除重選</button>
-            </div>
-            <div id="vbtHorsePicker" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 max-h-80 overflow-y-auto pr-1"></div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -1091,7 +1111,10 @@
               <span>賽道地圖與坡度動畫</span>
               <span id="modalTrackLabel" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200"></span>
             </div>
-            <a id="modalTrackOpenLink" href="./course_map.html" target="_blank" rel="noopener" class="text-[11px] font-bold text-turf-800 hover:underline whitespace-nowrap">放大查看 ↗</a>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" id="modalTrackToggleBtn" onclick="toggleTrackSection('modalTrack')" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-[#E6F4EC] hover:bg-[#d4ebdd] text-[#006837] transition cursor-pointer whitespace-nowrap">收起配置圖</button>
+              <a id="modalTrackOpenLink" href="./course_map.html" target="_blank" rel="noopener" class="text-[11px] font-bold text-turf-800 hover:underline whitespace-nowrap">放大查看 ↗</a>
+            </div>
           </div>
           <iframe id="modalTrackIframe" src="about:blank" scrolling="no" title="比賽距離賽道地圖與動畫" class="w-full border-0 bg-white block overflow-hidden" style="height: 520px; overflow: hidden;" loading="lazy"></iframe>
           <div id="modalTrackFallback" class="hidden px-4 py-3 text-xs text-stone-500">此場為障害賽或特殊距離，暫無對應平地賽道動畫。</div>
@@ -5119,6 +5142,26 @@
 
       document.getElementById('vbTestOpenTabBtn')?.addEventListener('click', () => switchTab('betting-test'));
 
+      document.getElementById('vbtToggleAnalysisBtn')?.addEventListener('click', () => {
+        const body = document.getElementById('vbtAnalysisBody');
+        const btn = document.getElementById('vbtToggleAnalysisBtn');
+        if (!body) return;
+        const willOpen = body.classList.contains('hidden');
+        body.classList.toggle('hidden', !willOpen);
+        if (btn) btn.textContent = willOpen ? '收合分析' : '展開分析';
+        if (willOpen && typeof __JRA_DATA_CACHE !== 'undefined' && !__JRA_DATA_CACHE.horseIndex && typeof window.loadHorseIndex === 'function') {
+          window.loadHorseIndex().then(() => renderVBTest()).catch(() => {});
+        }
+      });
+      document.getElementById('vbtOpenModalAnalysisBtn')?.addEventListener('click', () => {
+        const list = getVBTActiveRaceList();
+        const target = list.find(x => x.race.id === VBT_STATE.selectedRaceId) || list[0];
+        if (!target || target.isVirtualFuture) return;
+        STATE.year = target.year || '2026';
+        openRaceModal(target.race.id);
+        if (typeof switchModalTab === 'function') switchModalTab('analysis');
+      });
+
       document.getElementById('vbtRaceSelect')?.addEventListener('change', (e) => {
         VBT_STATE.selectedRaceId = e.target.value;
         VBT_STATE.selectedNos = [];
@@ -5474,6 +5517,52 @@
         }
       }
 
+      // Inline 6-factor analysis preview (parity with live virtual betting)
+      const vbtAbBadge = document.getElementById('vbtAnalysisBadge');
+      if (vbtAbBadge) vbtAbBadge.classList.toggle('hidden', !isFuture);
+      const vbtAbOpenBtn = document.getElementById('vbtOpenModalAnalysisBtn');
+      if (vbtAbOpenBtn) vbtAbOpenBtn.classList.toggle('hidden', !!isFuture);
+      const vbtAbBody = document.getElementById('vbtAnalysisBody');
+      if (vbtAbBody && typeof computeHorseFactors === 'function' && target && target.rd && Array.isArray(target.rd.entries)) {
+        const items = target.rd.entries.map(en => computeHorseFactors(en, target.race, target.rd)).sort((a, b) => b.total - a.total);
+        const yrArg = escapeHtml(String(target.year || '2026'));
+        vbtAbBody.innerHTML = `<div class="overflow-x-auto rounded-lg border border-stone-200 bg-white">
+          <table class="w-full text-left border-collapse text-[11px] min-w-[480px]">
+            <thead class="bg-amber-900 text-white">
+              <tr>
+                <th class="py-1.5 px-2 text-center w-14">馬番</th>
+                <th class="py-1.5 px-2">馬名</th>
+                <th class="py-1.5 px-1.5 text-center">場地</th>
+                <th class="py-1.5 px-1.5 text-center">血統</th>
+                <th class="py-1.5 px-1.5 text-center">騎師</th>
+                <th class="py-1.5 px-1.5 text-center">近況</th>
+                <th class="py-1.5 px-2 text-center">綜合分</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-stone-100">
+              ${items.map((it, i) => {
+                const rawName = (it.entry && it.entry.name) || '';
+                const hn = (typeof HORSE_NAMES !== 'undefined' && HORSE_NAMES[rawName]) ? HORSE_NAMES[rawName] : null;
+                const dispZh = (hn && hn.zh) || '';
+                const dispJa = (it.entry && it.entry.nameJa) || (hn && hn.ja) || rawName || '—';
+                const dispName = dispZh && dispZh !== dispJa ? `${dispZh}｜${dispJa}` : dispJa;
+                const sc = it.scores || {};
+                const safeArg = rawName.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+                return `<tr class="${i < 3 ? 'bg-amber-50/50' : ''} hover:bg-stone-50">
+                  <td class="py-1.5 px-2 text-center font-bold whitespace-nowrap">${it.no ? it.no : '<span class="inline-flex items-center justify-center whitespace-nowrap text-[10px] font-bold text-amber-700 bg-amber-50 border border-amber-200 px-1.5 py-0.5 rounded leading-none">待抽</span>'}</td>
+                  <td class="py-1.5 px-2 font-bold text-stone-900"><button type="button" onclick="openHorseProfile('${escapeHtml(safeArg)}','${escapeHtml(target.race.id)}','${yrArg}')" class="hover:underline text-left cursor-pointer">${escapeHtml(dispName)}</button></td>
+                  <td class="py-1.5 px-1.5 text-center tabular-nums">${sc.track ?? '—'}</td>
+                  <td class="py-1.5 px-1.5 text-center tabular-nums">${sc.pedigree ?? '—'}</td>
+                  <td class="py-1.5 px-1.5 text-center tabular-nums">${sc.jockey ?? '—'}</td>
+                  <td class="py-1.5 px-1.5 text-center tabular-nums">${sc.form ?? '—'}</td>
+                  <td class="py-1.5 px-2 text-center font-black ${i === 0 ? 'text-amber-800' : 'text-stone-800'} tabular-nums">${it.total ?? '—'}</td>
+                </tr>`;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>`;
+      }
+
       // Horse Picker
       const ticketType = document.getElementById('vbtTicketType')?.value || '単勝';
       const need = vbRequiredPickCount(ticketType);
@@ -5547,7 +5636,23 @@
     // === [TEST VIRTUAL BETTING END] ===
 
   
-    // === Single-race Track Embed Helper ===
+    // === Single-race Track Embed Helper + Collapse Toggle ===
+    const __TRACK_COLLAPSED = { modalTrack: false, vbTrack: false, vbtTrack: false };
+    function applyTrackCollapseState(prefix) {
+      const iframe = document.getElementById(prefix + 'Iframe');
+      const fallback = document.getElementById(prefix + 'Fallback');
+      const btn = document.getElementById(prefix + 'ToggleBtn');
+      const collapsed = !!__TRACK_COLLAPSED[prefix];
+      if (btn) btn.textContent = collapsed ? '展開配置圖' : '收起配置圖';
+      const hasTrack = iframe && iframe.getAttribute('data-track-available') === '1';
+      if (iframe) iframe.classList.toggle('hidden', collapsed || !hasTrack);
+      const hasFb = fallback && fallback.getAttribute('data-track-fallback') === '1';
+      if (fallback) fallback.classList.toggle('hidden', collapsed || !hasFb);
+    }
+    function toggleTrackSection(prefix) {
+      __TRACK_COLLAPSED[prefix] = !__TRACK_COLLAPSED[prefix];
+      applyTrackCollapseState(prefix);
+    }
     function updateTrackEmbed(prefix, course, surface, distance) {
       const section = document.getElementById(prefix + 'Section');
       const iframe = document.getElementById(prefix + 'Iframe');
@@ -5565,10 +5670,11 @@
 
       if (!matchedCourse || isJump || isNaN(dNum)) {
         section.classList.remove('hidden');
-        iframe.classList.add('hidden');
+        iframe.setAttribute('data-track-available', '0');
         iframe.src = 'about:blank';
-        if (fallback) fallback.classList.remove('hidden');
+        if (fallback) fallback.setAttribute('data-track-fallback', '1');
         if (label) label.textContent = `${cStr || '場地'} ${sStr} ${isNaN(dNum) ? '' : dNum + 'm'}`.trim();
+        applyTrackCollapseState(prefix);
         return;
       }
 
@@ -5576,14 +5682,15 @@
       const surfZh = surfParam === 'dirt' ? '泥地' : '草地';
       const url = `./course_map.html?embed=1&course=${encodeURIComponent(matchedCourse)}&surface=${surfParam}&dist=${dNum}`;
       section.classList.remove('hidden');
-      iframe.classList.remove('hidden');
-      if (fallback) fallback.classList.add('hidden');
+      iframe.setAttribute('data-track-available', '1');
+      if (fallback) fallback.setAttribute('data-track-fallback', '0');
       if (label) label.textContent = `${matchedCourse}・${surfZh} ${dNum.toLocaleString()}m`;
       if (link) link.href = url;
       if (iframe.getAttribute('data-loaded-url') !== url) {
         iframe.src = url;
         iframe.setAttribute('data-loaded-url', url);
       }
+      applyTrackCollapseState(prefix);
     }
 
     // === Full Horse Detail Modal + Clickable Pedigree Parent Navigation ===
