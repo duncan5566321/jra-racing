@@ -1014,7 +1014,7 @@
 
       <div class="px-5 pt-3 bg-stone-50 border-b border-stone-200 flex items-center gap-2 shrink-0 overflow-x-auto">
         <button type="button" data-modal-tab="info" class="modal-tab-btn px-3 py-2.5 text-xs font-bold border-b-2 border-turf-900 text-turf-900 whitespace-nowrap shrink-0 transition">賽事資訊</button>
-        <button type="button" data-modal-tab="probable" class="modal-tab-btn px-3 py-2.5 text-xs font-bold border-b-2 border-transparent text-stone-500 hover:text-stone-800 whitespace-nowrap shrink-0 transition">可能參賽馬</button>
+        <button type="button" data-modal-tab="probable" class="modal-tab-btn px-3 py-2.5 text-xs font-bold border-b-2 border-transparent text-stone-500 hover:text-stone-800 whitespace-nowrap shrink-0 transition">暫定出馬表</button>
         <button type="button" data-modal-tab="entries" class="modal-tab-btn px-3 py-2.5 text-xs font-bold border-b-2 border-transparent text-stone-500 hover:text-stone-800 whitespace-nowrap shrink-0 transition">出馬表</button>
         <button type="button" data-modal-tab="results" class="modal-tab-btn px-3 py-2.5 text-xs font-bold border-b-2 border-transparent text-stone-500 hover:text-stone-800 whitespace-nowrap shrink-0 transition">比賽結果</button>
         <button type="button" data-modal-tab="analysis" class="modal-tab-btn px-3 py-2.5 text-xs font-bold border-b-2 border-transparent text-stone-500 hover:text-stone-800 whitespace-nowrap shrink-0 transition">全因素分析</button>
@@ -2098,7 +2098,7 @@
 
     function renderPrevRunCard(run) {
       if (!run) {
-        return `<div class="text-[10px] text-stone-300 text-center py-4 leading-snug">無更早<br>2026 已收錄紀錄</div>`;
+        return `<div class="text-[10px] text-stone-300 text-center py-4 leading-snug">暫無更早<br>已收錄紀錄</div>`;
       }
       const gColor = run.grade === 'G1' ? 'bg-blue-700 text-white'
         : run.grade === 'G2' ? 'bg-rose-600 text-white'
@@ -2228,7 +2228,7 @@
       }));
     }
 
-    function renderProbablePane(raceId, r, existingData, liveCard) {
+    function renderProbablePane(raceId, r, existingData, liveCard, skipHydrate) {
       const el = document.getElementById('modalPaneProbable');
       const tabBtn = document.querySelector('.modal-tab-btn[data-modal-tab="probable"]');
       const hasExistingEntries = !!(existingData && Array.isArray(existingData.entries) && existingData.entries.length > 0);
@@ -2236,7 +2236,7 @@
       const tentativeCount = (liveCard && !isFinalLive && Array.isArray(liveCard.entries)) ? liveCard.entries.length : 0;
 
       if (tabBtn) {
-        tabBtn.textContent = tentativeCount > 0 ? `可能參賽馬 (${tentativeCount})` : '可能參賽馬';
+        tabBtn.textContent = tentativeCount > 0 ? `暫定出馬表 (${tentativeCount})` : '暫定出馬表';
       }
       if (!el) return;
 
@@ -2280,6 +2280,9 @@
 
         const rowsHtml = displayEntries.map((e, idx) => {
           const jaName = e.nameJa || e.name || '—';
+          const prev4 = (typeof getHorsePrev4Runs === 'function')
+            ? getHorsePrev4Runs(jaName, raceId, { ...e, name: jaName })
+            : [];
           const info = HORSE_NAMES[jaName];
           const horseCell = info
             ? `<div class="font-bold text-stone-900 flex items-center gap-1 flex-wrap">${escapeHtml(info.zh)}${info.isHKJC ? '<span class="text-[9px] px-1 rounded bg-gold-100 text-gold-600 font-semibold">馬會</span>' : ''}</div><div class="text-[10px] text-stone-400">${escapeHtml(info.ja)}${info.romaji ? ' · ' + escapeHtml(info.romaji) : ''}</div>`
@@ -2299,6 +2302,10 @@
               <td class="py-2 px-2 text-center text-stone-700 whitespace-nowrap">${escapeHtml(e.sexAge || '—')}</td>
               <td class="py-2 px-2 text-center text-stone-700 whitespace-nowrap">${e.carry ? escapeHtml(e.carry) + 'kg' : '—'}</td>
               <td class="py-2 px-2 text-turf-800 font-semibold whitespace-nowrap">${escapeHtml(e.jockey || '未定')}</td>
+              <td class="py-1.5 px-1.5 align-top">${renderPrevRunCard(prev4[0])}</td>
+              <td class="py-1.5 px-1.5 align-top">${renderPrevRunCard(prev4[1])}</td>
+              <td class="py-1.5 px-1.5 align-top">${renderPrevRunCard(prev4[2])}</td>
+              <td class="py-1.5 px-1.5 align-top">${renderPrevRunCard(prev4[3])}</td>
               <td class="py-2 px-2 text-right whitespace-nowrap">${oddsCell}</td>
               <td class="py-2 px-2 text-center whitespace-nowrap">${favBadgeHtml(e.fav)}</td>
               <td class="py-2 px-2 text-center whitespace-nowrap">${statusBadge}</td>
@@ -2311,7 +2318,7 @@
             <span class="text-[11px] text-amber-800/80">來源：${escapeHtml(srcLabel)}${updLabel ? ' · 更新：' + escapeHtml(updLabel) : ''}</span>
           </div>
           <div class="overflow-x-auto rounded-xl border border-stone-200">
-            <table class="w-full text-left border-collapse text-xs min-w-[620px]">
+            <table class="w-full text-left border-collapse text-xs min-w-[1220px]">
               <thead class="bg-turf-900 text-white">
                 <tr>
                   <th class="py-2 px-2 text-center w-9">#</th>
@@ -2319,6 +2326,10 @@
                   <th class="py-2 px-2 text-center whitespace-nowrap">性齡</th>
                   <th class="py-2 px-2 text-center whitespace-nowrap">負磅</th>
                   <th class="py-2 px-2 whitespace-nowrap">騎師</th>
+                  <th class="py-2 px-2 text-center min-w-[155px]">前走</th>
+                  <th class="py-2 px-2 text-center min-w-[155px]">前々走</th>
+                  <th class="py-2 px-2 text-center min-w-[155px]">3走前</th>
+                  <th class="py-2 px-2 text-center min-w-[155px]">4走前</th>
                   <th class="py-2 px-2 text-right whitespace-nowrap">予想賠率</th>
                   <th class="py-2 px-2 text-center whitespace-nowrap">人氣</th>
                   <th class="py-2 px-2 text-center whitespace-nowrap">狀態</th>
@@ -2328,12 +2339,15 @@
             </table>
           </div>
           <p class="text-[11px] text-stone-500 text-center">予想賠率與人氣為賽前暫定參考${hasAnyFav ? '（已依人氣排序）' : ''}，實際出賽馬匹、枠番、負磅與最終賠率以 JRA 官方公布為準。</p>`;
+        if (!skipHydrate && typeof hydratePrev4ProfilesForRace === 'function') {
+          hydratePrev4ProfilesForRace(raceId, displayEntries.map(e => ({ ...e, name: e.nameJa || e.name || '' })));
+        }
         return;
       }
 
       el.innerHTML = `
         <div class="rounded-xl border border-dashed border-stone-300 bg-stone-50 p-6 text-center text-xs text-stone-500 leading-relaxed">
-          目前尚無可能參賽馬（特別登録）或出馬表資料。<br>待雲端自動系統抓取到賽前名單後，將自動顯示於此分頁。
+          目前尚無暫定出馬表（特別登録）或出馬表資料。<br>待雲端自動系統抓取到賽前名單後，將自動顯示於此分頁。
         </div>`;
     }
 
@@ -2347,7 +2361,7 @@
         entries: normalizeLiveEntries(liveCard),
         results: []
       } : null);
-      renderProbablePane(raceId, r, rawData, liveCard);
+      renderProbablePane(raceId, r, rawData, liveCard, skipHydrate);
       const entriesEl = document.getElementById('modalPaneEntries');
       const resultsEl = document.getElementById('modalPaneResults');
 
@@ -2356,7 +2370,7 @@
           ? `<div class="rounded-xl bg-turf-50 border border-turf-100 p-3 text-xs text-turf-900"><span class="font-bold">已確認 2026 冠軍：</span>${escapeHtml(formatHorseInline(r.winner2026))}</div>`
           : '';
         const emptyMsg = `<div class="rounded-xl border border-dashed border-stone-300 bg-stone-50 p-5 text-center text-xs text-stone-500 leading-relaxed">
-          ${liveCard && !isFinalizedLiveCard(liveCard) ? `尚未公布正式出馬表，但已抓到 <b>${liveCard.entries.length}</b> 頭可能參賽馬（<button type="button" onclick="switchModalTab('probable')" class="text-turf-800 font-bold underline cursor-pointer">查看可能參賽馬 →</button>）。` : (STATE.year === '2027' ? '2027 年度尚未公佈出馬表與比賽結果。' : '目前僅收錄本場冠軍紀錄，尚未內建完整全場出馬表與着順。')}
+          ${liveCard && !isFinalizedLiveCard(liveCard) ? `尚未公布正式出馬表，但已抓到 <b>${liveCard.entries.length}</b> 頭暫定出馬表（<button type="button" onclick="switchModalTab('probable')" class="text-turf-800 font-bold underline cursor-pointer">查看暫定出馬表 →</button>）。` : (STATE.year === '2027' ? '2027 年度尚未公佈出馬表與比賽結果。' : '目前僅收錄本場冠軍紀錄，尚未內建完整全場出馬表與着順。')}
           <br>您可在下方貼上 CSV（每行：<code>馬號,馬名,騎師,人氣,名次/時間</code>）立即匯入並儲存於本機。
         </div>`;
         const formHtml = `<div class="pt-2 space-y-2">
@@ -3847,7 +3861,15 @@
 
     function openHorseProfile(horseName, raceId) {
       const r = findRaceById(raceId);
-      const data = STATE.customRaceData[`${STATE.year}_${raceId}`] || (STATE.year === '2026' && typeof BUILTIN_RACE_DATA !== 'undefined' ? BUILTIN_RACE_DATA[raceId] : null);
+      const liveCard = (typeof findLiveRacecardForRace === 'function') ? findLiveRacecardForRace(r) : null;
+      const isFinalLive = !!(liveCard && typeof isFinalizedLiveCard === 'function' && isFinalizedLiveCard(liveCard));
+      const baseData = STATE.customRaceData[`${STATE.year}_${raceId}`] || (STATE.year === '2026' && typeof BUILTIN_RACE_DATA !== 'undefined' ? BUILTIN_RACE_DATA[raceId] : null);
+      const isTentativeAnalysis = !baseData && !!(liveCard && !isFinalLive && Array.isArray(liveCard.entries) && liveCard.entries.length > 0);
+      const data = baseData || (liveCard && Array.isArray(liveCard.entries) && liveCard.entries.length > 0 ? {
+        summary: `${isFinalLive ? '雲端正式出馬表' : '暫定出馬表（未定枠番）'}（${liveCard.entries.length} 頭｜來源：${(typeof LIVE_SOURCE_LABELS !== 'undefined' && LIVE_SOURCE_LABELS[liveCard.source]) || liveCard.source || '自動抓取'}${liveCard.updatedAt && typeof fmtLiveUpdatedAt === 'function' ? '｜更新：' + fmtLiveUpdatedAt(liveCard.updatedAt) : ''}）`,
+        entries: (typeof normalizeLiveEntries === 'function') ? normalizeLiveEntries(liveCard) : liveCard.entries,
+        results: []
+      } : null);
       const entry = (data && data.entries ? data.entries.find(e => e.name === horseName) : null) || { name: horseName };
       const hn = (typeof HORSE_NAMES !== 'undefined' && HORSE_NAMES[horseName]) ? HORSE_NAMES[horseName] : null;
       const f = computeHorseFactors(entry, r, data);
@@ -3946,7 +3968,7 @@
       el.innerHTML = `
         <div class="rounded-xl bg-[#006837]/5 border border-[#006837]/20 p-3 space-y-1.5">
           <div class="flex items-center justify-between gap-2 flex-wrap">
-            <span class="text-xs font-black text-[#006837]">環境條件與配速摘要</span>
+            <span class="text-xs font-black text-[#006837] flex items-center gap-1.5 flex-wrap">環境條件與配速摘要${isTentativeAnalysis ? '<span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200 font-bold">依暫定出馬表試算</span>' : ''}</span>
             <span class="text-[10px] px-2 py-0.5 rounded-full bg-white border border-emerald-200 text-[#006837] font-bold">點選任一馬匹可開現役馬詳情卡</span>
           </div>
           <div class="text-[11px] text-stone-700 leading-relaxed">${escapeHtml(data.summary || '')}</div>
