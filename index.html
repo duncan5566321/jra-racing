@@ -1012,8 +1012,9 @@
         </button>
       </div>
 
-      <div class="px-5 pt-3 bg-stone-50 border-b border-stone-200 flex items-center gap-2 shrink-0">
+      <div class="px-5 pt-3 bg-stone-50 border-b border-stone-200 flex items-center gap-2 shrink-0 overflow-x-auto">
         <button type="button" data-modal-tab="info" class="modal-tab-btn px-3 py-2.5 text-xs font-bold border-b-2 border-turf-900 text-turf-900 whitespace-nowrap shrink-0 transition">賽事資訊</button>
+        <button type="button" data-modal-tab="probable" class="modal-tab-btn px-3 py-2.5 text-xs font-bold border-b-2 border-transparent text-stone-500 hover:text-stone-800 whitespace-nowrap shrink-0 transition">可能參賽馬</button>
         <button type="button" data-modal-tab="entries" class="modal-tab-btn px-3 py-2.5 text-xs font-bold border-b-2 border-transparent text-stone-500 hover:text-stone-800 whitespace-nowrap shrink-0 transition">出馬表</button>
         <button type="button" data-modal-tab="results" class="modal-tab-btn px-3 py-2.5 text-xs font-bold border-b-2 border-transparent text-stone-500 hover:text-stone-800 whitespace-nowrap shrink-0 transition">比賽結果</button>
         <button type="button" data-modal-tab="analysis" class="modal-tab-btn px-3 py-2.5 text-xs font-bold border-b-2 border-transparent text-stone-500 hover:text-stone-800 whitespace-nowrap shrink-0 transition">全因素分析</button>
@@ -1066,6 +1067,7 @@
         </div>
         </div>
 
+        <div id="modalPaneProbable" class="hidden space-y-3"></div>
         <div id="modalPaneEntries" class="hidden space-y-3"></div>
         <div id="modalPaneResults" class="hidden space-y-3"></div>
         <div id="modalPaneAnalysis" class="hidden space-y-3"></div>
@@ -1906,6 +1908,8 @@
         b.className = `modal-tab-btn px-3 py-2.5 text-xs font-bold border-b-2 whitespace-nowrap shrink-0 transition ${active ? 'border-turf-900 text-turf-900' : 'border-transparent text-stone-500 hover:text-stone-800'}`;
       });
       document.getElementById('modalPaneInfo').classList.toggle('hidden', tab !== 'info');
+      const pp = document.getElementById('modalPaneProbable');
+      if (pp) pp.classList.toggle('hidden', tab !== 'probable');
       document.getElementById('modalPaneEntries').classList.toggle('hidden', tab !== 'entries');
       document.getElementById('modalPaneResults').classList.toggle('hidden', tab !== 'results');
       const ap = document.getElementById('modalPaneAnalysis');
@@ -1917,6 +1921,7 @@
 
 
     let OFFICIAL_PREV4 = {}; // loaded from ./data/
+    let LIVE_RACECARDS = {}; // loaded from ./data/latest.json (liveRacecards)
 
     function getHorsePrev4Runs(horseName, currentRaceId) {
       if (currentRaceId === 'arima-kinen') {
@@ -2005,10 +2010,186 @@
       </div>`;
     }
 
+
+    const LIVE_VENUE_MAP = {
+      '01': '札幌', '02': '函館', '03': '福島', '04': '新潟', '05': '東京',
+      '06': '中山', '07': '中京', '08': '京都', '09': '阪神', '10': '小倉'
+    };
+
+    const LIVE_SOURCE_LABELS = {
+      netkeiba: 'netkeiba',
+      jra: 'JRA 官網',
+      yahoo: 'Sports Navi',
+      keibalab: '競馬ラボ'
+    };
+
+    function isFinalizedLiveCard(card) {
+      if (!card || !Array.isArray(card.entries) || card.entries.length < 4) return false;
+      const withNo = card.entries.filter(e => /^\d+$/.test(String(e.no || '').trim())).length;
+      return withNo >= card.entries.length * 0.8;
+    }
+
+    function parseLiveCardMeta(key, card) {
+      const rid = String(card.raceId || key || '');
+      const title = String(card.title || '');
+      let venue = '';
+      let raceNo = null;
+      const klabMatch = rid.match(/^klab_\d{8}(\d{2})(\d{2})$/);
+      const nkMatch = rid.match(/^\d{4}(\d{2})\d{4}(\d{2})$/);
+      if (klabMatch) {
+        venue = LIVE_VENUE_MAP[klabMatch[1]] || '';
+        raceNo = parseInt(klabMatch[2], 10);
+      } else if (nkMatch) {
+        venue = LIVE_VENUE_MAP[nkMatch[1]] || '';
+        raceNo = parseInt(nkMatch[2], 10);
+      }
+      if (!venue) {
+        for (const v of Object.values(LIVE_VENUE_MAP)) {
+          if (title.includes(v)) { venue = v; break; }
+        }
+      }
+      if (raceNo === null) {
+        const rm = title.match(/(\d{1,2})\s*R\b/i);
+        if (rm) raceNo = parseInt(rm[1], 10);
+      }
+      return { venue, raceNo, title };
+    }
+
+    function findLiveRacecardForRace(r) {
+      if (!r || !LIVE_RACECARDS || typeof LIVE_RACECARDS !== 'object') return null;
+      const targetDate = String(r.date2027 || r.date2026 || '').replace(/-/g, '');
+      if (!targetDate) return null;
+      const targetCourse = String(r.course || '').trim();
+      const targetNo = r.raceNo ? parseInt(String(r.raceNo), 10) : null;
+      const targetJa = String(r.nameJa || '').trim();
+      let titleFallback = null;
+      for (const [key, card] of Object.entries(LIVE_RACECARDS)) {
+        if (!card || String(card.date || '').replace(/-/g, '') !== targetDate) continue;
+        const meta = parseLiveCardMeta(key, card);
+        if (meta.venue && targetCourse && meta.venue !== targetCourse) continue;
+        if (targetNo !== null && meta.raceNo !== null && meta.raceNo === targetNo) {
+          return card;
+        }
+        if (targetJa && meta.title && meta.title.includes(targetJa)) {
+          titleFallback = card;
+        }
+      }
+      return titleFallback;
+    }
+
+    function fmtLiveUpdatedAt(isoStr) {
+      if (!isoStr) return '';
+      const m = String(isoStr).match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);
+      if (m) return `${m[2]}/${m[3]} ${m[4]}:${m[5]}`;
+      return String(isoStr);
+    }
+
+    function normalizeLiveEntries(liveCard) {
+      return (liveCard.entries || []).map((e, idx) => ({
+        waku: e.waku || '',
+        no: e.no || String(idx + 1),
+        name: e.nameJa || e.name || '',
+        sexAge: e.sexAge || '',
+        carry: e.carry || '',
+        jockey: e.jockey || '',
+        trainer: e.trainer || '',
+        weight: e.weight || '',
+        odds: e.odds || '',
+        fav: e.fav || ''
+      }));
+    }
+
+    function renderProbablePane(raceId, r, existingData, liveCard) {
+      const el = document.getElementById('modalPaneProbable');
+      const tabBtn = document.querySelector('.modal-tab-btn[data-modal-tab="probable"]');
+      const hasExistingEntries = !!(existingData && Array.isArray(existingData.entries) && existingData.entries.length > 0);
+      const isFinalLive = !!(liveCard && isFinalizedLiveCard(liveCard));
+      const tentativeCount = (liveCard && !isFinalLive && Array.isArray(liveCard.entries)) ? liveCard.entries.length : 0;
+
+      if (tabBtn) {
+        tabBtn.textContent = tentativeCount > 0 ? `可能參賽馬 (${tentativeCount})` : '可能參賽馬';
+      }
+      if (!el) return;
+
+      if (hasExistingEntries || isFinalLive) {
+        const count = hasExistingEntries ? existingData.entries.length : liveCard.entries.length;
+        const srcText = !hasExistingEntries && liveCard && liveCard.source
+          ? `｜資料來源：${LIVE_SOURCE_LABELS[liveCard.source] || liveCard.source}`
+          : '';
+        el.innerHTML = `
+          <div class="rounded-xl border border-emerald-200 bg-emerald-50/80 p-5 text-center space-y-3">
+            <div class="text-sm font-black text-emerald-900">正式出馬表已公布（${count} 頭）${escapeHtml(srcText)}</div>
+            <p class="text-xs text-emerald-800/85">枠番與馬番已確定，可直接前往「出馬表」分頁查看完整資訊。</p>
+            <button type="button" onclick="switchModalTab('entries')" class="px-4 py-2 rounded-lg bg-turf-900 hover:bg-turf-800 text-white text-xs font-bold transition cursor-pointer">前往正式出馬表 →</button>
+          </div>`;
+        return;
+      }
+
+      if (liveCard && Array.isArray(liveCard.entries) && liveCard.entries.length > 0) {
+        const srcLabel = LIVE_SOURCE_LABELS[liveCard.source] || liveCard.source || '雲端自動抓取';
+        const updLabel = fmtLiveUpdatedAt(liveCard.updatedAt);
+        const rowsHtml = liveCard.entries.map((e, idx) => {
+          const jaName = e.nameJa || e.name || '—';
+          const info = HORSE_NAMES[jaName];
+          const horseCell = info
+            ? `<div class="font-bold text-stone-900 flex items-center gap-1 flex-wrap">${escapeHtml(info.zh)}${info.isHKJC ? '<span class="text-[9px] px-1 rounded bg-gold-100 text-gold-600 font-semibold">馬會</span>' : ''}</div><div class="text-[10px] text-stone-400">${escapeHtml(info.ja)}${info.romaji ? ' · ' + escapeHtml(info.romaji) : ''}</div>`
+            : `<div class="font-bold text-stone-900">${escapeHtml(jaName)}</div>`;
+          const hasNo = /^\d+$/.test(String(e.no || '').trim());
+          const statusBadge = hasNo
+            ? `<span class="inline-flex px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">馬番 ${escapeHtml(e.no)}</span>`
+            : `<span class="inline-flex px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">未定枠番</span>`;
+          return `
+            <tr class="hover:bg-stone-50/90 align-middle">
+              <td class="py-2 px-2 text-center text-stone-400 font-mono text-[11px]">${idx + 1}</td>
+              <td class="py-2 px-2.5">${horseCell}</td>
+              <td class="py-2 px-2 text-center text-stone-700 whitespace-nowrap">${escapeHtml(e.sexAge || '—')}</td>
+              <td class="py-2 px-2 text-center text-stone-700 whitespace-nowrap">${e.carry ? escapeHtml(e.carry) + 'kg' : '—'}</td>
+              <td class="py-2 px-2 text-turf-800 font-semibold whitespace-nowrap">${escapeHtml(e.jockey || '未定')}</td>
+              <td class="py-2 px-2 text-center whitespace-nowrap">${statusBadge}</td>
+            </tr>`;
+        }).join('');
+
+        el.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs bg-amber-50 text-amber-900 px-3.5 py-2.5 rounded-xl border border-amber-200">
+            <span class="font-bold">特別登録／暫定名單（${liveCard.entries.length} 頭）｜尚未定枠番、暫不開放投注</span>
+            <span class="text-[11px] text-amber-800/80">來源：${escapeHtml(srcLabel)}${updLabel ? ' · 更新：' + escapeHtml(updLabel) : ''}</span>
+          </div>
+          <div class="overflow-x-auto rounded-xl border border-stone-200">
+            <table class="w-full text-left border-collapse text-xs min-w-[520px]">
+              <thead class="bg-turf-900 text-white">
+                <tr>
+                  <th class="py-2 px-2 text-center w-9">#</th>
+                  <th class="py-2 px-2.5">馬名（繁中／日文／羅馬音）</th>
+                  <th class="py-2 px-2 text-center whitespace-nowrap">性齡</th>
+                  <th class="py-2 px-2 text-center whitespace-nowrap">負磅</th>
+                  <th class="py-2 px-2 whitespace-nowrap">騎師</th>
+                  <th class="py-2 px-2 text-center whitespace-nowrap">狀態</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-stone-100">${rowsHtml}</tbody>
+            </table>
+          </div>
+          <p class="text-[11px] text-stone-500 text-center">實際出賽馬匹、枠番與最終負磅將於賽前 JRA 官方公布正式出馬表後更新。</p>`;
+        return;
+      }
+
+      el.innerHTML = `
+        <div class="rounded-xl border border-dashed border-stone-300 bg-stone-50 p-6 text-center text-xs text-stone-500 leading-relaxed">
+          目前尚無可能參賽馬（特別登録）或出馬表資料。<br>待雲端自動系統抓取到賽前名單後，將自動顯示於此分頁。
+        </div>`;
+    }
+
     function renderRaceSubTables(raceId) {
       const r = findRaceById(raceId);
       const customKey = `${STATE.year}_${raceId}`;
-      const data = STATE.customRaceData[customKey] || (STATE.year === '2026' ? BUILTIN_RACE_DATA[raceId] : null);
+      const liveCard = findLiveRacecardForRace(r);
+      const rawData = STATE.customRaceData[customKey] || (STATE.year === '2026' ? BUILTIN_RACE_DATA[raceId] : null);
+      const data = rawData || (liveCard && isFinalizedLiveCard(liveCard) ? {
+        summary: `雲端正式出馬表（${liveCard.entries.length} 頭｜來源：${LIVE_SOURCE_LABELS[liveCard.source] || liveCard.source || '自動抓取'}${liveCard.updatedAt ? '｜更新：' + fmtLiveUpdatedAt(liveCard.updatedAt) : ''}）`,
+        entries: normalizeLiveEntries(liveCard),
+        results: []
+      } : null);
+      renderProbablePane(raceId, r, rawData, liveCard);
       const entriesEl = document.getElementById('modalPaneEntries');
       const resultsEl = document.getElementById('modalPaneResults');
 
@@ -2017,7 +2198,7 @@
           ? `<div class="rounded-xl bg-turf-50 border border-turf-100 p-3 text-xs text-turf-900"><span class="font-bold">已確認 2026 冠軍：</span>${escapeHtml(formatHorseInline(r.winner2026))}</div>`
           : '';
         const emptyMsg = `<div class="rounded-xl border border-dashed border-stone-300 bg-stone-50 p-5 text-center text-xs text-stone-500 leading-relaxed">
-          ${STATE.year === '2027' ? '2027 年度尚未公佈出馬表與比賽結果。' : '目前僅收錄本場冠軍紀錄，尚未內建完整全場出馬表與着順。'}
+          ${liveCard && !isFinalizedLiveCard(liveCard) ? `尚未公布正式出馬表，但已抓到 <b>${liveCard.entries.length}</b> 頭可能參賽馬（<button type="button" onclick="switchModalTab('probable')" class="text-turf-800 font-bold underline cursor-pointer">查看可能參賽馬 →</button>）。` : (STATE.year === '2027' ? '2027 年度尚未公佈出馬表與比賽結果。' : '目前僅收錄本場冠軍紀錄，尚未內建完整全場出馬表與着順。')}
           <br>您可在下方貼上 CSV（每行：<code>馬號,馬名,騎師,人氣,名次/時間</code>）立即匯入並儲存於本機。
         </div>`;
         const formHtml = `<div class="pt-2 space-y-2">
@@ -2481,6 +2662,7 @@
         JRA_2026_CAL = dates.cal2026 || {};
         JRA_2027_CAL = dates.cal2027 || {};
         OFFICIAL_PREV4 = latest.officialPrev4 || {};
+        LIVE_RACECARDS = (latest && latest.liveRacecards) || {};
         __JRA_DATA_CACHE.meta = meta;
         __JRA_DATA_CACHE.courses = courses;
 
