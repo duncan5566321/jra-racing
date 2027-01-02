@@ -50,58 +50,76 @@ def save_json(path: Path, payload, compact: bool = True):
 
 
 def search_horse_id_utf8(name_ja: str) -> str | None:
-    """Search db.netkeiba.com for exact horse ID.
-    CRITICAL: db.netkeiba.com treats `word` as EUC-JP unless `input=UTF-8` is passed!
+    """Multi-source horse ID search (cross-domain fallback to avoid single-domain HTTP 403).
+    Order: Sports Navi (Yahoo JP) -> 競馬ラボ (keibalab.jp) -> db.netkeiba.com.
     """
-    candidates = [
-        f"https://db.netkeiba.com/horse/list.html?word={quote(name_ja, encoding='utf-8')}&match=b&input=UTF-8",
-        f"https://db.netkeiba.com/?pid=horse_list&word={quote(name_ja, encoding='utf-8')}&match=b&input=UTF-8",
-    ]
+    q_utf8 = quote(name_ja, encoding="utf-8")
+    # 1. Sports Navi (Yahoo JP)
     try:
-        euc_q = quote(name_ja.encode("euc-jp"))
-        candidates.append(f"https://db.netkeiba.com/?pid=horse_list&word={euc_q}&match=b")
-    except UnicodeEncodeError:
-        pass
+        time.sleep(random.uniform(0.8, 1.4))
+        r = requests.get(f"https://sports.yahoo.co.jp/keiba/directory/horse/search/?keyword={q_utf8}", headers=HEADERS, timeout=20, allow_redirects=True)
+        if r.status_code == 200:
+            m_url = re.search(r"/keiba/directory/horse/([0-9a-zA-Z]{10})/?", r.url)
+            if m_url:
+                return m_url.group(1)
+            soup = BeautifulSoup(r.text, "lxml")
+            for a in soup.select('a[href*="/keiba/directory/horse/"]'):
+                txt = " ".join(a.get_text(" ", strip=True).split())
+                if txt == name_ja:
+                    mh = re.search(r"/keiba/directory/horse/([0-9a-zA-Z]{10})/?", a.get("href", ""))
+                    if mh:
+                        return mh.group(1)
+        else:
+            print(f"  [DEBUG] SportsNavi HTTP {r.status_code}")
+    except Exception as exc:
+        print(f"  [WARN] SportsNavi search error ({name_ja}): {exc}")
 
+    # 2. 競馬ラボ (keibalab.jp)
+    try:
+        time.sleep(random.uniform(0.8, 1.4))
+        r = requests.get(f"https://www.keibalab.jp/db/search/?target=horse&word={q_utf8}", headers=HEADERS, timeout=20, allow_redirects=True)
+        if r.status_code == 200:
+            m_url = re.search(r"/db/horse/([0-9a-zA-Z]{10})/?", r.url)
+            if m_url:
+                return m_url.group(1)
+            soup = BeautifulSoup(r.text, "lxml")
+            for a in soup.select('a[href*="/db/horse/"]'):
+                txt = " ".join(a.get_text(" ", strip=True).split())
+                if txt == name_ja:
+                    mh = re.search(r"/db/horse/([0-9a-zA-Z]{10})/?", a.get("href", ""))
+                    if mh:
+                        return mh.group(1)
+        else:
+            print(f"  [DEBUG] Keibalab HTTP {r.status_code}")
+    except Exception as exc:
+        print(f"  [WARN] Keibalab search error ({name_ja}): {exc}")
+
+    # 3. db.netkeiba.com fallback (with mandatory input=UTF-8)
+    candidates = [
+        f"https://db.netkeiba.com/horse/list.html?word={q_utf8}&match=b&input=UTF-8",
+        f"https://db.netkeiba.com/?pid=horse_list&word={q_utf8}&match=b&input=UTF-8",
+    ]
     for idx, url in enumerate(candidates):
         try:
-            time.sleep(random.uniform(1.0, 2.0) if idx == 0 else random.uniform(0.6, 1.1))
+            time.sleep(random.uniform(0.8, 1.4))
             r = requests.get(url, headers=HEADERS, timeout=20, allow_redirects=True)
             if r.status_code != 200:
-                print(f"  [DEBUG] HTTP {r.status_code} on candidate #{idx+1}: {r.url}")
+                print(f"  [DEBUG] netkeiba HTTP {r.status_code} on #{idx+1}")
                 continue
             m = re.search(r"/horse/([0-9a-zA-Z]{10})/?$", r.url)
             if m:
                 return m.group(1)
-            raw = r.content
-            html = None
-            for enc in ("euc_jp", "utf-8", "cp932"):
-                try:
-                    html = raw.decode(enc)
-                    break
-                except UnicodeDecodeError:
-                    continue
-            if html is None:
-                html = raw.decode("utf-8", errors="replace")
+            html = r.content.decode("euc_jp", errors="replace") if "euc" in (r.headers.get("Content-Type") or "").lower() else r.text
             soup = BeautifulSoup(html, "lxml")
-            # Prefer exact horse name link match in search result table
             for a in soup.select('table.nk_tb_common a[href*="/horse/"], table a[href*="/horse/"]'):
                 txt = " ".join(a.get_text(" ", strip=True).split())
                 if txt == name_ja:
                     mh = re.search(r"/horse/([0-9a-zA-Z]{10})/?", a.get("href", ""))
                     if mh:
                         return mh.group(1)
-            # Fallback: first valid 10-char horse ID in result table only (avoid sidebar ads/links)
-            tb = soup.select_one("table.nk_tb_common")
-            if tb:
-                for a in tb.select('a[href*="/horse/"]'):
-                    mh = re.search(r"/horse/([0-9a-zA-Z]{10})/?", a.get("href", ""))
-                    if mh:
-                        return mh.group(1)
         except Exception as exc:
-            print(f"  [WARN] search error ({name_ja}, #{idx+1}): {exc}")
+            print(f"  [WARN] netkeiba search error ({name_ja}, #{idx+1}): {exc}")
     return None
-
 
 def fetch_profile(horse_id: str) -> dict | None:
     url = f"https://db.netkeiba.com/horse/{horse_id}/"
@@ -109,8 +127,48 @@ def fetch_profile(horse_id: str) -> dict | None:
         time.sleep(random.uniform(1.2, 2.4))
         r = requests.get(url, headers=HEADERS, timeout=20)
         if r.status_code != 200:
-            print(f"[WARN] profile HTTP {r.status_code}: {url}")
-            return None
+            print(f"[WARN] profile HTTP {r.status_code}: {url}; trying keibalab fallback")
+            kl_url = f"https://www.keibalab.jp/db/horse/{horse_id}/profile.html"
+            kr = requests.get(kl_url, headers=HEADERS, timeout=20)
+            if kr.status_code != 200:
+                print(f"[WARN] keibalab profile HTTP {kr.status_code}: {kl_url}")
+                return None
+            ksoup = BeautifulSoup(kr.text, "lxml")
+            kh1 = ksoup.select_one("h1")
+            kname = " ".join(kh1.get_text(" ", strip=True).split()) if kh1 else ""
+            kped = {"sire": "", "dam": "", "bms": ""}
+            ktrainer = kaff = kowner = ""
+            kstarts = kwins = kearn = 0
+            for tr in ksoup.select("tr"):
+                th, td = tr.select_one("th"), tr.select_one("td")
+                if not th or not td:
+                    continue
+                k, v = th.get_text(strip=True), " ".join(td.get_text(" ", strip=True).split())
+                if "父馬" in k: kped["sire"] = v
+                elif "母馬" in k: kped["dam"] = v
+                elif "馬主" in k: kowner = v
+                elif "調教師" in k:
+                    mt = re.match(r"^([^\(（]+)(?:[\(（]([^\)）]+)[\)）])?", v)
+                    if mt: ktrainer, kaff = mt.group(1).strip(), (mt.group(2) or "").strip()
+                elif "通算成績" in k:
+                    mr = re.search(r"(\d+)戦(\d+)勝", v)
+                    if mr: kstarts, kwins = int(mr.group(1)), int(mr.group(2))
+                elif "獲得賞金" in k:
+                    mo = re.search(r"(\d+)億", v)
+                    mm = re.search(r"([\d,]+)万", v)
+                    kearn = (int(mo.group(1)) * 100000000 if mo else 0) + (int(mm.group(1).replace(",", "")) * 10000 if mm else 0)
+            if not kname:
+                return None
+            return {
+                "horseId": horse_id, "role": "list", "sourceUrl": kl_url,
+                "scannedAt": datetime.now(JST).isoformat(timespec="seconds"),
+                "nameJa": kname, "nameEn": "", "statusLine": "現役",
+                "isActive": True, "isRetired": False,
+                "trainer": ktrainer, "affiliation": kaff, "owner": kowner,
+                "career": {"starts": kstarts, "wins": kwins, "earningsJpy": kearn},
+                "pedigree": kped, "pedigreeIds": {"sireId": "", "damId": "", "bmsId": ""},
+                "status": "ok",
+            }
         raw = r.content
         head = raw[:4096].decode("ascii", errors="ignore").lower()
         ct = (r.headers.get("Content-Type") or "").lower()
