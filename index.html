@@ -743,6 +743,20 @@
             <iframe id="vbTrackIframe" src="about:blank" scrolling="no" title="投注賽事賽道地圖與動畫" class="w-full border-0 bg-white block overflow-hidden" style="height: 520px; overflow: hidden;" loading="lazy"></iframe>
           </div>
 
+          <div id="vbAnalysisSection" class="rounded-xl border border-[#006837]/20 bg-[#006837]/[0.03] overflow-hidden">
+            <div class="px-3.5 py-2.5 flex items-center justify-between gap-2 flex-wrap bg-white border-b border-stone-100">
+              <div class="text-xs font-black text-[#006837] flex items-center gap-1.5">
+                <span>6 維度全因素分析</span>
+                <span id="vbAnalysisBadge" class="hidden text-[10px] px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200 font-bold">待抽枠番・先行試算</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" id="vbToggleAnalysisBtn" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-[#E6F4EC] hover:bg-[#d4ebdd] text-[#006837] transition cursor-pointer">展開分析</button>
+                <button type="button" id="vbOpenModalAnalysisBtn" class="text-[11px] font-bold text-turf-800 hover:underline cursor-pointer">完整分析 ↗</button>
+              </div>
+            </div>
+            <div id="vbAnalysisBody" class="hidden p-3 space-y-2 max-h-80 overflow-y-auto"></div>
+          </div>
+
           <div>
             <div class="flex items-center justify-between gap-2 mb-2">
               <label class="text-xs font-bold text-stone-700">點選出馬表馬番（已選：<span id="vbSelLabel" class="text-[#006837]">尚未選擇</span>）</label>
@@ -4017,7 +4031,15 @@
       const el = document.getElementById('modalPaneAnalysis');
       if (!el) return;
       const r = findRaceById(raceId);
-      const data = STATE.customRaceData[`${STATE.year}_${raceId}`] || (STATE.year === '2026' && typeof BUILTIN_RACE_DATA !== 'undefined' ? BUILTIN_RACE_DATA[raceId] : null);
+      const liveCard = (typeof findLiveRacecardForRace === 'function') ? findLiveRacecardForRace(r) : null;
+      const isFinalLive = !!(liveCard && typeof isFinalizedLiveCard === 'function' && isFinalizedLiveCard(liveCard));
+      const baseData = STATE.customRaceData[`${STATE.year}_${raceId}`] || (STATE.year === '2026' && typeof BUILTIN_RACE_DATA !== 'undefined' ? BUILTIN_RACE_DATA[raceId] : null);
+      const isTentativeAnalysis = !baseData && !!(liveCard && !isFinalLive && Array.isArray(liveCard.entries) && liveCard.entries.length > 0);
+      const data = baseData || (liveCard && Array.isArray(liveCard.entries) && liveCard.entries.length > 0 ? {
+        summary: `${isFinalLive ? '雲端正式出馬表' : '預測出馬／待抽枠番'}（${liveCard.entries.length} 頭｜來源：${(typeof LIVE_SOURCE_LABELS !== 'undefined' && LIVE_SOURCE_LABELS[liveCard.source]) || liveCard.source || '自動抓取'}${liveCard.updatedAt && typeof fmtLiveUpdatedAt === 'function' ? '｜更新：' + fmtLiveUpdatedAt(liveCard.updatedAt) : ''}）`,
+        entries: (typeof normalizeLiveEntries === 'function') ? normalizeLiveEntries(liveCard) : liveCard.entries,
+        results: []
+      } : null);
       if (!data || !data.entries || !data.entries.length) {
         el.innerHTML = '<div class="rounded-xl border border-dashed border-stone-300 bg-stone-50 p-6 text-center text-xs text-stone-500">本場尚無出馬表資料，待賽前正式公布後即可自動生成 6 維度全因素分析。</div>';
         return;
@@ -4309,31 +4331,87 @@
       const ticketType = document.getElementById('vbTicketType')?.value || '単勝';
       const need = vbRequiredPickCount(ticketType);
       const rNo = target.race.raceNo ? `${target.race.raceNo}R ` : '';
-      document.getElementById('vbSlipRaceTitle').textContent = `${target.date}｜${target.race.course || ''} ${rNo}${target.race.nameZh} (${target.race.grade})・${target.race.surface}${target.race.distance}m`;
+      const ptTxt = target.postTimes && target.postTimes.jp ? `｜日本 ${target.postTimes.jp} / 台灣 ${target.postTimes.tw}` : '';
+      document.getElementById('vbSlipRaceTitle').textContent = `${target.date}｜${target.race.course || ''} ${rNo}${target.race.nameZh} (${target.race.grade})・${target.race.surface}${target.race.distance}m${ptTxt}`;
       if (typeof updateTrackEmbed === 'function') {
         updateTrackEmbed('vbTrack', target.race.course, target.race.surface, target.race.distance);
       }
+
+      // Lock/unlock submit button based on whether 枠番/馬番 are drawn
+      const submitBtn = document.getElementById('vbSubmitBetBtn');
+      if (submitBtn) {
+        if (target.canBet) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = '確認送出虛擬投注';
+          submitBtn.className = 'w-full py-3 rounded-xl bg-[#006837] hover:bg-[#00522b] text-white text-sm font-black shadow-sm transition cursor-pointer';
+        } else {
+          submitBtn.disabled = true;
+          submitBtn.textContent = '⏳ 待抽枠番／馬番・暫停下注（僅供預覽與分析）';
+          submitBtn.className = 'w-full py-3 rounded-xl bg-amber-100 border border-amber-300 text-amber-900 text-sm font-black cursor-not-allowed';
+        }
+      }
+
+      // Update inline 6-factor analysis badge & preview
+      const abBadge = document.getElementById('vbAnalysisBadge');
+      if (abBadge) abBadge.classList.toggle('hidden', !!target.canBet);
+      const abBody = document.getElementById('vbAnalysisBody');
+      if (abBody && typeof computeHorseFactors === 'function') {
+        const items = target.rd.entries.map(en => computeHorseFactors(en, target.race, target.rd)).sort((a, b) => b.total - a.total);
+        abBody.innerHTML = `<div class="overflow-x-auto rounded-lg border border-stone-200 bg-white">
+          <table class="w-full text-left border-collapse text-[11px] min-w-[480px]">
+            <thead class="bg-turf-900 text-white">
+              <tr>
+                <th class="py-1.5 px-2 text-center w-10">馬番</th>
+                <th class="py-1.5 px-2">馬名</th>
+                <th class="py-1.5 px-1.5 text-center">場地</th>
+                <th class="py-1.5 px-1.5 text-center">血統</th>
+                <th class="py-1.5 px-1.5 text-center">騎師</th>
+                <th class="py-1.5 px-1.5 text-center">近況</th>
+                <th class="py-1.5 px-2 text-center">綜合分</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-stone-100">
+              ${items.map((it, i) => `<tr class="${i < 3 ? 'bg-emerald-50/40' : ''} hover:bg-stone-50">
+                <td class="py-1.5 px-2 text-center font-bold">${it.no ? it.no : '<span class="text-[9px] text-amber-700">待抽</span>'}</td>
+                <td class="py-1.5 px-2 font-bold text-stone-900"><button type="button" onclick="openHorseProfile('${escapeHtml(String(it.name || '').replace(/'/g, ''))}','${escapeHtml(target.race.id)}')" class="hover:underline text-left cursor-pointer">${escapeHtml(it.nameZh || it.nameJa || it.name || '—')}</button></td>
+                <td class="py-1.5 px-1.5 text-center tabular-nums">${it.course ?? '—'}</td>
+                <td class="py-1.5 px-1.5 text-center tabular-nums">${it.pedigree ?? '—'}</td>
+                <td class="py-1.5 px-1.5 text-center tabular-nums">${it.jockey ?? '—'}</td>
+                <td class="py-1.5 px-1.5 text-center tabular-nums">${it.form ?? '—'}</td>
+                <td class="py-1.5 px-2 text-center font-black ${i === 0 ? 'text-[#006837]' : 'text-stone-800'} tabular-nums">${it.total ?? '—'}</td>
+              </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>`;
+      }
+
       const selEl = document.getElementById('vbSelLabel');
       if (selEl) {
-        selEl.textContent = VB_STATE.selectedNos.length
-          ? `${VB_STATE.selectedNos.join(vbIsOrdered(ticketType) ? ' → ' : ' - ')}（需選 ${need} 頭）`
-          : `尚未選擇（需選 ${need} 頭）`;
+        if (!target.canBet) {
+          selEl.textContent = '待抽枠番・暫停選馬';
+        } else {
+          selEl.textContent = VB_STATE.selectedNos.length
+            ? `${VB_STATE.selectedNos.join(vbIsOrdered(ticketType) ? ' → ' : ' - ')}（需選 ${need} 頭）`
+            : `尚未選擇（需選 ${need} 頭）`;
+        }
       }
       const picker = document.getElementById('vbHorsePicker');
       if (!picker) return;
       const resFavByNo = {};
       (target.rd.results || []).forEach(r => { if (r && r.no != null && r.fav) resFavByNo[Number(r.no)] = r.fav; });
       picker.innerHTML = target.rd.entries.map(en => {
-        const no = Number(en.no);
-        const pickedIdx = VB_STATE.selectedNos.indexOf(no);
+        const hasNo = /^\d+$/.test(String(en.no || '').trim());
+        const no = hasNo ? Number(en.no) : 0;
+        const pickedIdx = hasNo ? VB_STATE.selectedNos.indexOf(no) : -1;
         const isPicked = pickedIdx !== -1;
         const rawName = en.name || '—';
         const hInfo = (typeof HORSE_NAMES !== 'undefined' && HORSE_NAMES[rawName]) ? HORSE_NAMES[rawName] : null;
         const jaName = en.nameJa || (hInfo && hInfo.ja) || rawName;
         const zhName = (hInfo && hInfo.zh) || '';
         const hasZh = zhName && zhName !== jaName;
-        return `<button type="button" data-vb-pick-no="${no}" class="p-2.5 rounded-xl border text-left transition cursor-pointer flex items-center gap-2 ${isPicked ? 'bg-[#E6F4EC] border-[#006837] ring-1 ring-[#006837]' : 'bg-stone-50 border-stone-200 hover:border-stone-400'}">
-          <span class="w-7 h-7 rounded-lg text-xs font-black flex items-center justify-center shrink-0 ${isPicked ? 'bg-[#006837] text-white' : 'bg-white border border-stone-300 text-stone-800'}">${no}</span>
+        const canPick = target.canBet && hasNo;
+        return `<button type="button" ${canPick ? `data-vb-pick-no="${no}"` : 'disabled'} class="p-2.5 rounded-xl border text-left transition flex items-center gap-2 ${!canPick ? 'bg-stone-50/80 border-stone-200 opacity-90 cursor-not-allowed' : (isPicked ? 'bg-[#E6F4EC] border-[#006837] ring-1 ring-[#006837] cursor-pointer' : 'bg-stone-50 border-stone-200 hover:border-stone-400 cursor-pointer')}">
+          <span class="min-w-[28px] h-7 px-1 rounded-lg ${hasNo ? 'text-xs' : 'text-[9px] text-amber-700 bg-amber-50 border-amber-200'} font-black flex items-center justify-center shrink-0 ${isPicked ? 'bg-[#006837] text-white' : 'bg-white border border-stone-300 text-stone-800'}">${hasNo ? no : '待抽'}</span>
           <div class="min-w-0 flex-1">
             <div class="flex items-baseline gap-1.5 flex-wrap leading-snug">
               <span class="text-xs font-bold text-black">${escapeHtml(jaName)}</span>
@@ -4341,7 +4419,7 @@
             </div>
             <div class="text-[10px] text-stone-500 truncate">${escapeHtml(en.jockey || '—')} · ${escapeHtml(en.carry || '—')}kg</div>
           </div>
-          ${buildVBFavBadgeHtml(en, resFavByNo[no])}
+          ${buildVBFavBadgeHtml(en, hasNo ? resFavByNo[no] : null)}
           ${isPicked && vbIsOrdered(ticketType) ? `<span class="text-[10px] font-black text-[#006837] shrink-0">${pickedIdx + 1}着</span>` : ''}
         </button>`;
       }).join('');
@@ -4352,6 +4430,23 @@
       vbBound = true;
       loadVBState();
 
+      document.getElementById('vbToggleAnalysisBtn')?.addEventListener('click', () => {
+        const body = document.getElementById('vbAnalysisBody');
+        const btn = document.getElementById('vbToggleAnalysisBtn');
+        if (!body) return;
+        const willOpen = body.classList.contains('hidden');
+        body.classList.toggle('hidden', !willOpen);
+        if (btn) btn.textContent = willOpen ? '收合分析' : '展開分析';
+        if (willOpen && typeof __JRA_DATA_CACHE !== 'undefined' && !__JRA_DATA_CACHE.horseIndex && typeof window.loadHorseIndex === 'function') {
+          window.loadHorseIndex().then(() => renderVBSlip()).catch(() => {});
+        }
+      });
+      document.getElementById('vbOpenModalAnalysisBtn')?.addEventListener('click', () => {
+        if (!VB_STATE.selectedRaceId) return;
+        if (VB_STATE.selectedYear) STATE.year = VB_STATE.selectedYear;
+        openRaceModal(VB_STATE.selectedRaceId);
+        if (typeof switchModalTab === 'function') switchModalTab('analysis');
+      });
       document.getElementById('vbToggleTopUpBtn')?.addEventListener('click', () => {
         document.getElementById('vbTopUpPanel')?.classList.toggle('hidden');
       });
@@ -4664,7 +4759,7 @@
                 ${canBet
                   ? `<button type="button" data-vb-open-race="${escapeHtml(c.race.id)}" data-vb-open-year="${escapeHtml(c.year)}" class="shrink-0 px-3 py-1.5 rounded-xl bg-[#006837] hover:bg-[#00522b] text-white text-xs font-bold transition cursor-pointer">前往投注</button>`
                   : waitingDraw
-                    ? `<button type="button" onclick="openRaceModal('${escapeHtml(c.race.id)}'); if(typeof switchModalTab==='function') switchModalTab('entries');" class="shrink-0 px-2.5 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 text-[10px] font-bold transition cursor-pointer whitespace-nowrap">⏳ 待抽枠番・看名單</button>`
+                    ? `<button type="button" data-vb-open-race="${escapeHtml(c.race.id)}" data-vb-open-year="${escapeHtml(c.year)}" class="shrink-0 px-2.5 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 text-[10px] font-bold transition cursor-pointer whitespace-nowrap">⏳ 待抽枠番・預覽</button>`
                     : c.hasResults
                       ? `<span class="shrink-0 px-2.5 py-1 rounded-full bg-stone-100 text-stone-500 text-[10px] font-bold">已完賽</span>`
                       : `<span class="shrink-0 px-2.5 py-1 rounded-full bg-stone-100 text-stone-500 text-[10px] font-bold whitespace-nowrap">🔒 出馬表未公布</span>`
