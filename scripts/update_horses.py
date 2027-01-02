@@ -26,6 +26,8 @@ NAMES_JSON = DATA_DIR / "horses/names.json"
 INDEX_JSON = DATA_DIR / "horses/index.json"
 PROFILES_DIR = DATA_DIR / "horses/profiles"
 PENDING_FILE = DATA_DIR / "horses/_pending_queue.json"
+BUILTIN_RACE_DATA_JSON = DATA_DIR / "schedule/builtin_race_data.json"
+SKIP_GAP_SOURCES = {"sire_manual_batch", "retired_top200_batch", "retired_raced_batch"}
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36",
@@ -119,6 +121,38 @@ def fetch_profile(horse_id: str) -> dict | None:
             if m:
                 ped_ids["bmsId"] = m.group(1)
 
+        trainer = ""
+        affiliation = ""
+        owner = ""
+        starts = 0
+        wins = 0
+        earnings_jpy = 0
+        prof_table = soup.select_one("table.db_prof_table")
+        if prof_table:
+            for tr in prof_table.select("tr"):
+                th = tr.select_one("th")
+                td = tr.select_one("td")
+                if not th or not td:
+                    continue
+                k = th.get_text(strip=True)
+                v = " ".join(td.get_text(" ", strip=True).split())
+                if "調教師" in k:
+                    m_tr = re.match(r"^([^\(（]+)(?:[\(（]([^\)）]+)[\)）])?", v)
+                    if m_tr:
+                        trainer = m_tr.group(1).strip()
+                        affiliation = (m_tr.group(2) or "").strip()
+                elif "馬主" in k:
+                    owner = v
+                elif "通算成績" in k:
+                    m_rec = re.search(r"(\d+)戦(\d+)勝", v)
+                    if m_rec:
+                        starts = int(m_rec.group(1))
+                        wins = int(m_rec.group(2))
+                elif "獲得賞金" in k:
+                    m_man = re.search(r"([\d,]+)万", v)
+                    if m_man:
+                        earnings_jpy = int(m_man.group(1).replace(",", "")) * 10000
+
         return {
             "horseId": horse_id,
             "role": "list",
@@ -129,6 +163,10 @@ def fetch_profile(horse_id: str) -> dict | None:
             "statusLine": status_line,
             "isActive": "現役" in status_line,
             "isRetired": "現役" not in status_line,
+            "trainer": trainer,
+            "affiliation": affiliation,
+            "owner": owner,
+            "career": {"starts": starts, "wins": wins, "earningsJpy": earnings_jpy},
             "pedigree": ped,
             "pedigreeIds": ped_ids,
             "status": "ok",
@@ -138,16 +176,32 @@ def fetch_profile(horse_id: str) -> dict | None:
         return None
 
 
+def collect_missing_from_catalog(names_map: dict, known_ja: set[str]) -> list[str]:
+    found = []
+    seen = set(known_ja)
+    brd = load_json(BUILTIN_RACE_DATA_JSON, {})
+    if isinstance(brd, dict):
+        for rdata in brd.values():
+            for e in (rdata.get("entries") or []):
+                nm = str(e.get("name") or "").strip()
+                if nm and nm not in seen and not all(ord(c) < 128 for c in nm):
+                    seen.add(nm)
+                    found.append(nm)
+    for nm, info in names_map.items():
+        if nm in seen or all(ord(c) < 128 for c in nm):
+            continue
+        if (info or {}).get("source", "") in SKIP_GAP_SOURCES:
+            continue
+        seen.add(nm)
+        found.append(nm)
+    return found
+
+
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--max-horses", type=int, default=15)
+    parser.add_argument("--max-horses", type=int, default=30)
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
-
-    pending = load_json(PENDING_FILE, [])
-    if not pending:
-        print("Pending horse queue empty; nothing to scan.")
-        return 0
 
     names_pkg = load_json(NAMES_JSON, {"schemaVersion": "1.0", "names": {}})
     names_map = names_pkg.setdefault("names", {})
@@ -155,8 +209,20 @@ def main():
     idx_list = idx_pkg.setdefault("horses", [])
     known_ja = {h.get("ja") for h in idx_list if h.get("ja")}
 
-    to_fetch = [n for n in pending if n not in known_ja][: args.max_horses]
-    remaining = [n for n in pending if n not in set(to_fetch)]
+    pending = load_json(PENDING_FILE, [])
+    if not isinstance(pending, list):
+        pending = []
+    auto_missing = collect_missing_from_catalog(names_map, known_ja)
+    merged_queue = []
+    for n in pending + auto_missing:
+        if n and n not in known_ja and n not in merged_queue:
+            merged_queue.append(n)
+    if not merged_queue:
+        print("Pending horse queue empty; nothing to scan.")
+        return 0
+
+    to_fetch = merged_queue[: args.max_horses]
+    remaining = [n for n in merged_queue if n not in set(to_fetch)]
 
     added_profiles = 0
     added_names = 0
@@ -202,11 +268,11 @@ def main():
             "sex": "",
             "birthYear": None,
             "active": prof["isActive"],
-            "trainer": "",
-            "affiliation": "",
-            "earningsJpy": 0,
-            "starts": 0,
-            "wins": 0,
+            "trainer": prof.get("trainer", ""),
+            "affiliation": prof.get("affiliation", ""),
+            "earningsJpy": (prof.get("career") or {}).get("earningsJpy", 0),
+            "starts": (prof.get("career") or {}).get("starts", 0),
+            "wins": (prof.get("career") or {}).get("wins", 0),
             "sire": prof["pedigree"].get("sire", ""),
             "dam": prof["pedigree"].get("dam", ""),
             "bms": prof["pedigree"].get("bms", ""),
