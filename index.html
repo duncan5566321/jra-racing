@@ -962,11 +962,37 @@
 
   <!-- Footer -->
   <footer class="border-t border-stone-200 bg-white/70 mt-10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-stone-500">
-      <span>JRA 日本中央競馬會 全級別重賞與現役賽馬程式</span>
-      <span>資料來源：JRA 官方 / japanracing.jp / Wikipedia 公開紀錄（2026–2027）</span>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col gap-1.5 text-xs text-stone-500 text-center sm:text-left">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-2">
+        <span>JRA 日本中央競馬會 全級別重賞與現役賽馬程式 · <span class="text-stone-600 font-semibold">製作者：Gemini</span></span>
+        <span class="inline-flex items-center gap-1.5 shrink-0">
+          <button type="button" onclick="openLegalModal('disclaimer')" class="text-turf-800 hover:underline font-semibold cursor-pointer">免責聲明</button>
+          <span class="text-stone-300">｜</span>
+          <button type="button" onclick="openLegalModal('copyright')" class="text-turf-800 hover:underline font-semibold cursor-pointer">版權與資料來源</button>
+        </span>
+      </div>
+      <div class="text-[11px] text-stone-400">
+        資料來源與版權歸屬：JRA / netkeiba / Sports Navi / 競馬ラボ / HKJC / Wikipedia
+      </div>
     </div>
   </footer>
+
+
+  <!-- Legal & Copyright Modal -->
+  <div id="legalNoticeModal" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/55 backdrop-blur-[2px]" onclick="if(event.target===this)closeLegalModal()">
+    <div class="modal-enter bg-white w-full max-w-xl rounded-2xl shadow-2xl overflow-hidden border border-stone-200 max-h-[85vh] flex flex-col">
+      <div class="turf-pattern px-5 py-3.5 text-white flex items-center justify-between gap-3 shrink-0">
+        <h3 id="legalModalTitle" class="text-base font-black tracking-tight">免責聲明</h3>
+        <button type="button" onclick="closeLegalModal()" aria-label="關閉視窗" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white transition cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="legalModalBody" class="p-5 overflow-y-auto text-xs sm:text-sm text-stone-700 leading-relaxed space-y-3"></div>
+      <div class="px-5 py-3 bg-stone-50 border-t border-stone-200 flex justify-end shrink-0">
+        <button type="button" onclick="closeLegalModal()" class="px-4 py-1.5 rounded-xl bg-turf-900 hover:bg-turf-800 text-white text-xs font-bold cursor-pointer">關閉</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Race Detail Modal -->
   <div id="raceModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-[2px]">
@@ -5482,6 +5508,61 @@
       }
       if (typeof lucide !== 'undefined') lucide.createIcons();
     }
+
+
+    // === Legal Disclaimer & Copyright Modal ===
+    const __LEGAL_CONTENT = {
+      disclaimer: {
+        title: '免責聲明',
+        html: `
+          <p>本網站為個人非營利性質之日本中央競馬（JRA）資訊整理與娛樂工具，僅供同好交流參考，<strong>與日本中央競馬會（JRA）、netkeiba、Sports Navi、競馬ラボ等官方及第三方網站無任何隸屬或合作關係</strong>。</p>
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li><strong>純娛樂模擬聲明</strong>：站內「虛擬投注」與錢包點數皆為純娛樂模擬數值，<strong>不含任何真實金流、儲值交易、現金兌換或實際賭博行為</strong>，亦不鼓勵或提供任何違法博弈管道。</li>
+            <li><strong>資料正確性免責</strong>：站內賽程、出馬表、賽果、派彩、賽道示意圖、六大因素評分及馬匹資料均由公開網路資訊整理或模型試算而成，可能因來源延遲、網路波動或翻譯誤差而與官方不符，<strong>一切實際資訊請以 JRA 官方公告為準</strong>。部分非香港賽馬會（HKJC）收錄之馬匹及賽事名稱為本站繁體中文譯名，非官方正式譯名。</li>
+            <li><strong>風險自負</strong>：使用者因參考本網站資訊或分析結果所做之任何判斷或行為，本站概不負責。</li>
+            <li><strong>智慧財產權</strong>：本網站所引用之賽事名稱、馬匹資料、賽道規格及相關商標著作權，均歸原權利人所有；本站不主張任何第三方資料之版權。如有權利人認為內容涉及侵權，請告知站長，將儘速配合修正或移除。</li>
+          </ul>
+        `
+      },
+      copyright: {
+        title: '版權與資料來源',
+        html: `
+          <p>本網站所引用之賽程、馬匹、場地與賽果等資訊，來源如下，相關資料與商標之版權均歸各原權利人所有：</p>
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li><strong>日本中央競馬會（JRA）</strong>（<a href="https://www.jra.go.jp/" target="_blank" rel="noopener" class="text-turf-800 hover:underline">jra.go.jp</a>）：官方開催日程、賽事資訊、確定賽果、派彩、競馬場規格及坡度高低差等公開資料。</li>
+            <li><strong>netkeiba</strong>（<a href="https://www.netkeiba.com/" target="_blank" rel="noopener" class="text-turf-800 hover:underline">netkeiba.com</a>）：出馬表、馬匹基本檔案、血統關係與生涯戰績參考資料。</li>
+            <li><strong>Sports Navi 競馬（Yahoo! JAPAN）</strong>（<a href="https://sports.yahoo.co.jp/keiba/" target="_blank" rel="noopener" class="text-turf-800 hover:underline">sports.yahoo.co.jp/keiba</a>）：備援賽程與出馬表參考資料。</li>
+            <li><strong>競馬ラボ（Keibalab）</strong>（<a href="https://www.keibalab.jp/" target="_blank" rel="noopener" class="text-turf-800 hover:underline">keibalab.jp</a>）：備援賽程與出馬表參考資料。</li>
+            <li><strong>香港賽馬會（HKJC）</strong>（<a href="https://www.hkjc.com/" target="_blank" rel="noopener" class="text-turf-800 hover:underline">hkjc.com</a>）：部分已核實之官方中文馬名譯名參考。</li>
+            <li><strong>其他公開資料來源</strong>：<code>japanracing.jp</code>、維基百科（Wikipedia）等公開之歷年賽事紀錄與中英日對照參考；未收錄於官方中文譯名之馬匹與賽事名稱，皆為本站自行翻譯之繁體中文譯名。</li>
+          </ul>
+          <p class="pt-1 text-stone-500">本網站為非營利之個人學習與同好交流專案，不主張任何第三方資料、圖片或商標之著作權。如相關權利人認為標示或引用方式不妥，請聯繫站長，本站將立即修正或移除。</p>
+          <p class="pt-1 text-stone-500 text-xs"><strong>製作者：Gemini</strong></p>
+        `
+      }
+    };
+    function openLegalModal(kind) {
+      const item = __LEGAL_CONTENT[kind] || __LEGAL_CONTENT.disclaimer;
+      const modal = document.getElementById('legalNoticeModal');
+      const title = document.getElementById('legalModalTitle');
+      const body = document.getElementById('legalModalBody');
+      if (!modal || !title || !body) return;
+      title.textContent = item.title;
+      body.innerHTML = item.html;
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+    function closeLegalModal() {
+      document.getElementById('legalNoticeModal')?.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const lm = document.getElementById('legalNoticeModal');
+        if (lm && !lm.classList.contains('hidden')) closeLegalModal();
+      }
+    });
 
   </script>
 
