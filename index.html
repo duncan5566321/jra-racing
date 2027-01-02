@@ -3946,18 +3946,27 @@
       };
     }
 
-    function openHorseProfile(horseName, raceId) {
+    function fmtPedigreeZhJa(raw) {
+      const s = String(raw || '').trim();
+      if (!s || s === '—') return '—';
+      const info = (typeof HORSE_NAMES !== 'undefined') ? HORSE_NAMES[s] : null;
+      if (info && info.zh && info.zh !== s) return `${info.zh}（${info.ja || s}）`;
+      return s;
+    }
+
+    function openHorseProfile(horseName, raceId, raceYear) {
       const r = findRaceById(raceId);
+      const effYear = String(raceYear || (r && r.date2027 && !r.date2026 ? '2027' : (r && r.date2027 && (typeof VB_STATE !== 'undefined' && VB_STATE.selectedYear === '2027' && VB_STATE.selectedRaceId === raceId) ? '2027' : STATE.year)));
       const liveCard = (typeof findLiveRacecardForRace === 'function') ? findLiveRacecardForRace(r) : null;
       const isFinalLive = !!(liveCard && typeof isFinalizedLiveCard === 'function' && isFinalizedLiveCard(liveCard));
-      const baseData = STATE.customRaceData[`${STATE.year}_${raceId}`] || (STATE.year === '2026' && typeof BUILTIN_RACE_DATA !== 'undefined' ? BUILTIN_RACE_DATA[raceId] : null);
+      const baseData = STATE.customRaceData[`${effYear}_${raceId}`] || (effYear === '2026' && typeof BUILTIN_RACE_DATA !== 'undefined' ? BUILTIN_RACE_DATA[raceId] : null);
       const isTentativeAnalysis = !baseData && !!(liveCard && !isFinalLive && Array.isArray(liveCard.entries) && liveCard.entries.length > 0);
       const data = baseData || (liveCard && Array.isArray(liveCard.entries) && liveCard.entries.length > 0 ? {
         summary: `${isFinalLive ? '雲端正式出馬表' : '預測出馬（未定枠番）'}（${liveCard.entries.length} 頭｜來源：${(typeof LIVE_SOURCE_LABELS !== 'undefined' && LIVE_SOURCE_LABELS[liveCard.source]) || liveCard.source || '自動抓取'}${liveCard.updatedAt && typeof fmtLiveUpdatedAt === 'function' ? '｜更新：' + fmtLiveUpdatedAt(liveCard.updatedAt) : ''}）`,
         entries: (typeof normalizeLiveEntries === 'function') ? normalizeLiveEntries(liveCard) : liveCard.entries,
         results: []
       } : null);
-      const entry = (data && data.entries ? data.entries.find(e => e.name === horseName) : null) || { name: horseName };
+      const entry = (data && data.entries ? data.entries.find(e => e.name === horseName || e.nameJa === horseName) : null) || { name: horseName };
       const hn = (typeof HORSE_NAMES !== 'undefined' && HORSE_NAMES[horseName]) ? HORSE_NAMES[horseName] : null;
       const f = computeHorseFactors(entry, r, data);
 
@@ -3991,7 +4000,7 @@
       if (hid && !cachedProf && typeof window.loadHorseProfile === 'function' && (!__PREV4_MISS_IDS || !__PREV4_MISS_IDS.has(String(hid)))) {
         window.loadHorseProfile(hid).then(prof => {
           if (prof) {
-            openHorseProfile(horseName, raceId);
+            openHorseProfile(horseName, raceId, effYear);
           } else if (typeof __PREV4_MISS_IDS !== 'undefined') {
             __PREV4_MISS_IDS.add(String(hid));
           }
@@ -4012,7 +4021,7 @@
           <div class="p-2.5 rounded-xl bg-stone-50 border border-stone-200"><div class="text-stone-400 text-[10px]">枠・馬番 / 負磅</div><div class="font-bold text-stone-900 mt-0.5">${entry.waku ? `${entry.waku}枠 ` : ''}${entry.no ? `${entry.no}番` : '待抽'} · ${escapeHtml(entry.carry || '—')}kg</div></div>
           <div class="p-2.5 rounded-xl bg-stone-50 border border-stone-200"><div class="text-stone-400 text-[10px]">騎師</div><div class="font-bold text-stone-900 mt-0.5">${escapeHtml(entry.jockey || '—')}</div></div>
           <div class="p-2.5 rounded-xl bg-stone-50 border border-stone-200"><div class="text-stone-400 text-[10px]">練馬師 / 隸屬</div><div class="font-bold text-stone-900 mt-0.5">${escapeHtml(dispTrainer)}</div></div>
-          <div class="p-2.5 rounded-xl bg-stone-50 border border-stone-200 col-span-2"><div class="text-stone-400 text-[10px]">血統（父 × 母）</div><div class="font-bold text-stone-900 mt-0.5">${escapeHtml(dispSire)} × ${escapeHtml(dispDam)}</div></div>
+          <div class="p-2.5 rounded-xl bg-stone-50 border border-stone-200 col-span-2"><div class="text-stone-400 text-[10px]">血統（父 × 母）</div><div class="font-bold text-stone-900 mt-0.5">${escapeHtml(fmtPedigreeZhJa(dispSire))} × ${escapeHtml(fmtPedigreeZhJa(dispDam))}</div></div>
           <div class="p-2.5 rounded-xl bg-stone-50 border border-stone-200 col-span-2"><div class="text-stone-400 text-[10px]">馬主</div><div class="font-bold text-stone-900 mt-0.5">${escapeHtml(dispOwner)}</div></div>
         </div>
 
@@ -4400,7 +4409,7 @@
                 const safeArg = rawName.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
                 return `<tr class="${i < 3 ? 'bg-emerald-50/40' : ''} hover:bg-stone-50">
                   <td class="py-1.5 px-2 text-center font-bold">${it.no ? it.no : '<span class="text-[9px] text-amber-700">待抽</span>'}</td>
-                  <td class="py-1.5 px-2 font-bold text-stone-900"><button type="button" onclick="openHorseProfile('${escapeHtml(safeArg)}','${escapeHtml(target.race.id)}')" class="hover:underline text-left cursor-pointer">${escapeHtml(dispName)}</button></td>
+                  <td class="py-1.5 px-2 font-bold text-stone-900"><button type="button" onclick="openHorseProfile('${escapeHtml(safeArg)}','${escapeHtml(target.race.id)}','${escapeHtml(target.year)}')" class="hover:underline text-left cursor-pointer">${escapeHtml(dispName)}</button></td>
                   <td class="py-1.5 px-1.5 text-center tabular-nums">${sc.track ?? '—'}</td>
                   <td class="py-1.5 px-1.5 text-center tabular-nums">${sc.pedigree ?? '—'}</td>
                   <td class="py-1.5 px-1.5 text-center tabular-nums">${sc.jockey ?? '—'}</td>
