@@ -3977,24 +3977,43 @@
         ['市場人氣', f.scores.market, 'bg-stone-600']
       ];
 
-      const prevRuns = (typeof OFFICIAL_PREV4 !== 'undefined' && OFFICIAL_PREV4[horseName]) ? OFFICIAL_PREV4[horseName] : [];
+      const hid = f.horseId || (typeof resolveHorseIdForPrev4 === 'function' ? resolveHorseIdForPrev4(horseName, entry) : '');
+      const cachedProf = (hid && typeof __JRA_DATA_CACHE !== 'undefined' && __JRA_DATA_CACHE.profiles) ? __JRA_DATA_CACHE.profiles[hid] : null;
+      const dispSire = (f.sire && f.sire !== '—') ? f.sire : (entry.sire || (cachedProf && cachedProf.pedigree && cachedProf.pedigree.sire) || '—');
+      const dispDam = (f.dam && f.dam !== '—') ? f.dam : (entry.dam || (cachedProf && cachedProf.pedigree && cachedProf.pedigree.dam) || '—');
+      const dispOwner = (cachedProf && cachedProf.owner) || entry.owner || '—';
+      const dispTrainer = (cachedProf && cachedProf.trainer ? `${cachedProf.trainer}${cachedProf.affiliation ? '（' + cachedProf.affiliation + '）' : ''}` : '') || entry.trainer || '—';
+      const prevRuns = (typeof getHorsePrev4Runs === 'function')
+        ? getHorsePrev4Runs(horseName, raceId, entry)
+        : ((typeof OFFICIAL_PREV4 !== 'undefined' && OFFICIAL_PREV4[horseName]) ? OFFICIAL_PREV4[horseName] : []);
+
+      // If profile JSON not cached yet, fetch once and re-render popup smoothly
+      if (hid && !cachedProf && typeof window.loadHorseProfile === 'function' && (!__PREV4_MISS_IDS || !__PREV4_MISS_IDS.has(String(hid)))) {
+        window.loadHorseProfile(hid).then(prof => {
+          if (prof) {
+            openHorseProfile(horseName, raceId);
+          } else if (typeof __PREV4_MISS_IDS !== 'undefined') {
+            __PREV4_MISS_IDS.add(String(hid));
+          }
+        }).catch(() => { if (typeof __PREV4_MISS_IDS !== 'undefined') __PREV4_MISS_IDS.add(String(hid)); });
+      }
 
       bodyEl.innerHTML = `
         <div class="rounded-xl bg-emerald-50/70 border border-emerald-200 p-3 flex items-center justify-between gap-3">
           <div>
             <div class="text-[11px] font-bold text-[#006837]">本場全因素綜合評分</div>
-            <div class="text-xs text-stone-500 mt-0.5">${r ? `${escapeHtml(r.nameJa)}（${escapeHtml(r.course)} ${r.surface}${r.distance}m）` : ''}</div>
+            <div class="text-xs text-stone-500 mt-0.5">${r ? `${escapeHtml(r.nameJa)}（${escapeHtml(r.course)} ${r.surface}${r.distance}m）` : ''}${f.careerStr ? ` · 生涯 ${escapeHtml(f.careerStr)}` : ''}</div>
           </div>
           <div class="text-2xl font-black text-[#006837]">${f.total}</div>
         </div>
 
         <div class="grid grid-cols-2 gap-2 text-xs">
           <div class="p-2.5 rounded-xl bg-stone-50 border border-stone-200"><div class="text-stone-400 text-[10px]">性齡 / 體重</div><div class="font-bold text-stone-900 mt-0.5">${escapeHtml(entry.sexAge || '—')} · ${escapeHtml(entry.weight || '—')}</div></div>
-          <div class="p-2.5 rounded-xl bg-stone-50 border border-stone-200"><div class="text-stone-400 text-[10px]">枠・馬番 / 負磅</div><div class="font-bold text-stone-900 mt-0.5">${entry.waku ? `${entry.waku}枠 ` : ''}${entry.no ? `${entry.no}番` : '—'} · ${escapeHtml(entry.carry || '—')}kg</div></div>
+          <div class="p-2.5 rounded-xl bg-stone-50 border border-stone-200"><div class="text-stone-400 text-[10px]">枠・馬番 / 負磅</div><div class="font-bold text-stone-900 mt-0.5">${entry.waku ? `${entry.waku}枠 ` : ''}${entry.no ? `${entry.no}番` : '待抽'} · ${escapeHtml(entry.carry || '—')}kg</div></div>
           <div class="p-2.5 rounded-xl bg-stone-50 border border-stone-200"><div class="text-stone-400 text-[10px]">騎師</div><div class="font-bold text-stone-900 mt-0.5">${escapeHtml(entry.jockey || '—')}</div></div>
-          <div class="p-2.5 rounded-xl bg-stone-50 border border-stone-200"><div class="text-stone-400 text-[10px]">練馬師 / 隸屬</div><div class="font-bold text-stone-900 mt-0.5">${escapeHtml(entry.trainer || '—')}</div></div>
-          <div class="p-2.5 rounded-xl bg-stone-50 border border-stone-200 col-span-2"><div class="text-stone-400 text-[10px]">血統（父 × 母）</div><div class="font-bold text-stone-900 mt-0.5">${escapeHtml(entry.sire || '—')} × ${escapeHtml(entry.dam || '—')}</div></div>
-          <div class="p-2.5 rounded-xl bg-stone-50 border border-stone-200 col-span-2"><div class="text-stone-400 text-[10px]">馬主</div><div class="font-bold text-stone-900 mt-0.5">${escapeHtml(entry.owner || '—')}</div></div>
+          <div class="p-2.5 rounded-xl bg-stone-50 border border-stone-200"><div class="text-stone-400 text-[10px]">練馬師 / 隸屬</div><div class="font-bold text-stone-900 mt-0.5">${escapeHtml(dispTrainer)}</div></div>
+          <div class="p-2.5 rounded-xl bg-stone-50 border border-stone-200 col-span-2"><div class="text-stone-400 text-[10px]">血統（父 × 母）</div><div class="font-bold text-stone-900 mt-0.5">${escapeHtml(dispSire)} × ${escapeHtml(dispDam)}</div></div>
+          <div class="p-2.5 rounded-xl bg-stone-50 border border-stone-200 col-span-2"><div class="text-stone-400 text-[10px]">馬主</div><div class="font-bold text-stone-900 mt-0.5">${escapeHtml(dispOwner)}</div></div>
         </div>
 
         <div class="space-y-2">
