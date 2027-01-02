@@ -37,6 +37,7 @@ def main():
     meta["builtinRaceDataCount"] = len(brd)
     meta["horsesTotalProfiles"] = len(horses)
     meta["horsesMainList"] = sum(1 for h in horses if h.get("role") == "list")
+    meta["horsesActiveCount"] = sum(1 for h in horses if h.get("active") is True)
     meta["horsesPedigreeParents"] = sum(1 for h in horses if h.get("role") != "list")
     meta["horsesTotalCareerRaces"] = sum(int(h.get("races") or 0) for h in horses)
     meta["namesTranslatedCount"] = translated

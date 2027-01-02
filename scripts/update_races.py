@@ -217,12 +217,35 @@ def netkeiba_win_odds(race_id: str) -> dict[str, tuple[str, str]]:
         return {}
 
 
+_LAST_POST_TIMES: dict[str, str] = {}
+
+
+def _extract_post_time(text: str) -> str:
+    """Extract 24h JST post time (e.g. '15:45') from race page text."""
+    t = text or ""
+    m = re.search(r"(\d{1,2}:\d{2})\s*発走", t)
+    if m:
+        hh, mm = m.group(1).split(":")
+        return f"{int(hh):02d}:{mm}"
+    m2 = re.search(r"発走時刻[：:\s]*(\d{1,2})\s*時\s*(\d{2})\s*分", t)
+    if m2:
+        return f"{int(m2.group(1)):02d}:{m2.group(2)}"
+    m3 = re.search(r"(\d{1,2})\s*時\s*(\d{2})\s*分\s*発走", t)
+    if m3:
+        return f"{int(m3.group(1)):02d}:{m3.group(2)}"
+    return ""
+
+
 def netkeiba_entries(race_id: str) -> list[dict]:
     url = f"https://race.netkeiba.com/race/shutuba.html?race_id={race_id}"
     html = fetch_html(url, encoding_hint="utf-8")
     if not html:
         return []
     soup = BeautifulSoup(html, "lxml")
+    rd01 = soup.select_one("div.RaceData01")
+    pt = _extract_post_time(rd01.get_text(" ", strip=True) if rd01 else soup.get_text(" ", strip=True)[:3000])
+    if pt:
+        _LAST_POST_TIMES[race_id] = pt
     entries = []
     html_odds_hits = 0
     for tr in soup.select("tr.HorseList"):
@@ -374,6 +397,9 @@ def yahoo_entries_from_url(url: str) -> list[dict]:
     if not html:
         return []
     soup = BeautifulSoup(html, "lxml")
+    pt = _extract_post_time(soup.get_text(" ", strip=True)[:3000])
+    if pt:
+        _LAST_POST_TIMES[url] = pt
     entries = []
     for tr in soup.select("table tr"):
         tds = tr.find_all("td")
@@ -571,6 +597,7 @@ def main():
                     "source": source_name,
                     "entriesCount": len(entries),
                     "entries": entries,
+                    "postTime": _LAST_POST_TIMES.get(card["raceId"]) or _LAST_POST_TIMES.get(card.get("href", "")) or (latest.get("liveRacecards", {}).get(card["raceId"], {}).get("postTime") or ""),
                     "updatedAt": now_jst.isoformat(),
                 }
             new_cards += 1
